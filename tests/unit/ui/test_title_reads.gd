@@ -52,6 +52,11 @@ func test_the_small_print_on_the_first_page_reads() -> void:
 			if w.is_queued_for_deletion():
 				continue
 			assert_gte(w.get_theme_font_size(&"font_size"), 16, "%s: %s" % [view, w.get(&"text")])
-			assert_gte(JournalTheme.contrast(w.get_theme_color(&"font_color"), paper), 4.5, "%s: %s" % [view, w.get(&"text")])
+			# A filled button's words sit on its own fill, not on the page.
+			var under := paper
+			var box := w.get_theme_stylebox(&"normal") as StyleBoxFlat if w is Button else null
+			if box != null and box.draw_center and box.bg_color.a == 1.0:
+				under = box.bg_color
+			assert_gte(JournalTheme.contrast(w.get_theme_color(&"font_color"), under), 4.5, "%s: %s" % [view, w.get(&"text")])
 	slots.close()
 	await wait_process_frames(2)

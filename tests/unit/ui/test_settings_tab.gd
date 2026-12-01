@@ -52,7 +52,8 @@ func test_page_holds_every_setting_and_action() -> void:
 	page.open()
 	assert_eq(page._controls.size(), GameSettings.DEFAULTS.size() - 1, "every setting but text size has a control")
 	assert_eq(page._text_buttons.size(), GameSettings.TEXT_SIZES.size())
-	assert_eq(page._scheme_buttons.size(), 2, "arrows / WASD switch")
+	assert_not_null(page.keys.rows.get_node_or_null(^"Sets/WASD"), "the movement sets head Keybindings")
+	assert_not_null(page.keys.rows.get_node_or_null(^"Sets/Arrowkeys"))
 	assert_eq(page._guide_buttons.size(), GuideSettings.LABELS.size(), "Feyre's thoughts")
 	var texts := _button_texts()
 	for t in ["Resume", "Wriggle free", "Return Home", "Save & Title", "Save & Quit"]:

@@ -5,7 +5,7 @@
 ## 2026-12-01): press its cap, then the key she wants (Esc leaves it be). A
 ## key another row had is swapped with this one's. The pad's buttons and the
 ## rows whose words are given here (the mouse, the quick slots) are not
-## changed here.
+## changed here. The two movement sets (WASD, the arrow keys) head the list.
 ## An action no system has added yet (the title has no bow) is left out.
 class_name KeyList
 extends ScrollContainer
@@ -48,6 +48,9 @@ const BOARD_WIDTH := 190.0
 
 const LISTENING := "Press a key"
 const TITLE := "Keybindings"
+## The words before the two movement sets: plain, or naming her own four keys.
+const MOVE_WITH := "Move with"
+const MOVE_OWN := "Mine (%s), or"
 
 var rows: VBoxContainer
 ## What the last change did, or why it was refused.
@@ -85,6 +88,26 @@ func refresh() -> void:
 		_said = "Every key is as it came."
 		InputSettings.reset_keys())
 	top.add_child(reset)
+	# The two sets the four movement keys come in. With a key of her own
+	# among them neither is the chosen one, and picking one takes them back.
+	var sets := HBoxContainer.new()
+	sets.name = "Sets"
+	sets.add_theme_constant_override(&"separation", 10)
+	rows.add_child(sets)
+	var own := InputSettings.moves_custom()
+	var with := BookKit.label(MOVE_OWN % InputSettings.moves_word() if own else MOVE_WITH, &"SatchelBody")
+	with.name = "MovesNote"
+	with.custom_minimum_size.x = WORDS_WIDTH
+	sets.add_child(with)
+	for scheme: InputSettings.Scheme in [InputSettings.Scheme.WASD, InputSettings.Scheme.ARROWS]:
+		var set_chip := BookKit.chip(InputSettings.SCHEME_NAMES[scheme])
+		set_chip.name = InputSettings.SCHEME_NAMES[scheme].replace(" ", "")
+		set_chip.focus_mode = Control.FOCUS_ALL
+		set_chip.set_pressed_no_signal(scheme == InputSettings.scheme and not own)
+		set_chip.pressed.connect(func() -> void:
+			_said = "She moves with %s." % InputSettings.SCHEME_NAMES[scheme]
+			InputSettings.set_scheme(scheme))
+		sets.add_child(set_chip)
 	for spec: Array in ROWS:
 		if InputMap.has_action(spec[0]):
 			rows.add_child(_row(spec))

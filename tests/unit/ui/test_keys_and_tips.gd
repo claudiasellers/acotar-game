@@ -45,19 +45,27 @@ func test_keybindings_has_its_own_heading_and_button() -> void:
 	var headings := page.find_children("*", "Label", true, false).filter(func(l: Label) -> bool:
 		return l.text.to_lower() == KeyList.TITLE.to_lower() and l.is_visible_in_tree())
 	assert_eq(headings.size(), 1, "one heading on the settings sheet says Keybindings")
-	var note := page.find_child("MovesNote", true, false) as Label
+
+
+func test_the_movement_sets_head_the_list_and_name_her_own_keys() -> void:
 	var saved_path := InputSettings.settings_path
 	InputSettings.settings_path = CFG
 	InputSettings.set_scheme(InputSettings.Scheme.WASD)
-	assert_eq(note.text, SettingsTab.MOVE_WITH)
+	page.open()
+	await wait_process_frames(2)
+	page.keys_chip.button_pressed = true
+	assert_eq((page.keys.rows.get_node(^"Sets/MovesNote") as Label).text, KeyList.MOVE_WITH)
+	assert_true((page.keys.rows.get_node(^"Sets/WASD") as Button).button_pressed)
 	var own := InputEventKey.new()
 	own.physical_keycode = KEY_I
 	assert_true(InputSettings.rebind(&"move_forward", own))
-	assert_string_contains(note.text, "I A S D", "her own four keys are named beside the two sets")
-	for b: Button in page.get(&"_scheme_buttons").values():
-		assert_false(b.button_pressed, "neither set is the chosen one")
+	assert_string_contains((page.keys.rows.get_node(^"Sets/MovesNote") as Label).text, "I A S D", "her own four keys are named beside the two sets")
+	assert_false((page.keys.rows.get_node(^"Sets/WASD") as Button).button_pressed, "neither set is the chosen one")
+	assert_false((page.keys.rows.get_node(^"Sets/Arrowkeys") as Button).button_pressed)
+	(page.keys.rows.get_node(^"Sets/Arrowkeys") as Button).pressed.emit()
+	assert_eq(InputSettings.scheme, InputSettings.Scheme.ARROWS, "picking a set lays it")
+	assert_false(InputSettings.moves_custom(), "and takes the four back")
 	InputSettings.set_scheme(InputSettings.Scheme.WASD)
-	assert_eq(note.text, SettingsTab.MOVE_WITH)
 	InputSettings.settings_path = saved_path
 	InputSettings.load_settings()
 
