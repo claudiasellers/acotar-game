@@ -134,6 +134,7 @@ func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
 	for node in get_tree().root.find_children("*", "", true, false):
 		_on_node_added(node)
+	_adopt_running_spaces()
 
 
 func _exit_tree() -> void:
@@ -393,6 +394,21 @@ func _scene_running() -> bool:
 		if n != null and holders.has(n):
 			return true
 	return false
+
+
+## A film can start before this director exists (the opening film crosses
+## into act1_game): adopt any space already running, and a film's hold
+## starts full so the region music never plays under its score.
+func _adopt_running_spaces() -> void:
+	for n in get_tree().get_nodes_in_group(&"story_space_live"):
+		var id := n.get_meta(&"story_space_id", &"") as StringName
+		if id == &"":
+			continue
+		_on_space_started(id)
+		if _films.has(id):
+			if _film_tween:
+				_film_tween.kill()
+			film_hold = 1.0
 
 
 func _on_space_started(space_id: StringName) -> void:
