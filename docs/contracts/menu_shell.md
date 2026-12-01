@@ -98,7 +98,7 @@ a setting (`test_button_ranks.gd`).
 
 | Rank | Variation | Look | For |
 |---|---|---|---|
-| Primary | `ActPrimary` | `glow` fill, brass rim, ink words | the one thing to do here: Resume, Brew, Make it, Put it on her, Use, Finish and set it aside. One on a screen, or one in a well of the tin |
+| Primary | `ActPrimary` | `glow` fill, brass rim, ink words | the one thing to do here: Resume, Brew, Use, Finish and set it aside. One on a screen, or one in a well of the tin. A row of like cards (the pieces under Dress her) gives each card a Secondary button, never a gold one each |
 | Secondary | `ActSecondary` | paper pill, brass rim | other things she can do: Save & Title, Take it off, Think on it, a key's cap, a setting that steps |
 | Quiet | `ActQuiet` | no pill, a brass rule under the words | leaving and housekeeping: Stay, Undo, Done, Reset keys, Show tips again. On the tin, leaving is `OpenTin.hint_button` (a key cap and a word) |
 | Danger | `ActDanger`, then `ActDangerSure` | `danger` rim and words; the second, sure press is a `danger` fill | what can't be taken back: Delete, Delete it, Begin anew, Leave it here |

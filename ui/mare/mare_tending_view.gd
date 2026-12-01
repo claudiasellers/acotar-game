@@ -471,14 +471,14 @@ func _card(p: MareDecor, wearing: bool) -> Control:
 		return card
 	var b: Button
 	if MareTack.owned(p.id):
-		b = _press("Put it on her", JournalTheme.ACT_PRIMARY)
+		b = _press("Put it on her")
 		b.pressed.connect(_wear.bind(p))
 	else:
 		var needs := MareTack.needs(p, inventory)
 		var keys := p.inputs.keys()
 		for i in needs.size():
 			col.add_child(_need(String(keys[i]), String(needs[i][0]), int(needs[i][1]), int(needs[i][2])))
-		b = _press("Make it", JournalTheme.ACT_PRIMARY)
+		b = _press("Make it")
 		b.disabled = not MareTack.can_make(p, inventory)
 		b.pressed.connect(_make.bind(p))
 	col.add_child(BookKit.spring())
