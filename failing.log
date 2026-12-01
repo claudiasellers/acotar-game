@@ -1,0 +1,156 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/claudiasellers/Documents/acotar-game/.git/mq/batches/1796157672/gate/scratch/gut_tests_unit_ui_test_settings_tab.gd/Library/Application Support/Godot/app_userdata/ACOTAR- The Spring Court] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/unit/ui/test_settings_tab.gd
+* test_esc_opens_the_book_at_the_ribbon_and_pauses
+    2 Orphans
+        * [Tab_settings:<Button#444931771264>] + 1
+* test_page_holds_every_setting_and_action
+    512 Orphans
+        * [@HBoxContainer@324:<HBoxContainer#456625489309>] + 2
+        * [Tab_settings:<Button#451726544067>] + 1
+        * [map_minimap:<HBoxContainer#462312967625>] + 3
+        * [pause:<HBoxContainer#462463962579>] + 5
+        * [@VBoxContainer@323:<VBoxContainer#456524828125>] + 2
+        * [move_forward:<HBoxContainer#456742931984>] + 5
+        * [move_back:<HBoxContainer#456961035805>] + 5
+        * [move_left:<HBoxContainer#457179139626>] + 5
+        * [move_right:<HBoxContainer#457397243447>] + 5
+        * [look_left:<HBoxContainer#457615347268>] + 6
+        * [sprint:<HBoxContainer#457850228306>] + 5
+        * [jump:<HBoxContainer#458068332127>] + 5
+        * [@HBoxContainer@351:<HBoxContainer#458286435948>] + 5
+        * [crouch:<HBoxContainer#458504539769>] + 5
+        * [interact:<HBoxContainer#458722643590>] + 5
+        * [fire:<HBoxContainer#458940747411>] + 5
+        * [aim:<HBoxContainer#459158851232>] + 5
+        * [focus:<HBoxContainer#459376955053>] + 5
+        * [strike:<HBoxContainer#459595058874>] + 5
+        * [cycle_arrow:<HBoxContainer#459813162697>] + 5
+        * [arrow_next:<HBoxContainer#460031266518>] + 3
+        * [arrow_prev:<HBoxContainer#460182261471>] + 3
+        * [craft_arrow:<HBoxContainer#460333256424>] + 5
+        * [cycle_bow:<HBoxContainer#460551360245>] + 5
+        * [call_mount:<HBoxContainer#460769464066>] + 5
+        * [interact_alt:<HBoxContainer#460987567887>] + 5
+        * [camera_recenter:<HBoxContainer#461205671708>] + 5
+        * [satchel_open:<HBoxContainer#461423775529>] + 5
+        * [quick_1:<HBoxContainer#461641879350>] + 6
+        * [open_collection:<HBoxContainer#461876760388>] + 5
+        * [map_open:<HBoxContainer#462094864209>] + 5
+        * [@VBoxContainer@411:<VBoxContainer#462849838948>] + 2
+        * [@HBoxContainer@412:<HBoxContainer#462950502250>] + 2
+        * [move_forward:<HBoxContainer#463067942769>] + 5
+        * [move_back:<HBoxContainer#463286046590>] + 5
+        * [move_left:<HBoxContainer#463504150411>] + 5
+        * [move_right:<HBoxContainer#463722254232>] + 5
+        * [look_left:<HBoxContainer#463940358053>] + 6
+        * [sprint:<HBoxContainer#464175239091>] + 5
+        * [jump:<HBoxContainer#464393342912>] + 5
+        * [@HBoxContainer@439:<HBoxContainer#464611446733>] + 5
+        * [crouch:<HBoxContainer#464829550554>] + 5
+        * [interact:<HBoxContainer#465047654375>] + 5
+        * [fire:<HBoxContainer#465265758196>] + 5
+        * [aim:<HBoxContainer#465483862017>] + 5
+        * [focus:<HBoxContainer#465701965838>] + 5
+        * [strike:<HBoxContainer#465920069659>] + 5
+        * [cycle_arrow:<HBoxContainer#466138173480>] + 5
+        * [arrow_next:<HBoxContainer#466356277301>] + 3
+        * [arrow_prev:<HBoxContainer#466507272254>] + 3
+        * [craft_arrow:<HBoxContainer#466658267207>] + 5
+        * [cycle_bow:<HBoxContainer#466876371028>] + 5
+        * [call_mount:<HBoxContainer#467094474849>] + 5
+        * [interact_alt:<HBoxContainer#467312578670>] + 5
+        * [camera_recenter:<HBoxContainer#467530682491>] + 5
+        * [satchel_open:<HBoxContainer#467748786312>] + 5
+        * [quick_1:<HBoxContainer#467966890133>] + 6
+        * [open_collection:<HBoxContainer#468201771171>] + 5
+        * [map_open:<HBoxContainer#468419874992>] + 5
+        * [map_minimap:<HBoxContainer#468637978813>] + 3
+        * [pause:<HBoxContainer#468788973766>] + 5
+        * [@VBoxContainer@499:<VBoxContainer#469057409235>] + 2
+        * [@HBoxContainer@500:<HBoxContainer#469158072537>] + 2
+        * [move_forward:<HBoxContainer#469275513056>] + 5
+        * [move_back:<HBoxContainer#469493616877>] + 5
+        * [move_left:<HBoxContainer#469711720698>] + 5
+        * [move_right:<HBoxContainer#469929824519>] + 5
+        * [look_left:<HBoxContainer#470147928340>] + 6
+        * [sprint:<HBoxContainer#470382809378>] + 5
+        * [jump:<HBoxContainer#470600913199>] + 5
+        * [@HBoxContainer@527:<HBoxContainer#470819017020>] + 5
+        * [crouch:<HBoxContainer#471037120841>] + 5
+        * [interact:<HBoxContainer#471255224662>] + 5
+        * [fire:<HBoxContainer#471473328483>] + 5
+        * [aim:<HBoxContainer#471691432304>] + 5
+        * [focus:<HBoxContainer#471909536125>] + 5
+        * [strike:<HBoxContainer#472127639946>] + 5
+        * [cycle_arrow:<HBoxContainer#472345743767>] + 5
+        * [arrow_next:<HBoxContainer#472563847588>] + 3
+        * [arrow_prev:<HBoxContainer#472714842541>] + 3
+        * [craft_arrow:<HBoxContainer#472865837494>] + 5
+        * [cycle_bow:<HBoxContainer#473083941315>] + 5
+        * [call_mount:<HBoxContainer#473302045136>] + 5
+        * [interact_alt:<HBoxContainer#473520148957>] + 5
+        * [camera_recenter:<HBoxContainer#473738252778>] + 5
+        * [satchel_open:<HBoxContainer#473956356599>] + 5
+        * [quick_1:<HBoxContainer#474174460420>] + 6
+        * [open_collection:<HBoxContainer#474409341458>] + 5
+        * [map_open:<HBoxContainer#474627445279>] + 5
+        * [map_minimap:<HBoxContainer#474845549100>] + 3
+        * [pause:<HBoxContainer#474996544053>] + 5
+* test_title_page_has_no_game_to_act_on
+    4 Orphans
+        * [Tab_settings:<Button#483133492745>] + 1
+        * [Tab_settings_on_title:<Button#487915000100>] + 1
+* test_book_stays_on_screen_at_every_text_size
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Small
+      at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Medium
+      at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Large
+      at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Largest
+      at line 100
+    2 Orphans
+        * [Tab_settings:<Button#498602086701>] + 1
+* test_page_wears_the_journal_only
+    2 Orphans
+        * [Tab_settings:<Button#553581023220>] + 1
+2 orphans
+4/5 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/unit/ui/test_settings_tab.gd
+- test_book_stays_on_screen_at_every_text_size
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Small
+          at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Medium
+          at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Large
+          at line 100
+    [Failed]:  [795.0] expected to be <= than [776.0]:  Left sheet's rows fit it at Largest
+          at line 100
+
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         4
+Failing Tests         1
+Asserts           57/61
+Time              0.946s
+
+
+---- 1 failing tests ----
+
