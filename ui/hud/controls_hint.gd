@@ -35,7 +35,7 @@ func refresh() -> void:
 	if _label == null:
 		return
 	_label.text = "Move — %s   ·   Sprint — hold Shift\nCamera — mouse / right stick\nR recenter   ·   Esc menu" \
-			% InputSettings.SCHEME_NAMES[InputSettings.scheme]
+			% InputSettings.moves_word()
 
 
 func show_for(seconds: float) -> void:

@@ -3,8 +3,8 @@
 ## do from a pause (Resume, Wriggle free, Return Home, Save & Title, Save &
 ## Quit), then sound, text size, movement keys, the minimap, and the bow and
 ## fights. Right sheet:
-## camera, play, her HUD and Feyre's thoughts, or every key (KeyList) while
-## "Every key" is down. Every control writes its
+## camera, play, her HUD and Feyre's thoughts, or Keybindings (KeyList) while
+## its button is down. Every control writes its
 ## setting as it changes (GameSettings, InputSettings, GuideSettings,
 ## MapSettings save themselves).
 ##
@@ -23,6 +23,9 @@ const OPTION_WIDTH := 215.0
 const HINT_SECONDS := 8.0
 ## Space above a section's heading.
 const SECTION_AIR := 8.0
+## The words before the two movement sets: plain, or naming her own four keys.
+const MOVE_WITH := "Move with"
+const MOVE_OWN := "Mine (%s), or"
 const STUCK_NOTE := "Stuck somewhere? Wriggle free finds her feet."
 
 ## False on the title screen. Set before the page enters the tree.
@@ -39,9 +42,10 @@ var _hint: ControlsHint
 var _home_fallback: Vector3 = Vector3.ZERO
 var _right: VBoxContainer
 var _recenter: Label
-## Every key, in place of the right sheet's settings while its chip is down.
+## Keybindings, in place of the right sheet's settings while its button is down.
 var keys: KeyList
 var keys_chip: Button
+var _moves_note: Label
 
 
 func _init() -> void:
@@ -135,7 +139,8 @@ func _quit() -> void:
 
 func _sync() -> void:
 	for scheme: InputSettings.Scheme in _scheme_buttons:
-		(_scheme_buttons[scheme] as Button).set_pressed_no_signal(scheme == InputSettings.scheme)
+		(_scheme_buttons[scheme] as Button).set_pressed_no_signal(scheme == InputSettings.scheme and not InputSettings.moves_custom())
+	_moves_note.text = MOVE_OWN % InputSettings.moves_word() if InputSettings.moves_custom() else MOVE_WITH
 	for key: StringName in _controls:
 		var c: Control = _controls[key]
 		var v: Variant = GameSettings.get_value(key)
@@ -194,14 +199,19 @@ func _build_left(col: VBoxContainer) -> void:
 		b.pressed.connect(func() -> void: GameSettings.set_value(&"text_size", i))
 		_text_buttons.append(b)
 
-	_section(col, "Movement keys")
+	_section(col, KeyList.TITLE)
 	var schemes := _row(col)
+	_moves_note = BookKit.label(MOVE_WITH, &"SatchelBody")
+	_moves_note.name = "MovesNote"
+	schemes.add_child(_moves_note)
 	var scheme_group := ButtonGroup.new()
 	for scheme: InputSettings.Scheme in [InputSettings.Scheme.WASD, InputSettings.Scheme.ARROWS]:
 		var b := _chip(schemes, InputSettings.SCHEME_NAMES[scheme], scheme_group)
 		b.pressed.connect(func() -> void: InputSettings.set_scheme(scheme))
 		_scheme_buttons[scheme] = b
-	keys_chip = _chip(schemes, "Every key", null)
+	keys_chip = _chip(_row(col), "Every key, and change any of them", null)
+	keys_chip.name = "Keybindings"
+	keys_chip.focus_mode = Control.FOCUS_ALL
 	keys_chip.toggle_mode = true
 	keys_chip.toggled.connect(func(on: bool) -> void:
 		keys.visible = on

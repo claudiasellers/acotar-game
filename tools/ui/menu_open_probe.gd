@@ -4,7 +4,8 @@
 ##   xvfb-run -a -s "-screen 0 1920x1080x24" godot --audio-driver Dummy --path . \
 ##     res://tools/ui/menu_open_probe.tscn
 ## With `-- shots <dir> [phase]` it saves one frame of the HUD and of each page
-## in SHOT_PAGES instead, in the look of that story phase (none: the human realm).
+## in SHOT_PAGES instead, in the look of that story phase (none: the human realm);
+## a fourth word names the one page to save.
 ## (A scene, not a -s script, so the autoloads exist.)
 extends Node
 
@@ -128,7 +129,10 @@ func _shots(dir: String) -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(dir.path_join("hud.png"))
+	var only := OS.get_cmdline_user_args()
 	for page in SHOT_PAGES:
+		if only.size() >= 4 and only[3] != String(page):
+			continue
 		_open(page)
 		for i in 90:
 			await get_tree().process_frame
@@ -137,6 +141,14 @@ func _shots(dir: String) -> void:
 		var path := dir.path_join("menu_shell_%s.png" % page)
 		get_viewport().get_texture().get_image().save_png(path)
 		print("menu_open_probe: shot ", path)
+		var keys := get_tree().root.find_child("Keybindings", true, false) as Button
+		if page == &"settings" and keys:
+			keys.button_pressed = true
+			for i in 20:
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(dir.path_join("menu_shell_keybindings.png"))
+			keys.button_pressed = false
 		_close()
 		for i in 4:
 			await get_tree().process_frame

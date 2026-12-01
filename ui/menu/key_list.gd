@@ -1,10 +1,11 @@
-## Every key, on the settings page: what each action does, its key or mouse
+## Keybindings, on the settings page: what each action does, its key or mouse
 ## button and its pad button, read from the InputMap as it is bound now (the
 ## UX review, 2026-11-24: most keys were never listed anywhere). A key or
-## mouse button is hers to change: press its cap, then the key she wants
-## (Esc leaves it be). A key another row had is swapped with this one's; a
-## key that moves her is refused. The pad's buttons and the rows whose words
-## are given here (movement, the mouse, the quick slots) are not changed here.
+## mouse button is hers to change, the four that move her included (owner,
+## 2026-12-01): press its cap, then the key she wants (Esc leaves it be). A
+## key another row had is swapped with this one's. The pad's buttons and the
+## rows whose words are given here (the mouse, the quick slots) are not
+## changed here.
 ## An action no system has added yet (the title has no bow) is left out.
 class_name KeyList
 extends ScrollContainer
@@ -12,7 +13,10 @@ extends ScrollContainer
 ## [action, what it does, keyboard words, pad words]. Words given here stand
 ## in where the InputMap cannot say it (sticks, the mouse, a chord).
 const ROWS: Array[Array] = [
-	[&"move_forward", "Move", "scheme", "Left stick"],
+	[&"move_forward", "Move forward", "", "Left stick"],
+	[&"move_back", "Move back", "", "Left stick"],
+	[&"move_left", "Move left", "", "Left stick"],
+	[&"move_right", "Move right", "", "Left stick"],
 	[&"look_left", "Look around", "Mouse", "Right stick"],
 	[&"sprint", "Sprint", "", ""],
 	[&"jump", "Jump and climb", "", ""],
@@ -43,6 +47,7 @@ const WORDS_WIDTH := 300.0
 const BOARD_WIDTH := 190.0
 
 const LISTENING := "Press a key"
+const TITLE := "Keybindings"
 
 var rows: VBoxContainer
 ## What the last change did, or why it was refused.
@@ -67,7 +72,7 @@ func refresh() -> void:
 	for old in rows.get_children():
 		rows.remove_child(old)
 		old.queue_free()
-	rows.add_child(BookKit.section("Every key"))
+	rows.add_child(BookKit.section(TITLE))
 	var top := HBoxContainer.new()
 	top.add_theme_constant_override(&"separation", 10)
 	rows.add_child(top)
@@ -90,9 +95,7 @@ func refresh() -> void:
 ## What is on a row: [what it does, keyboard words, pad words].
 static func words(spec: Array) -> Array[String]:
 	var board: String = spec[2]
-	if board == "scheme":
-		board = InputSettings.SCHEME_NAMES[InputSettings.scheme]
-	elif board == "":
+	if board == "":
 		board = KeyPrompt.board_word(spec[0])
 	var pad: String = spec[3] if spec[3] != "" else KeyPrompt.pad_word(spec[0])
 	return [spec[1], board, pad]
@@ -162,7 +165,7 @@ func _input(event: InputEvent) -> void:
 		if had != &"":
 			_said += " %s moved to %s." % [_what(had), KeyPrompt.board_word(had)]
 	else:
-		_said = "That key moves her."
+		_said = "That can't be a key here."
 	refresh()
 
 

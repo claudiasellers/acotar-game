@@ -37,6 +37,31 @@ func test_every_key_takes_the_right_sheet_and_gives_it_back() -> void:
 	assert_true(page.get(&"_right").visible)
 
 
+func test_keybindings_has_its_own_heading_and_button() -> void:
+	page.open()
+	await wait_process_frames(2)
+	assert_eq(page.keys_chip.name, &"Keybindings")
+	assert_eq(page.keys_chip.focus_mode, Control.FOCUS_ALL, "the pad can reach it")
+	var headings := page.find_children("*", "Label", true, false).filter(func(l: Label) -> bool:
+		return l.text.to_lower() == KeyList.TITLE.to_lower() and l.is_visible_in_tree())
+	assert_eq(headings.size(), 1, "one heading on the settings sheet says Keybindings")
+	var note := page.find_child("MovesNote", true, false) as Label
+	var saved_path := InputSettings.settings_path
+	InputSettings.settings_path = CFG
+	InputSettings.set_scheme(InputSettings.Scheme.WASD)
+	assert_eq(note.text, SettingsTab.MOVE_WITH)
+	var own := InputEventKey.new()
+	own.physical_keycode = KEY_I
+	assert_true(InputSettings.rebind(&"move_forward", own))
+	assert_string_contains(note.text, "I A S D", "her own four keys are named beside the two sets")
+	for b: Button in page.get(&"_scheme_buttons").values():
+		assert_false(b.button_pressed, "neither set is the chosen one")
+	InputSettings.set_scheme(InputSettings.Scheme.WASD)
+	assert_eq(note.text, SettingsTab.MOVE_WITH)
+	InputSettings.settings_path = saved_path
+	InputSettings.load_settings()
+
+
 func test_a_row_names_the_key_and_the_pad_from_the_input_map() -> void:
 	for spec: Array in KeyList.ROWS:
 		assert_ne(spec[1], "", "%s says what it does" % spec[0])
@@ -45,7 +70,7 @@ func test_a_row_names_the_key_and_the_pad_from_the_input_map() -> void:
 		var said := KeyList.words(spec)
 		assert_ne(said[1], "", "%s has a key or mouse word" % spec[0])
 	assert_eq(KeyList.words([&"interact", "Use", "", ""]), ["Use", "E", "X"] as Array[String])
-	assert_eq(KeyList.words([&"move_forward", "Move", "scheme", "Left stick"])[1], InputSettings.SCHEME_NAMES[InputSettings.scheme])
+	assert_eq(KeyList.words([&"move_forward", "Move forward", "", "Left stick"]), ["Move forward", KeyPrompt.board_word(&"move_forward"), "Left stick"] as Array[String])
 	assert_eq(KeyPrompt.pad_word(&"satchel_open"), "", "no pad button of its own")
 	for button: JoyButton in [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT,
 			JOY_BUTTON_BACK, JOY_BUTTON_START, JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:

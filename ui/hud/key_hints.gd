@@ -92,7 +92,7 @@ static func cap(action: StringName) -> String:
 		&"":
 			return ""
 		&"move":
-			return "Left stick" if pad else String(InputSettings.SCHEME_NAMES[InputSettings.scheme])
+			return "Left stick" if pad else InputSettings.moves_word()
 		&"look":
 			return "Right stick" if pad else "Mouse"
 		SatchelHud.ACTION_OPEN:

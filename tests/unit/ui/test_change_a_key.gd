@@ -1,7 +1,7 @@
 # gate: when:core/input_settings.gd,ui/menu/key_list.gd,ui/menu/settings_tab.gd,ui/hud/key_prompt.gd,project.godot
-## A key or mouse button is hers to change from the Every key list: press
-## its cap, then the key. A key another row had is swapped, a key that moves
-## her is refused, the pad is left alone, and the choice is remembered.
+## A key or mouse button is hers to change from the Keybindings list: press
+## its cap, then the key. A key another row had is swapped, the four that
+## move her included, the pad is left alone, and the choice is remembered.
 extends GutTest
 
 const PATH := "user://test_change_a_key.cfg"
@@ -72,22 +72,45 @@ func test_a_key_another_row_had_is_swapped() -> void:
 	assert_string_contains(list.note.text, was, "and the list says where the other one went")
 
 
-func test_a_key_that_moves_her_is_refused_and_esc_leaves_it_be() -> void:
+func test_a_key_that_moves_her_swaps_too_and_esc_leaves_it_be() -> void:
 	var was := KeyPrompt.board_word(&"interact")
+	var forward := KeyPrompt.board_word(&"move_forward")
 	_press_cap("interact")
 	list._input(_key(InputSettings.KEYS[InputSettings.scheme][&"move_forward"]))
-	assert_eq(KeyPrompt.board_word(&"interact"), was)
-	assert_ne(list.note.text, "", "the list says why it was refused")
+	assert_eq(KeyPrompt.board_word(&"interact"), forward, "the key that moved her is hers to give")
+	assert_eq(KeyPrompt.board_word(&"move_forward"), was, "and moving forward takes the other, so she can still walk")
 	_press_cap("interact")
 	list._input(_key(KEY_ESCAPE))
 	assert_eq(list.listening, &"")
-	assert_eq(KeyPrompt.board_word(&"interact"), was)
+	assert_eq(KeyPrompt.board_word(&"interact"), forward)
 
 
 func test_rows_whose_words_are_given_cannot_be_changed() -> void:
-	assert_null(list.rows.get_node("move_forward").find_child("Bind", true, false))
 	assert_null(list.rows.get_node("look_left").find_child("Bind", true, false))
+	assert_null(list.rows.get_node("quick_1").find_child("Bind", true, false))
 	assert_not_null(list.rows.get_node("aim").find_child("Bind", true, false))
+	for move: StringName in InputSettings.MOVES:
+		assert_not_null(list.rows.get_node(String(move)).find_child("Bind", true, false), "%s has a cap" % move)
+
+
+func test_one_movement_key_changes_alone_and_a_set_takes_it_back() -> void:
+	InputSettings.set_scheme(InputSettings.Scheme.WASD)
+	assert_false(InputSettings.moves_custom())
+	assert_eq(InputSettings.moves_word(), "WASD")
+	_press_cap("move_forward")
+	list._input(_key(KEY_I))
+	assert_eq(KeyPrompt.board_word(&"move_forward"), "I")
+	assert_eq(KeyPrompt.board_word(&"move_back"), "S", "the other three stay")
+	assert_true(InputMap.action_get_events(&"move_forward").any(func(e: InputEvent) -> bool: return e is InputEventJoypadMotion), "the stick is kept")
+	assert_true(InputSettings.moves_custom())
+	assert_eq(InputSettings.moves_word(), "I A S D")
+	InputSettings.load_settings()
+	assert_eq(KeyPrompt.board_word(&"move_forward"), "I", "remembered")
+	InputSettings.apply()
+	assert_eq(KeyPrompt.board_word(&"move_forward"), "I", "and it lies over the set whenever the set is laid")
+	InputSettings.set_scheme(InputSettings.Scheme.WASD)
+	assert_eq(KeyPrompt.board_word(&"move_forward"), "W", "picking a set takes the four back")
+	assert_false(InputSettings.moves_custom())
 
 
 func test_a_new_movement_scheme_takes_its_keys_back() -> void:

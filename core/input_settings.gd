@@ -1,9 +1,10 @@
 ## Player-facing input preferences, saved in user://settings.cfg.
-## Movement keys are WASD (default) or the arrow keys; switching rewrites the
+## Movement keys are WASD (default) or the arrow keys; picking one rewrites the
 ## keyboard events of move_forward/back/left/right and leaves gamepad events alone.
-## Any other action's key or mouse button is hers to change (`rebind`, from
-## the settings page's Every key list): her choice replaces the action's key
-## and mouse events, never its pad ones, and is saved under [keys].
+## Any action's key or mouse button is hers to change (`rebind`, from the
+## settings page's Keybindings list), the four that move her included: her
+## choice replaces the action's key and mouse events, never its pad ones, and
+## is saved under [keys].
 extends Node
 
 signal scheme_changed(scheme: Scheme)
@@ -22,6 +23,8 @@ const KEYS := {
 		&"move_left": KEY_A, &"move_right": KEY_D,
 	},
 }
+## The four actions a scheme gives keys to.
+const MOVES: Array[StringName] = [&"move_forward", &"move_back", &"move_left", &"move_right"]
 const SCHEME_NAMES := {Scheme.ARROWS: "Arrow keys", Scheme.WASD: "WASD"}
 const KEYS_SECTION := "keys"
 
@@ -40,9 +43,10 @@ func _ready() -> void:
 
 func set_scheme(next: Scheme) -> void:
 	scheme = next
-	# A key she gave to something else goes back to moving her.
+	# Picking a set takes the four back, and a key of the set she gave to
+	# something else goes back to moving her.
 	for action: StringName in _binds.keys():
-		if _moves(_binds[action]):
+		if MOVES.has(action) or _in_scheme(_binds[action]):
 			_restore(action)
 	apply()
 	save_settings()
@@ -61,16 +65,26 @@ func apply() -> void:
 		var key := InputEventKey.new()
 		key.physical_keycode = keys[action]
 		InputMap.action_add_event(action, key)
+	# A movement key of her own lies over the set's.
+	for action: StringName in MOVES:
+		if _binds.has(action):
+			_defaults.erase(action)
+			_give(action, _binds[action])
 
 
 ## Gives `action` the key or mouse button of `event` in place of its own.
-## An action in `among` that already had it takes this one's old key (a
-## swap). False, and nothing changes, for a key that moves her.
+## An action in `among`, or one that moves her, that already had it takes
+## this one's old key (a swap). False, and nothing changes, for an event
+## that is neither a key nor a mouse button.
 func rebind(action: StringName, event: InputEvent, among: Array[StringName] = []) -> bool:
-	if not InputMap.has_action(action) or _moves(event) or signature(event) == "":
+	if not InputMap.has_action(action) or signature(event) == "":
 		return false
 	var mine := board_events(action)
-	for other: StringName in among:
+	var others := among.duplicate()
+	for move: StringName in MOVES:
+		if not others.has(move):
+			others.append(move)
+	for other: StringName in others:
 		if other == action or not InputMap.has_action(other):
 			continue
 		for theirs in board_events(other):
@@ -94,6 +108,25 @@ func reset_keys() -> void:
 
 func rebound(action: StringName) -> bool:
 	return _binds.has(action)
+
+
+## Whether any of the four movement keys is her own, not the scheme's.
+func moves_custom() -> bool:
+	return MOVES.any(func(action: StringName) -> bool: return _binds.has(action))
+
+
+## The movement keys in a word: the scheme's name, or her own four
+## ("E S D F": forward, left, back, right).
+func moves_word() -> String:
+	if not moves_custom():
+		return SCHEME_NAMES[scheme]
+	var caps := PackedStringArray()
+	for action: StringName in [&"move_forward", &"move_left", &"move_back", &"move_right"]:
+		for e in board_events(action):
+			var key := e as InputEventKey
+			caps.append(OS.get_keycode_string(key.physical_keycode) if key else "Mouse %d" % (e as InputEventMouseButton).button_index)
+			break
+	return " ".join(caps)
 
 
 ## An action's key and mouse events (not the pad's).
@@ -181,7 +214,8 @@ func _restore(action: StringName) -> void:
 	_binds.erase(action)
 
 
-func _moves(event: InputEvent) -> bool:
+## Whether `event` is one of the chosen scheme's four keys.
+func _in_scheme(event: InputEvent) -> bool:
 	return event is InputEventKey and (KEYS[scheme] as Dictionary).values().has(int(signature(event).trim_prefix("key:")))
 
 
