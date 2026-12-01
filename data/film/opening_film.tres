@@ -277,7 +277,7 @@ at = 88.3
 [sub_resource type="Resource" id="B16"]
 script = ExtResource("3_beat")
 name = &"interior"
-at = 91.2
+at = 92.7
 
 [sub_resource type="Resource" id="B17"]
 script = ExtResource("3_beat")

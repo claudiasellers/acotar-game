@@ -76,7 +76,7 @@ BEATS_SRC = [
     ("wash", 68.6),         # "The war was so terrible"
     ("ripple", 73.6),       # "...as warnings for our children."
     ("to_world", 83.0),     # "...that ash wood can kill them." (the veil closes on it)
-    ("interior", 86.4),     # "I am nineteen, the youngest of three sisters."
+    ("interior", 87.9),     # "...the youngest of three sisters." (the world loads under the pause; the exterior holds first)
     ("mother", 89.9),       # "When I was eight, my mother died."
     ("fall_house", 101.0),  # "My father was a merchant... we were rich."
     ("fall_ships", 106.9),  # "...three trading ships... All three sank"
