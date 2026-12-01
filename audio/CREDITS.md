@@ -1,9 +1,14 @@
 # Audio credits and licences
 
-Every sound file below is self-made: synthesised from seeded noise and sine
-partials by `tools/audio/gen_act1_audio.py` (no recordings, samples or downloads).
-Licence: CC0 1.0 (public domain dedication). Rebuild any file with
-`python3 tools/audio/gen_act1_audio.py <name>`.
+Two licences live in this folder:
+
+- **Sound effects and ambience** (the first table): self-made, synthesised from
+  seeded noise and sine partials by `tools/audio/gen_act1_audio.py` (no recordings, samples or
+  downloads). Licence: CC0 1.0 (public domain dedication). Rebuild any file with
+  `python3 tools/audio/gen_act1_audio.py <name>`.
+- **Soundtrack** (the last table, `audio/music/` except the `film_*` scores, which
+  are self-made CC0): recorded music by Kevin MacLeod, licensed CC BY 4.0. It
+  must be credited to players as listed there.
 
 | File | What it is | Source | Licence |
 |---|---|---|---|
@@ -129,6 +134,7 @@ Recorded music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (htt
 
 | File | Title | Artist | Source | Licence | Scores |
 |---|---|---|---|---|---|
+| audio/music/autumn_foothills.ogg | "Ascending the Vale" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064 | CC BY 4.0 | The Autumn Foothills: harp, choir and flute, mystical and calm |
 | audio/music/blighted_reaches.ogg | "Lightless Dawn" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100655 | CC BY 4.0 | The Blighted Reaches: the blight, somber and unnerving |
 | audio/music/blossom_vale.ogg | "Morning" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003 | CC BY 4.0 | Blossom Vale: harp, flutes and guitar in the morning light |
 | audio/music/border_woods.ogg | "Fairytale Waltz" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100232 | CC BY 4.0 | The Border Woods once she belongs: celesta, oboe, a faerie edge |
@@ -139,8 +145,7 @@ Recorded music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (htt
 | audio/music/horror.ogg | "Unseen Horrors" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400043 | CC BY 4.0 | The horror layer: rises with dread over any space (wolves, the beast, naga, the Bogge, the Attor) |
 | audio/music/hunting_forest.ogg | "Ossuary 6 - Air" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500048 | CC BY 4.0 | The winter hunting forest: cold, bleak drones |
 | audio/music/manor_estate.ogg | "Canon in D for Two Harps" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000015 | CC BY 4.0 | The manor and its gardens: two concert harps |
-| audio/music/rosewild.ogg | "Teddy Bear Waltz" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700064 | CC BY 4.0 | The Rosewild: a bouncy flute and glockenspiel waltz |
-| audio/music/royal_coupling.ogg | "Royal Coupling" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900054 | CC BY 4.0 | The Autumn Foothills: flutes, clarinets and horn |
+| audio/music/rosewild.ogg | "Night Vigil" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900047 | CC BY 4.0 | The Rosewild: choir and flute, beautiful with something waiting in it |
 | audio/music/solstice_meadow.ogg | "Devonshire Waltz Allegretto" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100017 | CC BY 4.0 | Solstice Meadow and the solstice dance: a ballroom waltz |
 | audio/music/starlight_glen.ogg | "Frost Waltz" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100516 | CC BY 4.0 | Starlight Glen at night: celesta and glockenspiel |
 | audio/music/suriel_glade.ogg | "Gathering Darkness" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100849 | CC BY 4.0 | The Suriel's glade: eerie, unnerving drones |

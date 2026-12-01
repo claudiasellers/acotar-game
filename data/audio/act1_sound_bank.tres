@@ -9,22 +9,22 @@
 [ext_resource type="AudioStream" path="res://audio/amb/village.ogg" id="a4"]
 [ext_resource type="AudioStream" path="res://audio/amb/wall_seam.ogg" id="a5"]
 [ext_resource type="AudioStream" path="res://audio/amb/winter_wood.ogg" id="a6"]
-[ext_resource type="AudioStream" path="res://audio/music/blighted_reaches.ogg" id="a7"]
-[ext_resource type="AudioStream" path="res://audio/music/blossom_vale.ogg" id="a8"]
-[ext_resource type="AudioStream" path="res://audio/music/border_woods.ogg" id="a9"]
-[ext_resource type="AudioStream" path="res://audio/music/cottage.ogg" id="a10"]
-[ext_resource type="AudioStream" path="res://audio/music/eastern_woods.ogg" id="a11"]
-[ext_resource type="AudioStream" path="res://audio/music/fae_village.ogg" id="a12"]
-[ext_resource type="AudioStream" path="res://audio/music/film_eyes_open.ogg" id="a13"]
-[ext_resource type="AudioStream" path="res://audio/music/film_night_court.ogg" id="a14"]
-[ext_resource type="AudioStream" path="res://audio/music/film_silent_manor.ogg" id="a15"]
-[ext_resource type="AudioStream" path="res://audio/music/hill_of_the_rite.ogg" id="a16"]
-[ext_resource type="AudioStream" path="res://audio/music/horror.ogg" id="a17"]
-[ext_resource type="AudioStream" path="res://audio/music/hunting_forest.ogg" id="a18"]
-[ext_resource type="AudioStream" path="res://audio/music/manor_estate.ogg" id="a19"]
-[ext_resource type="AudioStream" path="res://audio/music/opening_film.ogg" id="a20"]
-[ext_resource type="AudioStream" path="res://audio/music/rosewild.ogg" id="a21"]
-[ext_resource type="AudioStream" path="res://audio/music/royal_coupling.ogg" id="a22"]
+[ext_resource type="AudioStream" path="res://audio/music/autumn_foothills.ogg" id="a7"]
+[ext_resource type="AudioStream" path="res://audio/music/blighted_reaches.ogg" id="a8"]
+[ext_resource type="AudioStream" path="res://audio/music/blossom_vale.ogg" id="a9"]
+[ext_resource type="AudioStream" path="res://audio/music/border_woods.ogg" id="a10"]
+[ext_resource type="AudioStream" path="res://audio/music/cottage.ogg" id="a11"]
+[ext_resource type="AudioStream" path="res://audio/music/eastern_woods.ogg" id="a12"]
+[ext_resource type="AudioStream" path="res://audio/music/fae_village.ogg" id="a13"]
+[ext_resource type="AudioStream" path="res://audio/music/film_eyes_open.ogg" id="a14"]
+[ext_resource type="AudioStream" path="res://audio/music/film_night_court.ogg" id="a15"]
+[ext_resource type="AudioStream" path="res://audio/music/film_silent_manor.ogg" id="a16"]
+[ext_resource type="AudioStream" path="res://audio/music/hill_of_the_rite.ogg" id="a17"]
+[ext_resource type="AudioStream" path="res://audio/music/horror.ogg" id="a18"]
+[ext_resource type="AudioStream" path="res://audio/music/hunting_forest.ogg" id="a19"]
+[ext_resource type="AudioStream" path="res://audio/music/manor_estate.ogg" id="a20"]
+[ext_resource type="AudioStream" path="res://audio/music/opening_film.ogg" id="a21"]
+[ext_resource type="AudioStream" path="res://audio/music/rosewild.ogg" id="a22"]
 [ext_resource type="AudioStream" path="res://audio/music/solstice_meadow.ogg" id="a23"]
 [ext_resource type="AudioStream" path="res://audio/music/starlight_glen.ogg" id="a24"]
 [ext_resource type="AudioStream" path="res://audio/music/suriel_glade.ogg" id="a25"]
@@ -768,7 +768,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c63"]
 script = ExtResource("2")
-id = &"music_blighted_reaches"
+id = &"music_autumn_foothills"
 streams = Array[AudioStream]([ExtResource("a7")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -778,7 +778,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c64"]
 script = ExtResource("2")
-id = &"music_blossom_vale"
+id = &"music_blighted_reaches"
 streams = Array[AudioStream]([ExtResource("a8")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -788,7 +788,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c65"]
 script = ExtResource("2")
-id = &"music_border_woods"
+id = &"music_blossom_vale"
 streams = Array[AudioStream]([ExtResource("a9")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -798,7 +798,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c66"]
 script = ExtResource("2")
-id = &"music_cottage"
+id = &"music_border_woods"
 streams = Array[AudioStream]([ExtResource("a10")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -808,17 +808,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c67"]
 script = ExtResource("2")
-id = &"music_dread"
-streams = Array[AudioStream]([ExtResource("a17")])
-volume_db = -8.0
-pitch_jitter = 0.00
-loop = true
-music = true
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c68"]
-script = ExtResource("2")
-id = &"music_eastern_woods"
+id = &"music_cottage"
 streams = Array[AudioStream]([ExtResource("a11")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -826,9 +816,19 @@ loop = true
 music = true
 max_distance = 40.0
 
+[sub_resource type="Resource" id="c68"]
+script = ExtResource("2")
+id = &"music_dread"
+streams = Array[AudioStream]([ExtResource("a18")])
+volume_db = -8.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
 [sub_resource type="Resource" id="c69"]
 script = ExtResource("2")
-id = &"music_fae_village"
+id = &"music_eastern_woods"
 streams = Array[AudioStream]([ExtResource("a12")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -838,17 +838,17 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c70"]
 script = ExtResource("2")
-id = &"music_film_eyes_open"
+id = &"music_fae_village"
 streams = Array[AudioStream]([ExtResource("a13")])
-volume_db = -2.0
+volume_db = -9.0
 pitch_jitter = 0.00
-loop = false
+loop = true
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c71"]
 script = ExtResource("2")
-id = &"music_film_night_court"
+id = &"music_film_eyes_open"
 streams = Array[AudioStream]([ExtResource("a14")])
 volume_db = -2.0
 pitch_jitter = 0.00
@@ -858,7 +858,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c72"]
 script = ExtResource("2")
-id = &"music_film_silent_manor"
+id = &"music_film_night_court"
 streams = Array[AudioStream]([ExtResource("a15")])
 volume_db = -2.0
 pitch_jitter = 0.00
@@ -868,18 +868,18 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c73"]
 script = ExtResource("2")
-id = &"music_hill_of_the_rite"
+id = &"music_film_silent_manor"
 streams = Array[AudioStream]([ExtResource("a16")])
-volume_db = -9.0
+volume_db = -2.0
 pitch_jitter = 0.00
-loop = true
+loop = false
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c74"]
 script = ExtResource("2")
-id = &"music_hunting_forest"
-streams = Array[AudioStream]([ExtResource("a18")])
+id = &"music_hill_of_the_rite"
+streams = Array[AudioStream]([ExtResource("a17")])
 volume_db = -9.0
 pitch_jitter = 0.00
 loop = true
@@ -888,7 +888,7 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c75"]
 script = ExtResource("2")
-id = &"music_manor_estate"
+id = &"music_hunting_forest"
 streams = Array[AudioStream]([ExtResource("a19")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -898,27 +898,27 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c76"]
 script = ExtResource("2")
-id = &"music_opening_film"
+id = &"music_manor_estate"
 streams = Array[AudioStream]([ExtResource("a20")])
-volume_db = -2.0
-pitch_jitter = 0.00
-loop = false
-music = true
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c77"]
-script = ExtResource("2")
-id = &"music_rosewild"
-streams = Array[AudioStream]([ExtResource("a21")])
 volume_db = -9.0
 pitch_jitter = 0.00
 loop = true
 music = true
 max_distance = 40.0
 
+[sub_resource type="Resource" id="c77"]
+script = ExtResource("2")
+id = &"music_opening_film"
+streams = Array[AudioStream]([ExtResource("a21")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = true
+max_distance = 40.0
+
 [sub_resource type="Resource" id="c78"]
 script = ExtResource("2")
-id = &"music_royal_coupling"
+id = &"music_rosewild"
 streams = Array[AudioStream]([ExtResource("a22")])
 volume_db = -9.0
 pitch_jitter = 0.00
@@ -1281,7 +1281,7 @@ space_beds = {
 &"workshop": &"amb_winter_wood"
 }
 space_music = {
-&"autumn_foothills": &"music_royal_coupling",
+&"autumn_foothills": &"music_autumn_foothills",
 &"blighted_reaches": &"music_blighted_reaches",
 &"blossom_vale": &"music_blossom_vale",
 &"border_woods": &"music_border_woods",

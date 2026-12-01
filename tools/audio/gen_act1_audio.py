@@ -999,10 +999,14 @@ def write_bank():
 
 def write_credits():
     lines = ["# Audio credits and licences", "",
-             "Every sound file below is self-made: synthesised from seeded noise and sine",
-             "partials by `%s` (no recordings, samples or downloads)." % GEN,
-             "Licence: CC0 1.0 (public domain dedication). Rebuild any file with",
-             "`python3 %s <name>`." % GEN, "",
+             "Two licences live in this folder:", "",
+             "- **Sound effects and ambience** (the first table): self-made, synthesised from",
+             "  seeded noise and sine partials by `%s` (no recordings, samples or" % GEN,
+             "  downloads). Licence: CC0 1.0 (public domain dedication). Rebuild any file with",
+             "  `python3 %s <name>`." % GEN,
+             "- **Soundtrack** (the last table, `audio/music/` except the `film_*` scores, which",
+             "  are self-made CC0): recorded music by Kevin MacLeod, licensed CC BY 4.0. It",
+             "  must be credited to players as listed there.", "",
              "| File | What it is | Source | Licence |", "|---|---|---|---|"]
     for name in sorted(SOUNDS):
         lines.append("| audio/%s.ogg | %s | self-made, `%s` | CC0 |" % (name, SOUNDS[name][2], GEN))
