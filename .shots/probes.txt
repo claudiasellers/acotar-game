@@ -1,0 +1,5 @@
+from clarity-lane L86-43
+quality look
+size 1920x1080
+timeout 900
+shot snarl res://tools/_probe/snarl_probe.tscn {out}
