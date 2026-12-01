@@ -273,7 +273,7 @@ func _on_flag_changed(flag: String, _value: Variant) -> void:
 
 
 func _update_score_hold(delta: float) -> void:
-	_scores.assign(_scores.filter(func(p: Node) -> bool: return is_instance_valid(p) and p.get_meta(&"cue", &"") != &""))
+	_scores.assign(_scores.filter(func(p: Variant) -> bool: return is_instance_valid(p) and (p as Node).get_meta(&"cue", &"") != &""))
 	var target := 1.0 if not _scores.is_empty() else 0.0
 	score_hold = move_toward(score_hold, target, delta / (SCORE_IN if target > 0.0 else SCORE_OUT))
 
