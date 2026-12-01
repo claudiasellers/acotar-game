@@ -9,6 +9,13 @@ extends Resource
 ## Space id -> music cue id. Spaces left out play no music (the book keeps the
 ## Spring Court arrival silent).
 @export var space_music: Dictionary = {}
+## Space id -> WorldState flag its music waits for; until the flag is set the
+## space keeps the hush (canon: the Spring Court arrival has no music, so the
+## court's music begins once her first dinner at the manor is eaten).
+@export var space_music_after: Dictionary = {}
+## The horror layer: a music cue that rises with dread over the space music
+## (wolves, the beast, the Suriel, naga, the Bogge, the Attor, the blight).
+@export var dread_music: StringName = &""
 ## Space id -> footstep surface (&"snow", &"wood", &"grass", &"stone").
 @export var space_surfaces: Dictionary = {}
 
