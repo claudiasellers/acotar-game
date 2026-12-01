@@ -177,7 +177,7 @@ func test_the_ride_is_played_from_the_cottage_road_to_the_steps() -> void:
 	assert_gt(ride._mark(&"through"), ride.seam_at(), "no way back, said once she is through")
 	for beat: StringName in [&"mounted", &"still", &"village", &"live", &"ash", &"faerie", &"lamb", &"smell_metal",
 			&"birds", &"warm", &"name", &"gate", &"magic", &"paint", &"stairs",
-			&"stray_mare", &"stray_growl", &"stray_roar", &"stray_block",
+			&"stray_growl", &"stray_roar", &"stray_block",
 			&"follow", &"mount_order", &"mare_waits", &"mount_now",
 			&"through", &"beautiful", &"reins", &"lore_food", &"lore_lie", &"lore_promise", &"get_down"]:
 		assert_false(director._of(DialogueLine.Trigger.SCENE, StringName("ride_north.%s" % beat)).is_empty(), "lines for %s" % beat)

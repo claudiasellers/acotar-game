@@ -57,6 +57,9 @@ var body: AnimatableBody3D
 var _moving: bool = false
 ## Where he looks while he stands (menace, block); INF to look where he goes.
 var _face: Vector3 = Vector3.INF
+## Seconds left of a snap turn (turn_on): he comes round on her at once, not easing.
+var _snap_turn: float = 0.0
+const SNAP_TURN_SECONDS := 0.4
 ## Out on the road (the ride north): his feet keep to the ground whatever he is
 ## doing, not only while he leads.
 var outdoors: bool = false
@@ -177,6 +180,21 @@ func menace(level: int, toward: Vector3) -> void:
 		CreatureSenses.emit_noise(get_tree(), global_position, 1.0)
 
 
+## The ride north, the moment she pulls away on the mare (owner, L86-43): he
+## wheels round on her quick as a cat, coils, lunges a stride at her with a
+## snap of the jaws and stays low and close, snarling (lunge_snarl, then the
+## held snarl). The next lead() sends him on.
+func turn_on(toward: Vector3) -> void:
+	visible = true
+	_destination = global_position
+	_face = toward
+	_snap_turn = SNAP_TURN_SECONDS
+	_set_stage(Stage.LOOM)
+	_play_once(&"lunge_snarl")
+	if is_inside_tree():
+		CreatureSenses.emit_noise(get_tree(), global_position, 1.0)
+
+
 ## The last tier: he circles round in front of her and blocks the road, horns
 ## low and fangs at her face, roaring, as at the cottage.
 func block(at: Vector3, toward: Vector3) -> void:
@@ -257,7 +275,7 @@ func _play_once(clip: StringName) -> void:
 
 
 ## Gait while he moves; at rest a held snarl while he is in the room, else idle.
-## Never cuts off a roar or snarl that is still playing.
+## Never cuts off a roar, snarl or lunge that is still playing.
 func _animate(moving: bool) -> void:
 	if _cast == null:
 		return
@@ -265,7 +283,7 @@ func _animate(moving: bool) -> void:
 	if anim == null:
 		return
 	var current := anim.current_animation
-	if not moving and anim.is_playing() and (current == &"roar" or current == &"snarl"):
+	if not moving and anim.is_playing() and (current == &"roar" or current == &"snarl" or current == &"lunge_snarl"):
 		return
 	var clip := &"idle"
 	if moving:
@@ -313,7 +331,8 @@ func _process(delta: float) -> void:
 	elif _face != Vector3.INF:
 		var look := _face - global_position
 		if Vector2(look.x, look.z).length() > 0.3:
-			rotation.y = lerp_angle(rotation.y, atan2(-look.x, -look.z), 6.0 * delta)
+			var rate := 22.0 if _snap_turn > 0.0 else 6.0
+			rotation.y = lerp_angle(rotation.y, atan2(-look.x, -look.z), minf(rate * delta, 1.0))
 	elif _bursting:
 		_bursting = false
 	elif stage == Stage.PATROL:
@@ -322,6 +341,7 @@ func _process(delta: float) -> void:
 	elif stage == Stage.WITHDRAW:
 		_set_stage(Stage.GONE)
 		visible = false
+	_snap_turn = maxf(_snap_turn - delta, 0.0)
 	_breath += delta
 	if _model:
 		_model.scale = Vector3.ONE * body_scale * (1.0 + sin(_breath * 1.3) * 0.015 * (0.5 + intensity))
