@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundBank" load_steps=220 format=3]
+[gd_resource type="Resource" script_class="SoundBank" load_steps=248 format=3]
 
 [ext_resource type="Script" path="res://systems/audio/sound_bank.gd" id="1"]
 [ext_resource type="Script" path="res://systems/audio/sound_cue.gd" id="2"]
@@ -9,118 +9,132 @@
 [ext_resource type="AudioStream" path="res://audio/amb/village.ogg" id="a4"]
 [ext_resource type="AudioStream" path="res://audio/amb/wall_seam.ogg" id="a5"]
 [ext_resource type="AudioStream" path="res://audio/amb/winter_wood.ogg" id="a6"]
-[ext_resource type="AudioStream" path="res://audio/music/cottage.ogg" id="a7"]
-[ext_resource type="AudioStream" path="res://audio/music/film_eyes_open.ogg" id="a8"]
-[ext_resource type="AudioStream" path="res://audio/music/film_night_court.ogg" id="a9"]
-[ext_resource type="AudioStream" path="res://audio/music/film_silent_manor.ogg" id="a10"]
-[ext_resource type="AudioStream" path="res://audio/music/opening_film.ogg" id="a11"]
-[ext_resource type="AudioStream" path="res://audio/music/spring_estate.ogg" id="a12"]
-[ext_resource type="AudioStream" path="res://audio/music/village.ogg" id="a13"]
-[ext_resource type="AudioStream" path="res://audio/music/winter_forest.ogg" id="a14"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_ash.ogg" id="a15"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_barbed.ogg" id="a16"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_fire.ogg" id="a17"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_frost.ogg" id="a18"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_light.ogg" id="a19"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_lure.ogg" id="a20"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_rope.ogg" id="a21"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_signal.ogg" id="a22"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_sleep.ogg" id="a23"]
-[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_wood.ogg" id="a24"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/bellow_murderers.ogg" id="a25"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/bellow_who.ogg" id="a26"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/claws.ogg" id="a27"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/cottage_rattle.ogg" id="a28"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/door_smash.ogg" id="a29"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_1.ogg" id="a30"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_2.ogg" id="a31"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_3.ogg" id="a32"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/heartbeat.ogg" id="a33"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/huff.ogg" id="a34"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/roar.ogg" id="a35"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/snap_arrow.ogg" id="a36"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/snarl_loop.ogg" id="a37"]
-[ext_resource type="AudioStream" path="res://audio/sfx/beast/throw_glance.ogg" id="a38"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bogge/passed.ogg" id="a39"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bogge/presence.ogg" id="a40"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_1.ogg" id="a41"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_2.ogg" id="a42"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_3.ogg" id="a43"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/bash.ogg" id="a44"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/break.ogg" id="a45"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/creak_loop.ogg" id="a46"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/draw.ogg" id="a47"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/empty_pat.ogg" id="a48"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/focus_in.ogg" id="a49"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/focus_out.ogg" id="a50"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/heartbeat.ogg" id="a51"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_flesh.ogg" id="a52"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_snow.ogg" id="a53"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_stone.ogg" id="a54"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_wood.ogg" id="a55"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/let_down.ogg" id="a56"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/release.ogg" id="a57"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_ash.ogg" id="a58"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_gilded.ogg" id="a59"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_recurve.ogg" id="a60"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_warbow.ogg" id="a61"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/retrieve.ogg" id="a62"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/whoosh.ogg" id="a63"]
-[ext_resource type="AudioStream" path="res://audio/sfx/bow/winded.ogg" id="a64"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_1.ogg" id="a65"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_2.ogg" id="a66"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_3.ogg" id="a67"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_4.ogg" id="a68"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/jump.ogg" id="a69"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/land_snow.ogg" id="a70"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_1.ogg" id="a71"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_2.ogg" id="a72"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_3.ogg" id="a73"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_4.ogg" id="a74"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_5.ogg" id="a75"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_1.ogg" id="a76"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_2.ogg" id="a77"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_3.ogg" id="a78"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_4.ogg" id="a79"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_1.ogg" id="a80"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_2.ogg" id="a81"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_3.ogg" id="a82"]
-[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_4.ogg" id="a83"]
-[ext_resource type="AudioStream" path="res://audio/sfx/horror/wrong.ogg" id="a84"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/attack.ogg" id="a85"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/death.ogg" id="a86"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_1.ogg" id="a87"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_2.ogg" id="a88"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_3.ogg" id="a89"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/hurt.ogg" id="a90"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/strike.ogg" id="a91"]
-[ext_resource type="AudioStream" path="res://audio/sfx/naga/throat_tear.ogg" id="a92"]
-[ext_resource type="AudioStream" path="res://audio/sfx/prey/deer_lost.ogg" id="a93"]
-[ext_resource type="AudioStream" path="res://audio/sfx/prey/hare_lost.ogg" id="a94"]
-[ext_resource type="AudioStream" path="res://audio/sfx/puca/dart.ogg" id="a95"]
-[ext_resource type="AudioStream" path="res://audio/sfx/puca/ripple.ogg" id="a96"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/scream.ogg" id="a97"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_creak.ogg" id="a98"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_release.ogg" id="a99"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_snap.ogg" id="a100"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/sniff.ogg" id="a101"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_1.ogg" id="a102"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_2.ogg" id="a103"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_3.ogg" id="a104"]
-[ext_resource type="AudioStream" path="res://audio/sfx/suriel/warning.ogg" id="a105"]
-[ext_resource type="AudioStream" path="res://audio/sfx/tamlin/blood_drip.ogg" id="a106"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wolf/bark_pain.ogg" id="a107"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wolf/death.ogg" id="a108"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wolf/growl_low.ogg" id="a109"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wolf/pack_growl.ogg" id="a110"]
-[ext_resource type="AudioStream" path="res://audio/sfx/wolf/seize.ogg" id="a111"]
-[ext_resource type="AudioStream" path="res://audio/ui/celebrate.ogg" id="a112"]
-[ext_resource type="AudioStream" path="res://audio/ui/click.ogg" id="a113"]
-[ext_resource type="AudioStream" path="res://audio/ui/close.ogg" id="a114"]
-[ext_resource type="AudioStream" path="res://audio/ui/deny.ogg" id="a115"]
-[ext_resource type="AudioStream" path="res://audio/ui/hover.ogg" id="a116"]
-[ext_resource type="AudioStream" path="res://audio/ui/open.ogg" id="a117"]
-[ext_resource type="AudioStream" path="res://audio/ui/satchel_pickup.ogg" id="a118"]
+[ext_resource type="AudioStream" path="res://audio/music/autumn_foothills.ogg" id="a7"]
+[ext_resource type="AudioStream" path="res://audio/music/blighted_reaches.ogg" id="a8"]
+[ext_resource type="AudioStream" path="res://audio/music/blossom_vale.ogg" id="a9"]
+[ext_resource type="AudioStream" path="res://audio/music/border_woods.ogg" id="a10"]
+[ext_resource type="AudioStream" path="res://audio/music/cottage.ogg" id="a11"]
+[ext_resource type="AudioStream" path="res://audio/music/eastern_woods.ogg" id="a12"]
+[ext_resource type="AudioStream" path="res://audio/music/fae_village.ogg" id="a13"]
+[ext_resource type="AudioStream" path="res://audio/music/film_eyes_open.ogg" id="a14"]
+[ext_resource type="AudioStream" path="res://audio/music/film_night_court.ogg" id="a15"]
+[ext_resource type="AudioStream" path="res://audio/music/film_silent_manor.ogg" id="a16"]
+[ext_resource type="AudioStream" path="res://audio/music/hill_of_the_rite.ogg" id="a17"]
+[ext_resource type="AudioStream" path="res://audio/music/horror.ogg" id="a18"]
+[ext_resource type="AudioStream" path="res://audio/music/hunting_forest.ogg" id="a19"]
+[ext_resource type="AudioStream" path="res://audio/music/manor_estate.ogg" id="a20"]
+[ext_resource type="AudioStream" path="res://audio/music/opening_film.ogg" id="a21"]
+[ext_resource type="AudioStream" path="res://audio/music/rosewild.ogg" id="a22"]
+[ext_resource type="AudioStream" path="res://audio/music/solstice_meadow.ogg" id="a23"]
+[ext_resource type="AudioStream" path="res://audio/music/starlight_glen.ogg" id="a24"]
+[ext_resource type="AudioStream" path="res://audio/music/suriel_glade.ogg" id="a25"]
+[ext_resource type="AudioStream" path="res://audio/music/village.ogg" id="a26"]
+[ext_resource type="AudioStream" path="res://audio/music/western_fells.ogg" id="a27"]
+[ext_resource type="AudioStream" path="res://audio/music/workshop.ogg" id="a28"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_ash.ogg" id="a29"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_barbed.ogg" id="a30"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_fire.ogg" id="a31"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_frost.ogg" id="a32"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_light.ogg" id="a33"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_lure.ogg" id="a34"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_rope.ogg" id="a35"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_signal.ogg" id="a36"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_sleep.ogg" id="a37"]
+[ext_resource type="AudioStream" path="res://audio/sfx/arrow/select_wood.ogg" id="a38"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/bellow_murderers.ogg" id="a39"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/bellow_who.ogg" id="a40"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/claws.ogg" id="a41"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/cottage_rattle.ogg" id="a42"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/door_smash.ogg" id="a43"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_1.ogg" id="a44"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_2.ogg" id="a45"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/footfall_3.ogg" id="a46"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/heartbeat.ogg" id="a47"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/huff.ogg" id="a48"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/roar.ogg" id="a49"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/snap_arrow.ogg" id="a50"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/snarl_loop.ogg" id="a51"]
+[ext_resource type="AudioStream" path="res://audio/sfx/beast/throw_glance.ogg" id="a52"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bogge/passed.ogg" id="a53"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bogge/presence.ogg" id="a54"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_1.ogg" id="a55"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_2.ogg" id="a56"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bogge/whisper_3.ogg" id="a57"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/bash.ogg" id="a58"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/break.ogg" id="a59"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/creak_loop.ogg" id="a60"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/draw.ogg" id="a61"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/empty_pat.ogg" id="a62"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/focus_in.ogg" id="a63"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/focus_out.ogg" id="a64"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/heartbeat.ogg" id="a65"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_flesh.ogg" id="a66"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_snow.ogg" id="a67"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_stone.ogg" id="a68"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/hit_wood.ogg" id="a69"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/let_down.ogg" id="a70"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/release.ogg" id="a71"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_ash.ogg" id="a72"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_gilded.ogg" id="a73"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_recurve.ogg" id="a74"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/release_warbow.ogg" id="a75"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/retrieve.ogg" id="a76"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/whoosh.ogg" id="a77"]
+[ext_resource type="AudioStream" path="res://audio/sfx/bow/winded.ogg" id="a78"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_1.ogg" id="a79"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_2.ogg" id="a80"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_3.ogg" id="a81"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/grass_4.ogg" id="a82"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/jump.ogg" id="a83"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/land_snow.ogg" id="a84"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_1.ogg" id="a85"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_2.ogg" id="a86"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_3.ogg" id="a87"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_4.ogg" id="a88"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/snow_5.ogg" id="a89"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_1.ogg" id="a90"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_2.ogg" id="a91"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_3.ogg" id="a92"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/stone_4.ogg" id="a93"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_1.ogg" id="a94"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_2.ogg" id="a95"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_3.ogg" id="a96"]
+[ext_resource type="AudioStream" path="res://audio/sfx/foot/wood_4.ogg" id="a97"]
+[ext_resource type="AudioStream" path="res://audio/sfx/horror/wrong.ogg" id="a98"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/attack.ogg" id="a99"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/death.ogg" id="a100"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_1.ogg" id="a101"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_2.ogg" id="a102"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/hiss_3.ogg" id="a103"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/hurt.ogg" id="a104"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/strike.ogg" id="a105"]
+[ext_resource type="AudioStream" path="res://audio/sfx/naga/throat_tear.ogg" id="a106"]
+[ext_resource type="AudioStream" path="res://audio/sfx/prey/deer_lost.ogg" id="a107"]
+[ext_resource type="AudioStream" path="res://audio/sfx/prey/hare_lost.ogg" id="a108"]
+[ext_resource type="AudioStream" path="res://audio/sfx/puca/dart.ogg" id="a109"]
+[ext_resource type="AudioStream" path="res://audio/sfx/puca/ripple.ogg" id="a110"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/scream.ogg" id="a111"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_creak.ogg" id="a112"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_release.ogg" id="a113"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/snare_snap.ogg" id="a114"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/sniff.ogg" id="a115"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_1.ogg" id="a116"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_2.ogg" id="a117"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/voice_3.ogg" id="a118"]
+[ext_resource type="AudioStream" path="res://audio/sfx/suriel/warning.ogg" id="a119"]
+[ext_resource type="AudioStream" path="res://audio/sfx/tamlin/blood_drip.ogg" id="a120"]
+[ext_resource type="AudioStream" path="res://audio/sfx/wolf/bark_pain.ogg" id="a121"]
+[ext_resource type="AudioStream" path="res://audio/sfx/wolf/death.ogg" id="a122"]
+[ext_resource type="AudioStream" path="res://audio/sfx/wolf/growl_low.ogg" id="a123"]
+[ext_resource type="AudioStream" path="res://audio/sfx/wolf/pack_growl.ogg" id="a124"]
+[ext_resource type="AudioStream" path="res://audio/sfx/wolf/seize.ogg" id="a125"]
+[ext_resource type="AudioStream" path="res://audio/ui/celebrate.ogg" id="a126"]
+[ext_resource type="AudioStream" path="res://audio/ui/click.ogg" id="a127"]
+[ext_resource type="AudioStream" path="res://audio/ui/close.ogg" id="a128"]
+[ext_resource type="AudioStream" path="res://audio/ui/deny.ogg" id="a129"]
+[ext_resource type="AudioStream" path="res://audio/ui/hover.ogg" id="a130"]
+[ext_resource type="AudioStream" path="res://audio/ui/open.ogg" id="a131"]
+[ext_resource type="AudioStream" path="res://audio/ui/satchel_pickup.ogg" id="a132"]
 
 [sub_resource type="Resource" id="c0"]
 script = ExtResource("2")
@@ -195,7 +209,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c7"]
 script = ExtResource("2")
 id = &"arrow_retrieve"
-streams = Array[AudioStream]([ExtResource("a62")])
+streams = Array[AudioStream]([ExtResource("a76")])
 volume_db = -8.0
 pitch_jitter = 0.06
 loop = false
@@ -205,7 +219,7 @@ max_distance = 20.0
 [sub_resource type="Resource" id="c8"]
 script = ExtResource("2")
 id = &"arrow_select_ash"
-streams = Array[AudioStream]([ExtResource("a15")])
+streams = Array[AudioStream]([ExtResource("a29")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -215,7 +229,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c9"]
 script = ExtResource("2")
 id = &"arrow_select_barbed"
-streams = Array[AudioStream]([ExtResource("a16")])
+streams = Array[AudioStream]([ExtResource("a30")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -225,7 +239,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c10"]
 script = ExtResource("2")
 id = &"arrow_select_fire"
-streams = Array[AudioStream]([ExtResource("a17")])
+streams = Array[AudioStream]([ExtResource("a31")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -235,7 +249,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c11"]
 script = ExtResource("2")
 id = &"arrow_select_frost"
-streams = Array[AudioStream]([ExtResource("a18")])
+streams = Array[AudioStream]([ExtResource("a32")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -245,7 +259,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c12"]
 script = ExtResource("2")
 id = &"arrow_select_light"
-streams = Array[AudioStream]([ExtResource("a19")])
+streams = Array[AudioStream]([ExtResource("a33")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -255,7 +269,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c13"]
 script = ExtResource("2")
 id = &"arrow_select_lure"
-streams = Array[AudioStream]([ExtResource("a20")])
+streams = Array[AudioStream]([ExtResource("a34")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -265,7 +279,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c14"]
 script = ExtResource("2")
 id = &"arrow_select_rope"
-streams = Array[AudioStream]([ExtResource("a21")])
+streams = Array[AudioStream]([ExtResource("a35")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -275,7 +289,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c15"]
 script = ExtResource("2")
 id = &"arrow_select_signal"
-streams = Array[AudioStream]([ExtResource("a22")])
+streams = Array[AudioStream]([ExtResource("a36")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -285,7 +299,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c16"]
 script = ExtResource("2")
 id = &"arrow_select_sleep"
-streams = Array[AudioStream]([ExtResource("a23")])
+streams = Array[AudioStream]([ExtResource("a37")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -295,7 +309,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c17"]
 script = ExtResource("2")
 id = &"arrow_select_wood"
-streams = Array[AudioStream]([ExtResource("a24")])
+streams = Array[AudioStream]([ExtResource("a38")])
 volume_db = -10.0
 pitch_jitter = 0.02
 loop = false
@@ -305,7 +319,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c18"]
 script = ExtResource("2")
 id = &"beast_bellow_murderers"
-streams = Array[AudioStream]([ExtResource("a25")])
+streams = Array[AudioStream]([ExtResource("a39")])
 volume_db = 2.0
 pitch_jitter = 0.00
 loop = false
@@ -315,7 +329,7 @@ max_distance = 150.0
 [sub_resource type="Resource" id="c19"]
 script = ExtResource("2")
 id = &"beast_bellow_who"
-streams = Array[AudioStream]([ExtResource("a26")])
+streams = Array[AudioStream]([ExtResource("a40")])
 volume_db = 2.0
 pitch_jitter = 0.00
 loop = false
@@ -325,7 +339,7 @@ max_distance = 150.0
 [sub_resource type="Resource" id="c20"]
 script = ExtResource("2")
 id = &"beast_claws"
-streams = Array[AudioStream]([ExtResource("a27")])
+streams = Array[AudioStream]([ExtResource("a41")])
 volume_db = 0.0
 pitch_jitter = 0.00
 loop = false
@@ -335,7 +349,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c21"]
 script = ExtResource("2")
 id = &"beast_cottage_rattle"
-streams = Array[AudioStream]([ExtResource("a28")])
+streams = Array[AudioStream]([ExtResource("a42")])
 volume_db = -2.0
 pitch_jitter = 0.00
 loop = false
@@ -345,7 +359,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c22"]
 script = ExtResource("2")
 id = &"beast_door_smash"
-streams = Array[AudioStream]([ExtResource("a29")])
+streams = Array[AudioStream]([ExtResource("a43")])
 volume_db = 0.0
 pitch_jitter = 0.00
 loop = false
@@ -355,7 +369,7 @@ max_distance = 120.0
 [sub_resource type="Resource" id="c23"]
 script = ExtResource("2")
 id = &"beast_footfall"
-streams = Array[AudioStream]([ExtResource("a30"), ExtResource("a31"), ExtResource("a32")])
+streams = Array[AudioStream]([ExtResource("a44"), ExtResource("a45"), ExtResource("a46")])
 volume_db = -2.0
 pitch_jitter = 0.05
 loop = false
@@ -365,7 +379,7 @@ max_distance = 100.0
 [sub_resource type="Resource" id="c24"]
 script = ExtResource("2")
 id = &"beast_heartbeat"
-streams = Array[AudioStream]([ExtResource("a33")])
+streams = Array[AudioStream]([ExtResource("a47")])
 volume_db = -4.0
 pitch_jitter = 0.00
 loop = true
@@ -375,7 +389,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c25"]
 script = ExtResource("2")
 id = &"beast_huff"
-streams = Array[AudioStream]([ExtResource("a34")])
+streams = Array[AudioStream]([ExtResource("a48")])
 volume_db = -4.0
 pitch_jitter = 0.05
 loop = false
@@ -385,7 +399,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c26"]
 script = ExtResource("2")
 id = &"beast_roar"
-streams = Array[AudioStream]([ExtResource("a35")])
+streams = Array[AudioStream]([ExtResource("a49")])
 volume_db = 2.0
 pitch_jitter = 0.00
 loop = false
@@ -395,7 +409,7 @@ max_distance = 150.0
 [sub_resource type="Resource" id="c27"]
 script = ExtResource("2")
 id = &"beast_snap_arrow"
-streams = Array[AudioStream]([ExtResource("a36")])
+streams = Array[AudioStream]([ExtResource("a50")])
 volume_db = -2.0
 pitch_jitter = 0.00
 loop = false
@@ -405,7 +419,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c28"]
 script = ExtResource("2")
 id = &"beast_snarl"
-streams = Array[AudioStream]([ExtResource("a37")])
+streams = Array[AudioStream]([ExtResource("a51")])
 volume_db = -4.0
 pitch_jitter = 0.00
 loop = true
@@ -415,7 +429,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c29"]
 script = ExtResource("2")
 id = &"beast_throw_glance"
-streams = Array[AudioStream]([ExtResource("a38")])
+streams = Array[AudioStream]([ExtResource("a52")])
 volume_db = -2.0
 pitch_jitter = 0.04
 loop = false
@@ -425,7 +439,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c30"]
 script = ExtResource("2")
 id = &"blood_drip"
-streams = Array[AudioStream]([ExtResource("a106")])
+streams = Array[AudioStream]([ExtResource("a120")])
 volume_db = -4.0
 pitch_jitter = 0.04
 loop = false
@@ -435,7 +449,7 @@ max_distance = 15.0
 [sub_resource type="Resource" id="c31"]
 script = ExtResource("2")
 id = &"bogge_passed"
-streams = Array[AudioStream]([ExtResource("a39")])
+streams = Array[AudioStream]([ExtResource("a53")])
 volume_db = -4.0
 pitch_jitter = 0.00
 loop = false
@@ -445,7 +459,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c32"]
 script = ExtResource("2")
 id = &"bogge_presence"
-streams = Array[AudioStream]([ExtResource("a40")])
+streams = Array[AudioStream]([ExtResource("a54")])
 volume_db = -2.0
 pitch_jitter = 0.00
 loop = true
@@ -455,7 +469,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c33"]
 script = ExtResource("2")
 id = &"bogge_whisper"
-streams = Array[AudioStream]([ExtResource("a41"), ExtResource("a42"), ExtResource("a43")])
+streams = Array[AudioStream]([ExtResource("a55"), ExtResource("a56"), ExtResource("a57")])
 volume_db = -3.0
 pitch_jitter = 0.04
 loop = false
@@ -465,7 +479,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c34"]
 script = ExtResource("2")
 id = &"bow_bash"
-streams = Array[AudioStream]([ExtResource("a44")])
+streams = Array[AudioStream]([ExtResource("a58")])
 volume_db = -3.0
 pitch_jitter = 0.06
 loop = false
@@ -475,7 +489,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c35"]
 script = ExtResource("2")
 id = &"bow_break"
-streams = Array[AudioStream]([ExtResource("a45")])
+streams = Array[AudioStream]([ExtResource("a59")])
 volume_db = -4.0
 pitch_jitter = 0.08
 loop = false
@@ -485,7 +499,7 @@ max_distance = 50.0
 [sub_resource type="Resource" id="c36"]
 script = ExtResource("2")
 id = &"bow_creak"
-streams = Array[AudioStream]([ExtResource("a46")])
+streams = Array[AudioStream]([ExtResource("a60")])
 volume_db = -10.0
 pitch_jitter = 0.00
 loop = true
@@ -495,7 +509,7 @@ max_distance = 20.0
 [sub_resource type="Resource" id="c37"]
 script = ExtResource("2")
 id = &"bow_draw"
-streams = Array[AudioStream]([ExtResource("a47")])
+streams = Array[AudioStream]([ExtResource("a61")])
 volume_db = -6.0
 pitch_jitter = 0.00
 loop = false
@@ -505,7 +519,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c38"]
 script = ExtResource("2")
 id = &"bow_empty"
-streams = Array[AudioStream]([ExtResource("a48")])
+streams = Array[AudioStream]([ExtResource("a62")])
 volume_db = -8.0
 pitch_jitter = 0.05
 loop = false
@@ -515,7 +529,7 @@ max_distance = 20.0
 [sub_resource type="Resource" id="c39"]
 script = ExtResource("2")
 id = &"bow_focus_in"
-streams = Array[AudioStream]([ExtResource("a49")])
+streams = Array[AudioStream]([ExtResource("a63")])
 volume_db = -10.0
 pitch_jitter = 0.03
 loop = false
@@ -525,7 +539,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c40"]
 script = ExtResource("2")
 id = &"bow_focus_out"
-streams = Array[AudioStream]([ExtResource("a50")])
+streams = Array[AudioStream]([ExtResource("a64")])
 volume_db = -11.0
 pitch_jitter = 0.03
 loop = false
@@ -535,7 +549,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c41"]
 script = ExtResource("2")
 id = &"bow_heartbeat"
-streams = Array[AudioStream]([ExtResource("a51")])
+streams = Array[AudioStream]([ExtResource("a65")])
 volume_db = -8.0
 pitch_jitter = 0.00
 loop = true
@@ -545,7 +559,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c42"]
 script = ExtResource("2")
 id = &"bow_hit_flesh"
-streams = Array[AudioStream]([ExtResource("a52")])
+streams = Array[AudioStream]([ExtResource("a66")])
 volume_db = -2.0
 pitch_jitter = 0.06
 loop = false
@@ -555,7 +569,7 @@ max_distance = 80.0
 [sub_resource type="Resource" id="c43"]
 script = ExtResource("2")
 id = &"bow_hit_snow"
-streams = Array[AudioStream]([ExtResource("a53")])
+streams = Array[AudioStream]([ExtResource("a67")])
 volume_db = -4.0
 pitch_jitter = 0.10
 loop = false
@@ -565,7 +579,7 @@ max_distance = 50.0
 [sub_resource type="Resource" id="c44"]
 script = ExtResource("2")
 id = &"bow_hit_stone"
-streams = Array[AudioStream]([ExtResource("a54")])
+streams = Array[AudioStream]([ExtResource("a68")])
 volume_db = -3.0
 pitch_jitter = 0.08
 loop = false
@@ -575,7 +589,7 @@ max_distance = 70.0
 [sub_resource type="Resource" id="c45"]
 script = ExtResource("2")
 id = &"bow_hit_wood"
-streams = Array[AudioStream]([ExtResource("a55")])
+streams = Array[AudioStream]([ExtResource("a69")])
 volume_db = -2.0
 pitch_jitter = 0.08
 loop = false
@@ -585,7 +599,7 @@ max_distance = 80.0
 [sub_resource type="Resource" id="c46"]
 script = ExtResource("2")
 id = &"bow_let_down"
-streams = Array[AudioStream]([ExtResource("a56")])
+streams = Array[AudioStream]([ExtResource("a70")])
 volume_db = -8.0
 pitch_jitter = 0.05
 loop = false
@@ -595,7 +609,7 @@ max_distance = 20.0
 [sub_resource type="Resource" id="c47"]
 script = ExtResource("2")
 id = &"bow_release"
-streams = Array[AudioStream]([ExtResource("a57")])
+streams = Array[AudioStream]([ExtResource("a71")])
 volume_db = -2.0
 pitch_jitter = 0.04
 loop = false
@@ -605,7 +619,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c48"]
 script = ExtResource("2")
 id = &"bow_release_ash"
-streams = Array[AudioStream]([ExtResource("a58")])
+streams = Array[AudioStream]([ExtResource("a72")])
 volume_db = -2.0
 pitch_jitter = 0.00
 loop = false
@@ -615,7 +629,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c49"]
 script = ExtResource("2")
 id = &"bow_release_fae_recurve"
-streams = Array[AudioStream]([ExtResource("a60")])
+streams = Array[AudioStream]([ExtResource("a74")])
 volume_db = -4.0
 pitch_jitter = 0.04
 loop = false
@@ -625,7 +639,7 @@ max_distance = 50.0
 [sub_resource type="Resource" id="c50"]
 script = ExtResource("2")
 id = &"bow_release_gilded_bow"
-streams = Array[AudioStream]([ExtResource("a59")])
+streams = Array[AudioStream]([ExtResource("a73")])
 volume_db = -3.0
 pitch_jitter = 0.02
 loop = false
@@ -635,7 +649,7 @@ max_distance = 60.0
 [sub_resource type="Resource" id="c51"]
 script = ExtResource("2")
 id = &"bow_release_sentry_warbow"
-streams = Array[AudioStream]([ExtResource("a61")])
+streams = Array[AudioStream]([ExtResource("a75")])
 volume_db = -1.0
 pitch_jitter = 0.03
 loop = false
@@ -645,7 +659,7 @@ max_distance = 70.0
 [sub_resource type="Resource" id="c52"]
 script = ExtResource("2")
 id = &"bow_whoosh"
-streams = Array[AudioStream]([ExtResource("a63")])
+streams = Array[AudioStream]([ExtResource("a77")])
 volume_db = -6.0
 pitch_jitter = 0.08
 loop = false
@@ -655,7 +669,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c53"]
 script = ExtResource("2")
 id = &"breath_winded"
-streams = Array[AudioStream]([ExtResource("a64")])
+streams = Array[AudioStream]([ExtResource("a78")])
 volume_db = -7.0
 pitch_jitter = 0.04
 loop = false
@@ -665,7 +679,7 @@ max_distance = 40.0
 [sub_resource type="Resource" id="c54"]
 script = ExtResource("2")
 id = &"deer_lost"
-streams = Array[AudioStream]([ExtResource("a93")])
+streams = Array[AudioStream]([ExtResource("a107")])
 volume_db = -2.0
 pitch_jitter = 0.04
 loop = false
@@ -675,7 +689,7 @@ max_distance = 90.0
 [sub_resource type="Resource" id="c55"]
 script = ExtResource("2")
 id = &"foot_grass"
-streams = Array[AudioStream]([ExtResource("a65"), ExtResource("a66"), ExtResource("a67"), ExtResource("a68")])
+streams = Array[AudioStream]([ExtResource("a79"), ExtResource("a80"), ExtResource("a81"), ExtResource("a82")])
 volume_db = -8.0
 pitch_jitter = 0.08
 loop = false
@@ -685,7 +699,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c56"]
 script = ExtResource("2")
 id = &"foot_jump"
-streams = Array[AudioStream]([ExtResource("a69")])
+streams = Array[AudioStream]([ExtResource("a83")])
 volume_db = -10.0
 pitch_jitter = 0.08
 loop = false
@@ -695,7 +709,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c57"]
 script = ExtResource("2")
 id = &"foot_land_snow"
-streams = Array[AudioStream]([ExtResource("a70")])
+streams = Array[AudioStream]([ExtResource("a84")])
 volume_db = -4.0
 pitch_jitter = 0.05
 loop = false
@@ -705,7 +719,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c58"]
 script = ExtResource("2")
 id = &"foot_snow"
-streams = Array[AudioStream]([ExtResource("a71"), ExtResource("a72"), ExtResource("a73"), ExtResource("a74"), ExtResource("a75")])
+streams = Array[AudioStream]([ExtResource("a85"), ExtResource("a86"), ExtResource("a87"), ExtResource("a88"), ExtResource("a89")])
 volume_db = -8.0
 pitch_jitter = 0.08
 loop = false
@@ -715,7 +729,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c59"]
 script = ExtResource("2")
 id = &"foot_stone"
-streams = Array[AudioStream]([ExtResource("a76"), ExtResource("a77"), ExtResource("a78"), ExtResource("a79")])
+streams = Array[AudioStream]([ExtResource("a90"), ExtResource("a91"), ExtResource("a92"), ExtResource("a93")])
 volume_db = -8.0
 pitch_jitter = 0.06
 loop = false
@@ -725,7 +739,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c60"]
 script = ExtResource("2")
 id = &"foot_wood"
-streams = Array[AudioStream]([ExtResource("a80"), ExtResource("a81"), ExtResource("a82"), ExtResource("a83")])
+streams = Array[AudioStream]([ExtResource("a94"), ExtResource("a95"), ExtResource("a96"), ExtResource("a97")])
 volume_db = -8.0
 pitch_jitter = 0.06
 loop = false
@@ -735,7 +749,7 @@ max_distance = 30.0
 [sub_resource type="Resource" id="c61"]
 script = ExtResource("2")
 id = &"hare_lost"
-streams = Array[AudioStream]([ExtResource("a94")])
+streams = Array[AudioStream]([ExtResource("a108")])
 volume_db = -4.0
 pitch_jitter = 0.05
 loop = false
@@ -745,7 +759,7 @@ max_distance = 70.0
 [sub_resource type="Resource" id="c62"]
 script = ExtResource("2")
 id = &"horror_wrong"
-streams = Array[AudioStream]([ExtResource("a84")])
+streams = Array[AudioStream]([ExtResource("a98")])
 volume_db = -6.0
 pitch_jitter = 0.05
 loop = false
@@ -754,9 +768,9 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c63"]
 script = ExtResource("2")
-id = &"music_cottage"
+id = &"music_autumn_foothills"
 streams = Array[AudioStream]([ExtResource("a7")])
-volume_db = -6.0
+volume_db = -9.0
 pitch_jitter = 0.00
 loop = true
 music = true
@@ -764,49 +778,49 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c64"]
 script = ExtResource("2")
-id = &"music_film_eyes_open"
+id = &"music_blighted_reaches"
 streams = Array[AudioStream]([ExtResource("a8")])
-volume_db = -2.0
+volume_db = -9.0
 pitch_jitter = 0.00
-loop = false
+loop = true
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c65"]
 script = ExtResource("2")
-id = &"music_film_night_court"
+id = &"music_blossom_vale"
 streams = Array[AudioStream]([ExtResource("a9")])
-volume_db = -2.0
+volume_db = -9.0
 pitch_jitter = 0.00
-loop = false
+loop = true
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c66"]
 script = ExtResource("2")
-id = &"music_film_silent_manor"
+id = &"music_border_woods"
 streams = Array[AudioStream]([ExtResource("a10")])
-volume_db = -2.0
+volume_db = -9.0
 pitch_jitter = 0.00
-loop = false
+loop = true
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c67"]
 script = ExtResource("2")
-id = &"music_opening_film"
+id = &"music_cottage"
 streams = Array[AudioStream]([ExtResource("a11")])
-volume_db = -2.0
+volume_db = -9.0
 pitch_jitter = 0.00
-loop = false
+loop = true
 music = true
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c68"]
 script = ExtResource("2")
-id = &"music_spring_estate"
-streams = Array[AudioStream]([ExtResource("a12")])
-volume_db = -6.0
+id = &"music_dread"
+streams = Array[AudioStream]([ExtResource("a18")])
+volume_db = -8.0
 pitch_jitter = 0.00
 loop = true
 music = true
@@ -814,9 +828,9 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c69"]
 script = ExtResource("2")
-id = &"music_village"
-streams = Array[AudioStream]([ExtResource("a13")])
-volume_db = -6.0
+id = &"music_eastern_woods"
+streams = Array[AudioStream]([ExtResource("a12")])
+volume_db = -9.0
 pitch_jitter = 0.00
 loop = true
 music = true
@@ -824,9 +838,9 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c70"]
 script = ExtResource("2")
-id = &"music_winter_forest"
-streams = Array[AudioStream]([ExtResource("a14")])
-volume_db = -4.0
+id = &"music_fae_village"
+streams = Array[AudioStream]([ExtResource("a13")])
+volume_db = -9.0
 pitch_jitter = 0.00
 loop = true
 music = true
@@ -834,268 +848,408 @@ max_distance = 40.0
 
 [sub_resource type="Resource" id="c71"]
 script = ExtResource("2")
+id = &"music_film_eyes_open"
+streams = Array[AudioStream]([ExtResource("a14")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c72"]
+script = ExtResource("2")
+id = &"music_film_night_court"
+streams = Array[AudioStream]([ExtResource("a15")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c73"]
+script = ExtResource("2")
+id = &"music_film_silent_manor"
+streams = Array[AudioStream]([ExtResource("a16")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c74"]
+script = ExtResource("2")
+id = &"music_hill_of_the_rite"
+streams = Array[AudioStream]([ExtResource("a17")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c75"]
+script = ExtResource("2")
+id = &"music_hunting_forest"
+streams = Array[AudioStream]([ExtResource("a19")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c76"]
+script = ExtResource("2")
+id = &"music_manor_estate"
+streams = Array[AudioStream]([ExtResource("a20")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c77"]
+script = ExtResource("2")
+id = &"music_opening_film"
+streams = Array[AudioStream]([ExtResource("a21")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c78"]
+script = ExtResource("2")
+id = &"music_rosewild"
+streams = Array[AudioStream]([ExtResource("a22")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c79"]
+script = ExtResource("2")
+id = &"music_spring_estate"
+streams = Array[AudioStream]([ExtResource("a23")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c80"]
+script = ExtResource("2")
+id = &"music_starlight_glen"
+streams = Array[AudioStream]([ExtResource("a24")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c81"]
+script = ExtResource("2")
+id = &"music_suriel_glade"
+streams = Array[AudioStream]([ExtResource("a25")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c82"]
+script = ExtResource("2")
+id = &"music_village"
+streams = Array[AudioStream]([ExtResource("a26")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c83"]
+script = ExtResource("2")
+id = &"music_western_fells"
+streams = Array[AudioStream]([ExtResource("a27")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c84"]
+script = ExtResource("2")
+id = &"music_workshop"
+streams = Array[AudioStream]([ExtResource("a28")])
+volume_db = -9.0
+pitch_jitter = 0.00
+loop = true
+music = true
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c85"]
+script = ExtResource("2")
 id = &"naga_attack"
-streams = Array[AudioStream]([ExtResource("a85")])
+streams = Array[AudioStream]([ExtResource("a99")])
 volume_db = 0.0
 pitch_jitter = 0.06
 loop = false
 music = false
 max_distance = 80.0
 
-[sub_resource type="Resource" id="c72"]
+[sub_resource type="Resource" id="c86"]
 script = ExtResource("2")
 id = &"naga_death"
-streams = Array[AudioStream]([ExtResource("a86")])
+streams = Array[AudioStream]([ExtResource("a100")])
 volume_db = 0.0
 pitch_jitter = 0.05
 loop = false
 music = false
 max_distance = 80.0
 
-[sub_resource type="Resource" id="c73"]
+[sub_resource type="Resource" id="c87"]
 script = ExtResource("2")
 id = &"naga_hiss"
-streams = Array[AudioStream]([ExtResource("a87"), ExtResource("a88"), ExtResource("a89")])
+streams = Array[AudioStream]([ExtResource("a101"), ExtResource("a102"), ExtResource("a103")])
 volume_db = 0.0
 pitch_jitter = 0.08
 loop = false
 music = false
 max_distance = 70.0
 
-[sub_resource type="Resource" id="c74"]
+[sub_resource type="Resource" id="c88"]
 script = ExtResource("2")
 id = &"naga_hurt"
-streams = Array[AudioStream]([ExtResource("a90")])
+streams = Array[AudioStream]([ExtResource("a104")])
 volume_db = 0.0
 pitch_jitter = 0.08
 loop = false
 music = false
 max_distance = 80.0
 
-[sub_resource type="Resource" id="c75"]
-script = ExtResource("2")
-id = &"naga_strike"
-streams = Array[AudioStream]([ExtResource("a91")])
-volume_db = 0.0
-pitch_jitter = 0.05
-loop = false
-music = false
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c76"]
-script = ExtResource("2")
-id = &"puca_dart"
-streams = Array[AudioStream]([ExtResource("a95")])
-volume_db = -4.0
-pitch_jitter = 0.05
-loop = false
-music = false
-max_distance = 60.0
-
-[sub_resource type="Resource" id="c77"]
-script = ExtResource("2")
-id = &"puca_ripple"
-streams = Array[AudioStream]([ExtResource("a96")])
-volume_db = -6.0
-pitch_jitter = 0.05
-loop = false
-music = false
-max_distance = 60.0
-
-[sub_resource type="Resource" id="c78"]
-script = ExtResource("2")
-id = &"snare_creak"
-streams = Array[AudioStream]([ExtResource("a98")])
-volume_db = -4.0
-pitch_jitter = 0.00
-loop = true
-music = false
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c79"]
-script = ExtResource("2")
-id = &"snare_release"
-streams = Array[AudioStream]([ExtResource("a99")])
-volume_db = -2.0
-pitch_jitter = 0.03
-loop = false
-music = false
-max_distance = 60.0
-
-[sub_resource type="Resource" id="c80"]
-script = ExtResource("2")
-id = &"snare_snap"
-streams = Array[AudioStream]([ExtResource("a100")])
-volume_db = -2.0
-pitch_jitter = 0.03
-loop = false
-music = false
-max_distance = 60.0
-
-[sub_resource type="Resource" id="c81"]
-script = ExtResource("2")
-id = &"suriel_scream"
-streams = Array[AudioStream]([ExtResource("a97")])
-volume_db = 2.0
-pitch_jitter = 0.02
-loop = false
-music = false
-max_distance = 250.0
-
-[sub_resource type="Resource" id="c82"]
-script = ExtResource("2")
-id = &"suriel_sniff"
-streams = Array[AudioStream]([ExtResource("a101")])
-volume_db = -2.0
-pitch_jitter = 0.03
-loop = false
-music = false
-max_distance = 50.0
-
-[sub_resource type="Resource" id="c83"]
-script = ExtResource("2")
-id = &"suriel_voice"
-streams = Array[AudioStream]([ExtResource("a102"), ExtResource("a103"), ExtResource("a104")])
-volume_db = -2.0
-pitch_jitter = 0.03
-loop = false
-music = false
-max_distance = 30.0
-
-[sub_resource type="Resource" id="c84"]
-script = ExtResource("2")
-id = &"suriel_warning"
-streams = Array[AudioStream]([ExtResource("a105")])
-volume_db = -1.0
-pitch_jitter = 0.00
-loop = false
-music = false
-max_distance = 30.0
-
-[sub_resource type="Resource" id="c85"]
-script = ExtResource("2")
-id = &"tamlin_throat_tear"
-streams = Array[AudioStream]([ExtResource("a92")])
-volume_db = 2.0
-pitch_jitter = 0.00
-loop = false
-music = false
-max_distance = 120.0
-
-[sub_resource type="Resource" id="c86"]
-script = ExtResource("2")
-id = &"ui_celebrate"
-streams = Array[AudioStream]([ExtResource("a112")])
-volume_db = -3.0
-pitch_jitter = 0.00
-loop = false
-music = false
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c87"]
-script = ExtResource("2")
-id = &"ui_click"
-streams = Array[AudioStream]([ExtResource("a113")])
-volume_db = -4.0
-pitch_jitter = 0.02
-loop = false
-music = false
-max_distance = 40.0
-
-[sub_resource type="Resource" id="c88"]
-script = ExtResource("2")
-id = &"ui_close"
-streams = Array[AudioStream]([ExtResource("a114")])
-volume_db = -4.0
-pitch_jitter = 0.00
-loop = false
-music = false
-max_distance = 40.0
-
 [sub_resource type="Resource" id="c89"]
 script = ExtResource("2")
-id = &"ui_deny"
-streams = Array[AudioStream]([ExtResource("a115")])
-volume_db = -6.0
-pitch_jitter = 0.00
+id = &"naga_strike"
+streams = Array[AudioStream]([ExtResource("a105")])
+volume_db = 0.0
+pitch_jitter = 0.05
 loop = false
 music = false
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c90"]
 script = ExtResource("2")
-id = &"ui_hover"
-streams = Array[AudioStream]([ExtResource("a116")])
-volume_db = -6.0
-pitch_jitter = 0.03
+id = &"puca_dart"
+streams = Array[AudioStream]([ExtResource("a109")])
+volume_db = -4.0
+pitch_jitter = 0.05
 loop = false
 music = false
-max_distance = 40.0
+max_distance = 60.0
 
 [sub_resource type="Resource" id="c91"]
 script = ExtResource("2")
-id = &"ui_open"
-streams = Array[AudioStream]([ExtResource("a117")])
-volume_db = -4.0
-pitch_jitter = 0.00
+id = &"puca_ripple"
+streams = Array[AudioStream]([ExtResource("a110")])
+volume_db = -6.0
+pitch_jitter = 0.05
 loop = false
 music = false
-max_distance = 40.0
+max_distance = 60.0
 
 [sub_resource type="Resource" id="c92"]
 script = ExtResource("2")
-id = &"ui_pickup"
-streams = Array[AudioStream]([ExtResource("a118")])
+id = &"snare_creak"
+streams = Array[AudioStream]([ExtResource("a112")])
 volume_db = -4.0
-pitch_jitter = 0.03
-loop = false
+pitch_jitter = 0.00
+loop = true
 music = false
 max_distance = 40.0
 
 [sub_resource type="Resource" id="c93"]
 script = ExtResource("2")
-id = &"wolf_bark_pain"
-streams = Array[AudioStream]([ExtResource("a107")])
-volume_db = 0.0
-pitch_jitter = 0.04
+id = &"snare_release"
+streams = Array[AudioStream]([ExtResource("a113")])
+volume_db = -2.0
+pitch_jitter = 0.03
 loop = false
 music = false
-max_distance = 120.0
+max_distance = 60.0
 
 [sub_resource type="Resource" id="c94"]
 script = ExtResource("2")
-id = &"wolf_death"
-streams = Array[AudioStream]([ExtResource("a108")])
+id = &"snare_snap"
+streams = Array[AudioStream]([ExtResource("a114")])
 volume_db = -2.0
-pitch_jitter = 0.00
+pitch_jitter = 0.03
 loop = false
 music = false
 max_distance = 60.0
 
 [sub_resource type="Resource" id="c95"]
 script = ExtResource("2")
+id = &"suriel_scream"
+streams = Array[AudioStream]([ExtResource("a111")])
+volume_db = 2.0
+pitch_jitter = 0.02
+loop = false
+music = false
+max_distance = 250.0
+
+[sub_resource type="Resource" id="c96"]
+script = ExtResource("2")
+id = &"suriel_sniff"
+streams = Array[AudioStream]([ExtResource("a115")])
+volume_db = -2.0
+pitch_jitter = 0.03
+loop = false
+music = false
+max_distance = 50.0
+
+[sub_resource type="Resource" id="c97"]
+script = ExtResource("2")
+id = &"suriel_voice"
+streams = Array[AudioStream]([ExtResource("a116"), ExtResource("a117"), ExtResource("a118")])
+volume_db = -2.0
+pitch_jitter = 0.03
+loop = false
+music = false
+max_distance = 30.0
+
+[sub_resource type="Resource" id="c98"]
+script = ExtResource("2")
+id = &"suriel_warning"
+streams = Array[AudioStream]([ExtResource("a119")])
+volume_db = -1.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 30.0
+
+[sub_resource type="Resource" id="c99"]
+script = ExtResource("2")
+id = &"tamlin_throat_tear"
+streams = Array[AudioStream]([ExtResource("a106")])
+volume_db = 2.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 120.0
+
+[sub_resource type="Resource" id="c100"]
+script = ExtResource("2")
+id = &"ui_celebrate"
+streams = Array[AudioStream]([ExtResource("a126")])
+volume_db = -3.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c101"]
+script = ExtResource("2")
+id = &"ui_click"
+streams = Array[AudioStream]([ExtResource("a127")])
+volume_db = -4.0
+pitch_jitter = 0.02
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c102"]
+script = ExtResource("2")
+id = &"ui_close"
+streams = Array[AudioStream]([ExtResource("a128")])
+volume_db = -4.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c103"]
+script = ExtResource("2")
+id = &"ui_deny"
+streams = Array[AudioStream]([ExtResource("a129")])
+volume_db = -6.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c104"]
+script = ExtResource("2")
+id = &"ui_hover"
+streams = Array[AudioStream]([ExtResource("a130")])
+volume_db = -6.0
+pitch_jitter = 0.03
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c105"]
+script = ExtResource("2")
+id = &"ui_open"
+streams = Array[AudioStream]([ExtResource("a131")])
+volume_db = -4.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c106"]
+script = ExtResource("2")
+id = &"ui_pickup"
+streams = Array[AudioStream]([ExtResource("a132")])
+volume_db = -4.0
+pitch_jitter = 0.03
+loop = false
+music = false
+max_distance = 40.0
+
+[sub_resource type="Resource" id="c107"]
+script = ExtResource("2")
+id = &"wolf_bark_pain"
+streams = Array[AudioStream]([ExtResource("a121")])
+volume_db = 0.0
+pitch_jitter = 0.04
+loop = false
+music = false
+max_distance = 120.0
+
+[sub_resource type="Resource" id="c108"]
+script = ExtResource("2")
+id = &"wolf_death"
+streams = Array[AudioStream]([ExtResource("a122")])
+volume_db = -2.0
+pitch_jitter = 0.00
+loop = false
+music = false
+max_distance = 60.0
+
+[sub_resource type="Resource" id="c109"]
+script = ExtResource("2")
 id = &"wolf_growl_low"
-streams = Array[AudioStream]([ExtResource("a109")])
+streams = Array[AudioStream]([ExtResource("a123")])
 volume_db = 0.0
 pitch_jitter = 0.00
 loop = false
 music = false
 max_distance = 80.0
 
-[sub_resource type="Resource" id="c96"]
+[sub_resource type="Resource" id="c110"]
 script = ExtResource("2")
 id = &"wolf_pack_growl"
-streams = Array[AudioStream]([ExtResource("a110")])
+streams = Array[AudioStream]([ExtResource("a124")])
 volume_db = -2.0
 pitch_jitter = 0.10
 loop = false
 music = false
 max_distance = 60.0
 
-[sub_resource type="Resource" id="c97"]
+[sub_resource type="Resource" id="c111"]
 script = ExtResource("2")
 id = &"wolf_seize"
-streams = Array[AudioStream]([ExtResource("a111")])
+streams = Array[AudioStream]([ExtResource("a125")])
 volume_db = 0.0
 pitch_jitter = 0.00
 loop = false
@@ -1104,7 +1258,7 @@ max_distance = 120.0
 
 [resource]
 script = ExtResource("1")
-cues = Array[ExtResource("2")]([SubResource("c0"), SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5"), SubResource("c6"), SubResource("c7"), SubResource("c8"), SubResource("c9"), SubResource("c10"), SubResource("c11"), SubResource("c12"), SubResource("c13"), SubResource("c14"), SubResource("c15"), SubResource("c16"), SubResource("c17"), SubResource("c18"), SubResource("c19"), SubResource("c20"), SubResource("c21"), SubResource("c22"), SubResource("c23"), SubResource("c24"), SubResource("c25"), SubResource("c26"), SubResource("c27"), SubResource("c28"), SubResource("c29"), SubResource("c30"), SubResource("c31"), SubResource("c32"), SubResource("c33"), SubResource("c34"), SubResource("c35"), SubResource("c36"), SubResource("c37"), SubResource("c38"), SubResource("c39"), SubResource("c40"), SubResource("c41"), SubResource("c42"), SubResource("c43"), SubResource("c44"), SubResource("c45"), SubResource("c46"), SubResource("c47"), SubResource("c48"), SubResource("c49"), SubResource("c50"), SubResource("c51"), SubResource("c52"), SubResource("c53"), SubResource("c54"), SubResource("c55"), SubResource("c56"), SubResource("c57"), SubResource("c58"), SubResource("c59"), SubResource("c60"), SubResource("c61"), SubResource("c62"), SubResource("c63"), SubResource("c64"), SubResource("c65"), SubResource("c66"), SubResource("c67"), SubResource("c68"), SubResource("c69"), SubResource("c70"), SubResource("c71"), SubResource("c72"), SubResource("c73"), SubResource("c74"), SubResource("c75"), SubResource("c76"), SubResource("c77"), SubResource("c78"), SubResource("c79"), SubResource("c80"), SubResource("c81"), SubResource("c82"), SubResource("c83"), SubResource("c84"), SubResource("c85"), SubResource("c86"), SubResource("c87"), SubResource("c88"), SubResource("c89"), SubResource("c90"), SubResource("c91"), SubResource("c92"), SubResource("c93"), SubResource("c94"), SubResource("c95"), SubResource("c96"), SubResource("c97")])
+cues = Array[ExtResource("2")]([SubResource("c0"), SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5"), SubResource("c6"), SubResource("c7"), SubResource("c8"), SubResource("c9"), SubResource("c10"), SubResource("c11"), SubResource("c12"), SubResource("c13"), SubResource("c14"), SubResource("c15"), SubResource("c16"), SubResource("c17"), SubResource("c18"), SubResource("c19"), SubResource("c20"), SubResource("c21"), SubResource("c22"), SubResource("c23"), SubResource("c24"), SubResource("c25"), SubResource("c26"), SubResource("c27"), SubResource("c28"), SubResource("c29"), SubResource("c30"), SubResource("c31"), SubResource("c32"), SubResource("c33"), SubResource("c34"), SubResource("c35"), SubResource("c36"), SubResource("c37"), SubResource("c38"), SubResource("c39"), SubResource("c40"), SubResource("c41"), SubResource("c42"), SubResource("c43"), SubResource("c44"), SubResource("c45"), SubResource("c46"), SubResource("c47"), SubResource("c48"), SubResource("c49"), SubResource("c50"), SubResource("c51"), SubResource("c52"), SubResource("c53"), SubResource("c54"), SubResource("c55"), SubResource("c56"), SubResource("c57"), SubResource("c58"), SubResource("c59"), SubResource("c60"), SubResource("c61"), SubResource("c62"), SubResource("c63"), SubResource("c64"), SubResource("c65"), SubResource("c66"), SubResource("c67"), SubResource("c68"), SubResource("c69"), SubResource("c70"), SubResource("c71"), SubResource("c72"), SubResource("c73"), SubResource("c74"), SubResource("c75"), SubResource("c76"), SubResource("c77"), SubResource("c78"), SubResource("c79"), SubResource("c80"), SubResource("c81"), SubResource("c82"), SubResource("c83"), SubResource("c84"), SubResource("c85"), SubResource("c86"), SubResource("c87"), SubResource("c88"), SubResource("c89"), SubResource("c90"), SubResource("c91"), SubResource("c92"), SubResource("c93"), SubResource("c94"), SubResource("c95"), SubResource("c96"), SubResource("c97"), SubResource("c98"), SubResource("c99"), SubResource("c100"), SubResource("c101"), SubResource("c102"), SubResource("c103"), SubResource("c104"), SubResource("c105"), SubResource("c106"), SubResource("c107"), SubResource("c108"), SubResource("c109"), SubResource("c110"), SubResource("c111")])
 space_beds = {
 &"autumn_foothills": &"amb_spring_arrival",
 &"blighted_reaches": &"amb_spring_arrival",
@@ -1127,12 +1281,41 @@ space_beds = {
 &"workshop": &"amb_winter_wood"
 }
 space_music = {
+&"autumn_foothills": &"music_autumn_foothills",
+&"blighted_reaches": &"music_blighted_reaches",
+&"blossom_vale": &"music_blossom_vale",
+&"border_woods": &"music_border_woods",
 &"cottage": &"music_cottage",
 &"cottage_interior": &"music_cottage",
-&"hunting_forest": &"music_winter_forest",
+&"eastern_woods": &"music_eastern_woods",
+&"fae_village": &"music_fae_village",
+&"hill_of_the_rite": &"music_hill_of_the_rite",
+&"hunting_forest": &"music_hunting_forest",
+&"manor_estate": &"music_manor_estate",
+&"rosewild": &"music_rosewild",
+&"solstice_meadow": &"music_spring_estate",
+&"starlight_glen": &"music_starlight_glen",
+&"suriel_glade": &"music_suriel_glade",
 &"village": &"music_village",
-&"workshop": &"music_winter_forest"
+&"western_fells": &"music_western_fells",
+&"workshop": &"music_workshop"
 }
+space_music_after = {
+&"autumn_foothills": "first_dinner_eaten",
+&"blighted_reaches": "first_dinner_eaten",
+&"blossom_vale": "first_dinner_eaten",
+&"border_woods": "first_dinner_eaten",
+&"eastern_woods": "first_dinner_eaten",
+&"fae_village": "first_dinner_eaten",
+&"hill_of_the_rite": "first_dinner_eaten",
+&"manor_estate": "first_dinner_eaten",
+&"rosewild": "first_dinner_eaten",
+&"solstice_meadow": "first_dinner_eaten",
+&"starlight_glen": "first_dinner_eaten",
+&"suriel_glade": "first_dinner_eaten",
+&"western_fells": "first_dinner_eaten"
+}
+dread_music = &"music_dread"
 space_surfaces = {
 &"autumn_foothills": &"grass",
 &"blighted_reaches": &"grass",

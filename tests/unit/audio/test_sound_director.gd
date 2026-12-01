@@ -14,6 +14,9 @@ const DIRECTOR_CUES: Array[StringName] = [&"amb_dread", &"foot_snow", &"foot_woo
 	&"beast_heartbeat", &"beast_footfall", &"beast_huff", &"beast_snap_arrow", &"ui_hover", &"ui_click",
 	&"ui_open", &"ui_close", &"ui_celebrate"]
 const MAX_FILE_BYTES := 2 * 1024 * 1024
+## Recorded soundtrack tracks (tools/audio/music.py) may run to 5 MB (R15).
+const MAX_MUSIC_BYTES := 5 * 1024 * 1024
+const SPRING_MUSIC_FLAG := "first_dinner_eaten"
 
 var bank: SoundBank
 var director: SoundDirector
@@ -45,7 +48,7 @@ func test_every_cue_has_streams_that_load_and_stay_small() -> void:
 				continue
 			assert_gt(s.get_length(), 0.05, s.resource_path)
 			var f := FileAccess.open(s.resource_path, FileAccess.READ)
-			assert_lt(f.get_length(), MAX_FILE_BYTES, s.resource_path)
+			assert_lt(f.get_length(), MAX_MUSIC_BYTES if c.music else MAX_FILE_BYTES, s.resource_path)
 			if c.loop:
 				assert_true((c.pick() as AudioStreamOggVorbis).loop, "%s should loop" % c.id)
 
@@ -55,13 +58,19 @@ func test_director_cues_exist() -> void:
 		assert_true(bank.has_cue(cue_id), "missing cue %s" % cue_id)
 
 
-func test_every_act1_space_has_a_bed_and_the_arrival_has_no_music() -> void:
+func test_every_space_has_a_bed_and_music_and_the_arrival_waits() -> void:
 	for space in ACT1_SPACES:
 		assert_true(bank.has_cue(StringName(bank.space_beds.get(space, &""))), "no bed for %s" % space)
-	for space in [&"cottage", &"hunting_forest", &"village"]:
+	for space in bank.space_beds:
+		if space == &"wall_seam":
+			continue
 		assert_true(bank.has_cue(StringName(bank.space_music.get(space, &""))), "no music for %s" % space)
-	assert_false(bank.space_music.has(&"border_woods"), "canon: the Spring Court arrival has no music")
 	assert_false(bank.space_music.has(&"wall_seam"))
+	for space in [&"border_woods", &"manor_estate", &"fae_village", &"suriel_glade"]:
+		assert_eq(bank.space_music_after.get(space, ""), SPRING_MUSIC_FLAG,
+			"canon: the Spring Court arrival has no music (%s)" % space)
+	for space in [&"cottage", &"hunting_forest", &"village"]:
+		assert_false(bank.space_music_after.has(space), "the human realm plays from the start")
 	assert_eq(bank.space_surfaces.get(&"cottage_interior"), &"wood")
 	assert_eq(bank.space_surfaces.get(&"border_woods"), &"grass")
 
@@ -92,8 +101,44 @@ func test_space_change_swaps_bed_and_music() -> void:
 	assert_eq(d._music_cue, &"music_village")
 	d._set_space(&"border_woods")
 	assert_eq(d._bed_cue, &"amb_spring_arrival")
-	assert_eq(d._music_cue, &"")
+	assert_eq(d._music_cue, &"", "the arrival is hushed")
 	assert_eq(d.surface, &"grass")
+
+
+func test_the_court_music_begins_after_the_first_dinner() -> void:
+	WorldState.set_flag(SPRING_MUSIC_FLAG, false)
+	var d := _director()
+	d._set_space(&"manor_estate")
+	assert_eq(d._music_cue, &"")
+	WorldState.set_flag(SPRING_MUSIC_FLAG, true)
+	assert_eq(d._music_cue, &"music_manor_estate", "the deed's flag brings the music in")
+	d._set_space(&"suriel_glade")
+	assert_eq(d._music_cue, &"music_suriel_glade")
+	WorldState.set_flag(SPRING_MUSIC_FLAG, false)
+
+
+func test_the_horror_layer_rises_only_with_real_dread() -> void:
+	var d := _director()
+	assert_true(bank.has_cue(bank.dread_music))
+	assert_true(bank.cue(bank.dread_music).music)
+	EventBus.scene_space_started.emit(&"test_space")
+	EventBus.mood_changed.emit(&"dread", 0.2, 0.05)
+	await wait_seconds(0.2)
+	assert_eq(d._dread_music.volume_db, SoundDirector.SILENT_DB, "low unease stays near-silent")
+	EventBus.mood_changed.emit(&"dread", 1.0, 0.05)
+	await wait_seconds(0.2)
+	assert_gt(d._dread_music.volume_db, SoundDirector.SILENT_DB + 30.0, "a real threat brings the strings")
+	EventBus.scene_space_finished.emit(&"test_space")
+
+
+func test_a_story_score_holds_the_space_music() -> void:
+	var d := _director()
+	SoundDirector.cue(&"music_spring_estate")
+	await wait_seconds(1.7)
+	assert_almost_eq(d.score_hold, 1.0, 0.05)
+	SoundDirector.stop_cue(&"music_spring_estate", 0.05)
+	await wait_seconds(3.3)
+	assert_almost_eq(d.score_hold, 0.0, 0.05, "the space music returns after the score")
 
 
 func test_dread_silences_the_world_and_calm_brings_it_back() -> void:
