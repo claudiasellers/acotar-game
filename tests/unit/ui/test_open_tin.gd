@@ -196,7 +196,10 @@ func test_type_on_the_tin_reads() -> void:
 
 
 func test_a_button_that_will_work_wears_the_chosen_ring() -> void:
-	var theme := ThemeDB.get_project_theme()
+	# Built for the act colour() answers for right now: the live project theme
+	# only follows a phase_changed signal, so another test that moves the phase
+	# leaves it a step behind the act (the shard flake this fixes).
+	var theme := JournalTheme.build(JournalTheme.act())
 	var will := theme.get_stylebox(&"normal", JournalTheme.TIN_ACT) as StyleBoxFlat
 	var wont := theme.get_stylebox(&"disabled", JournalTheme.TIN_ACT) as StyleBoxFlat
 	assert_eq(will.border_color, JournalTheme.color(&"glow"), "what she can do now is ringed")
