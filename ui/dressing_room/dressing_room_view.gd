@@ -372,11 +372,9 @@ func _build() -> void:
 	# One of the row is always down, and the pad can walk it.
 	var group := ButtonGroup.new()
 	for i in tabs.get_tab_count():
-		var t := Button.new()
+		var t := BookKit.chip(String(tabs.get_tab_control(i).name))
 		t.button_group = group
-		t.text = String(tabs.get_tab_control(i).name)
-		t.theme_type_variation = &"SatchelTab"
-		t.toggle_mode = true
+		t.focus_mode = Control.FOCUS_ALL
 		var index := i
 		t.pressed.connect(func() -> void: tabs.current_tab = index)
 		# The Crowns tab is marked while she has the blooms to weave one.
@@ -392,10 +390,8 @@ func _build() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
-	var done := Button.new()
+	var done := BookKit.act("Done", JournalTheme.ACT_QUIET)
 	done.name = "Done"
-	done.text = "Done"
-	done.theme_type_variation = &"SatchelTab"
 	done.pressed.connect(func() -> void: DressingRoom.close_room(feyre))
 	row.add_child(done)
 
@@ -448,7 +444,8 @@ func _piece_tab(tab_name: String, pieces: Array[WardrobePiece]) -> Control:
 			if REMOVABLE.has(s) and not slots.has(s):
 				slots.append(s)
 	if not slots.is_empty():
-		var off := BookKit.chip("Take it off", false)
+		var off := BookKit.act("Take it off")
+		off.focus_mode = Control.FOCUS_NONE
 		off.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		off.pressed.connect(func() -> void: take_off(slots))
 		col.add_child(off)
@@ -468,7 +465,7 @@ func _weave_row() -> Control:
 	row.name = "Weave"
 	row.add_theme_constant_override(&"separation", 12)
 	var can := CrownWeaver.best_recipe(Gameplay.inventory) != null
-	var chip := BookKit.chip("Weave a crown", false)
+	var chip := BookKit.act("Weave a crown", JournalTheme.ACT_PRIMARY)
 	chip.name = "WeaveChip"
 	chip.focus_mode = Control.FOCUS_ALL
 	chip.disabled = not can

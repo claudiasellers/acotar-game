@@ -173,7 +173,7 @@ func _sync() -> void:
 
 func _build_left(col: VBoxContainer) -> void:
 	col.add_child(BookKit.title("Paused" if in_game else "Settings"))
-	_first = _action(col, "Resume" if in_game else "Back", close)
+	_first = _action(col, "Resume" if in_game else "Back", close, JournalTheme.ACT_PRIMARY)
 	if in_game:
 		var grid := GridContainer.new()
 		grid.columns = 2
@@ -211,8 +211,6 @@ func _build_left(col: VBoxContainer) -> void:
 		_scheme_buttons[scheme] = b
 	keys_chip = _chip(_row(col), "Every key, and change any of them", null)
 	keys_chip.name = "Keybindings"
-	keys_chip.focus_mode = Control.FOCUS_ALL
-	keys_chip.toggle_mode = true
 	keys_chip.toggled.connect(func(on: bool) -> void:
 		keys.visible = on
 		_right.visible = not on)
@@ -252,12 +250,11 @@ func _build_right(col: VBoxContainer) -> void:
 	col.add_child(BookKit.label("No camera shake; softer sparkles and bounces.", &"SatchelSmall"))
 	var tips := _row(col)
 	_check(tips, &"key_hints", "Key hints, the first time a key matters")
-	var again := _chip(tips, "Show tips again", null)
+	var again := _action(tips, "Show tips again", func() -> void:
+		Tips.show_again(get_tree())
+		_note.text = "Every tip will show once more.", JournalTheme.ACT_QUIET)
 	again.name = "TipsAgain"
 	again.size_flags_horizontal = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
-	again.pressed.connect(func() -> void:
-		Tips.show_again(get_tree())
-		_note.text = "Every tip will show once more.")
 
 	# Her HUD on one row: when the meters show, how strong the screen's edges
 	# are, the hit marks and the minimap.
@@ -305,23 +302,18 @@ func _row(parent: Control) -> HBoxContainer:
 	return row
 
 
-## A wide button that does something: Resume, Save & Quit.
-func _action(parent: Control, text: String, callback: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.theme_type_variation = &"MenuTab"
-	b.focus_mode = Control.FOCUS_ALL
+## A wide button that does something, in its rank: Resume, Save & Quit.
+func _action(parent: Control, text: String, callback: Callable, rank: StringName = JournalTheme.ACT_SECONDARY) -> Button:
+	var b := BookKit.act(text, rank)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.pressed.connect(func() -> void: Juice.bounce_control(b, 0.08))
 	b.pressed.connect(callback)
 	parent.add_child(b)
 	return b
 
 
-## One choice of a few: stays pressed while it is the one chosen. With no
-## group it is a plain chip that steps through its words.
+## One choice of a few: stays pressed while it is the one chosen.
 func _chip(parent: Control, text: String, group: ButtonGroup) -> Button:
-	var b := BookKit.chip(text, group != null)
+	var b := BookKit.chip(text)
 	b.button_group = group
 	b.focus_mode = Control.FOCUS_ALL
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -330,13 +322,12 @@ func _chip(parent: Control, text: String, group: ButtonGroup) -> Button:
 	return b
 
 
-## A chip that steps a setting through its words: "Edges: Soft".
+## A button that steps a setting through its words: "Edges: Soft".
 func _stepper(parent: Control, key: StringName, format: String, words: Array[String]) -> Button:
-	var b := _chip(parent, "", null)
+	var b := _action(parent, "", func() -> void:
+		GameSettings.set_value(key, (int(GameSettings.get_value(key)) + 1) % words.size()))
 	b.set_meta(&"format", format)
 	b.set_meta(&"words", words)
-	b.pressed.connect(func() -> void:
-		GameSettings.set_value(key, (int(GameSettings.get_value(key)) + 1) % words.size()))
 	_controls[key] = b
 	return b
 

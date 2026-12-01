@@ -110,8 +110,8 @@ func test_wells_lid_slip_and_key_caps() -> void:
 	assert_eq(ringed.theme_type_variation, &"TinWellChosen")
 	plain.free()
 	ringed.free()
-	var b := OpenTin.button("Make it")
-	assert_eq(b.theme_type_variation, JournalTheme.TIN_ACT)
+	var b := OpenTin.key_button("E", "Brew")
+	assert_eq(b.theme_type_variation, JournalTheme.ACT_PRIMARY, "the one thing a well is for is the main button")
 	assert_eq(b.focus_mode, Control.FOCUS_ALL)
 	b.free()
 	tin.compartment(300.0)
@@ -193,21 +193,3 @@ func test_type_on_the_tin_reads() -> void:
 		assert_gte(JournalTheme.contrast(t.get_color(&"font_color", &"TinKeyLabel"), c[&"paper"]), 7.0, "act %d: the cap's letter" % act)
 		assert_eq((t.get_stylebox(&"panel", &"TinTray") as StyleBoxFlat).bg_color, c[&"ink"], "the tray is the strap's ink")
 		assert_eq((t.get_stylebox(&"panel", &"TinWell") as StyleBoxFlat).bg_color, c[&"paper"], "a well is her paper")
-
-
-func test_a_button_that_will_work_wears_the_chosen_ring() -> void:
-	# Built for the act colour() answers for right now: the live project theme
-	# only follows a phase_changed signal, so another test that moves the phase
-	# leaves it a step behind the act (the shard flake this fixes).
-	var theme := JournalTheme.build(JournalTheme.act())
-	var will := theme.get_stylebox(&"normal", JournalTheme.TIN_ACT) as StyleBoxFlat
-	var wont := theme.get_stylebox(&"disabled", JournalTheme.TIN_ACT) as StyleBoxFlat
-	assert_eq(will.border_color, JournalTheme.color(&"glow"), "what she can do now is ringed")
-	assert_eq(will.border_width_top, JournalTheme.TIN_RIM)
-	assert_lt(wont.border_width_top, will.border_width_top, "what she can't do has no ring")
-	assert_eq(wont.bg_color.a, 1.0, "its pill is whole, so its words read on the ink tray")
-	var faint := theme.get_color(&"font_disabled_color", JournalTheme.TIN_ACT)
-	var paper := wont.bg_color
-	var ink := Color(paper.lerp(Color(faint, 1.0), faint.a), 1.0)
-	assert_gt(JournalTheme.contrast(ink, paper), 3.0, "faint words still read (UX review G32)")
-

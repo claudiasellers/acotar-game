@@ -43,10 +43,6 @@ func test_heading_and_key_caps() -> void:
 	page.set_hints([["Esc", "Step away"]])
 	assert_eq(hints.get_child_count(), 1, "set again, the old caps go")
 	assert_eq(page.column.get_child(page.column.get_child_count() - 1), hints, "the caps are the foot of the page")
-	var b := LoosePage.button("Brew")
-	assert_eq(b.theme_type_variation, &"SatchelTab")
-	assert_eq(b.focus_mode, Control.FOCUS_ALL, "a pad can reach it")
-	b.free()
 
 
 func test_no_station_frames_itself() -> void:

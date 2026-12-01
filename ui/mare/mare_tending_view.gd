@@ -328,7 +328,7 @@ func _card_balm() -> Control:
 	col.add_child(BookKit.label("Rubbed on her muzzle, so the grey ground smells of nothing.", &"SatchelSmall", true))
 	for id in MareBond.BALM_NEEDS:
 		col.add_child(_need(String(id), MareTack._item_name(id), inventory.count(id) if inventory else 0, 1))
-	var b := _press("Make it and put it on")
+	var b := _press("Make it and put it on", JournalTheme.ACT_PRIMARY)
 	b.disabled = not MareBond.can_make_balm(inventory)
 	b.pressed.connect(func() -> void:
 		if MareBond.put_balm(inventory):
@@ -430,8 +430,8 @@ func _well(chosen: bool = false) -> Array:
 
 
 ## The one thing a well does, at its foot.
-func _press(text: String) -> Button:
-	var b := OpenTin.button(text)
+func _press(text: String, rank: StringName = JournalTheme.ACT_SECONDARY) -> Button:
+	var b := BookKit.act(text, rank)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	return b
 
@@ -471,14 +471,14 @@ func _card(p: MareDecor, wearing: bool) -> Control:
 		return card
 	var b: Button
 	if MareTack.owned(p.id):
-		b = _press("Put it on her")
+		b = _press("Put it on her", JournalTheme.ACT_PRIMARY)
 		b.pressed.connect(_wear.bind(p))
 	else:
 		var needs := MareTack.needs(p, inventory)
 		var keys := p.inputs.keys()
 		for i in needs.size():
 			col.add_child(_need(String(keys[i]), String(needs[i][0]), int(needs[i][1]), int(needs[i][2])))
-		b = _press("Make it")
+		b = _press("Make it", JournalTheme.ACT_PRIMARY)
 		b.disabled = not MareTack.can_make(p, inventory)
 		b.pressed.connect(_make.bind(p))
 	col.add_child(BookKit.spring())

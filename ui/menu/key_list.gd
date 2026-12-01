@@ -79,9 +79,8 @@ func refresh() -> void:
 	note = BookKit.label(_said if _said != "" else "Press a key's cap to change it.", &"SatchelSmall", true)
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(note)
-	var reset := BookKit.chip("Reset keys", false)
+	var reset := BookKit.act("Reset keys", JournalTheme.ACT_QUIET)
 	reset.name = "Reset"
-	reset.focus_mode = Control.FOCUS_ALL
 	reset.pressed.connect(func() -> void:
 		_said = "Every key is as it came."
 		InputSettings.reset_keys())
@@ -113,9 +112,8 @@ func _row(spec: Array) -> Control:
 	board.custom_minimum_size.x = BOARD_WIDTH
 	row.add_child(board)
 	if can_change(spec):
-		var cap := BookKit.chip(LISTENING if listening == spec[0] else said[1], false)
+		var cap := BookKit.act(LISTENING if listening == spec[0] else said[1])
 		cap.name = "Bind"
-		cap.focus_mode = Control.FOCUS_ALL
 		cap.pressed.connect(func() -> void:
 			listening = spec[0]
 			cap.text = LISTENING)

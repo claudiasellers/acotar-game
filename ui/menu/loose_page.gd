@@ -110,16 +110,6 @@ func set_hints(pairs: Array) -> void:
 		_hints.add_child(BookKit.key_hint(p[0], p[1]))
 
 
-## A choice written on the page: a row she can press.
-static func button(text: String) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.theme_type_variation = &"SatchelTab"
-	b.focus_mode = Control.FOCUS_ALL
-	b.pressed.connect(func() -> void: Juice.bounce_control(b, 0.06))
-	return b
-
-
 ## The small lift a page gives as it is laid down.
 func settle() -> void:
 	Juice.bounce_control(sheet, 0.05)

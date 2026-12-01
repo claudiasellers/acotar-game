@@ -112,7 +112,7 @@ func test_the_stories_are_written_on_the_first_page() -> void:
 	var page := book.page_rect().grow(2.0)
 	assert_true(page.encloses(slots.get_global_rect()), "the list lies on the page: %s in %s" % [slots.get_global_rect(), page])
 	for b: Button in slots.find_children("*", "Button", true, false):
-		assert_true(b.theme_type_variation in [JournalTheme.PAGE_CHOICE, &"SatchelTab"], b.text)
+		assert_true(b.theme_type_variation in [JournalTheme.PAGE_CHOICE, JournalTheme.ACT_DANGER, JournalTheme.ACT_SURE], b.text)
 	assert_false((t.get_node(^"Menu") as Control).visible)
 	slots.close()
 	assert_false(book.open_now, "going back shuts it")

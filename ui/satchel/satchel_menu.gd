@@ -266,7 +266,8 @@ func _build() -> void:
 	var act := HBoxContainer.new()
 	act.add_theme_constant_override(&"separation", 8)
 	_detail.add_child(act)
-	_use_button = BookKit.chip("Use", false)
+	_use_button = BookKit.act("Use", JournalTheme.ACT_PRIMARY)
+	_use_button.focus_mode = Control.FOCUS_NONE
 	_use_button.pressed.connect(use_selected)
 	act.add_child(_use_button)
 	_pin_row = HBoxContainer.new()

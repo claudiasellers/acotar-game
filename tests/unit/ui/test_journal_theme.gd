@@ -8,7 +8,10 @@ const VARIATIONS := {
 		&"SatchelCard", &"LoosePage", &"NotifyCard", &"SatchelChip", &"SatchelKey",
 		&"PromptPill", &"BowCard", &"TinTray", &"TinWell", &"TinWellChosen", &"TinLid", &"TinKey",
 	],
-	&"Button": [&"SatchelTab", &"MenuTab", &"SatchelSlot", &"BookTab", &"BookRibbon", &"TitleChoice", &"PageChoice", &"TinPan", &"TinAct"],
+	&"Button": [
+		&"ActPrimary", &"ActSecondary", &"ActQuiet", &"ActDanger", &"ActDangerSure", &"Choice",
+		&"SatchelSlot", &"BookTab", &"BookRibbon", &"TitleChoice", &"PageChoice", &"TinPan",
+	],
 	&"Label": [
 		&"SatchelHeading", &"MenuTitle", &"PageSection", &"SatchelBody", &"SatchelSmall", &"SatchelWhere",
 		&"SatchelKeyLabel", &"SatchelCount", &"SlotKey", &"NewTag", &"TinName", &"PromptText", &"BowText", &"ChapterTitle",

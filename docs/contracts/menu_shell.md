@@ -13,7 +13,7 @@ There is one menu. Every page Feyre keeps is a tab of `MenuShell` (`ui/menu/menu
 | 4 | `map` | FullMap | M (RB) | Tab land / manor, R finds her, W / S floors, A pin, X lift. News mark after `WorldMapHud.note_sketch()`; it then opens on the manor page |
 | 9 | `settings` | SettingsTab | Esc (Start), through `ScreenStack.pause_requested` | focus moves with the arrows / stick; Enter / A presses |
 
-The settings page is the pause: Esc in play opens the book on it, and it hangs from the book's ribbon (`MenuTab.on_ribbon`), not the index strip. Left sheet: Resume, Wriggle free, Return Home, Save & Title, Save & Quit, then sound, text size, movement keys and the minimap. Right sheet: camera, play, her HUD, Feyre's thoughts. Its controls are a `CheckBox`, an `HSlider`, a `SatchelTab` chip or a `MenuTab` button, all from the theme. The title screen adds the same page with `in_game = false`: one button (Back), no pause (`MenuTab.pauses`), and no other page in the book. The page also keeps the `ControlsHint` in HudLayout's CONTROLS zone.
+The settings page is the pause: Esc in play opens the book on it, and it hangs from the book's ribbon (`MenuTab.on_ribbon`), not the index strip. Left sheet: Resume, Wriggle free, Return Home, Save & Title, Save & Quit, then sound, text size, Keybindings and the bow. Right sheet: camera, play, her HUD, Feyre's thoughts, or the Keybindings list. Its controls are a `CheckBox`, an `HSlider`, a `BookKit.chip` or a `BookKit.act` button in its rank, all from the theme. The title screen adds the same page with `in_game = false`: one button (Back), no pause (`MenuTab.pauses`), and no other page in the book. The page also keeps the `ControlsHint` in HudLayout's CONTROLS zone.
 
 ## Shell rules
 
@@ -57,7 +57,7 @@ scrim, the paper (`LoosePage` theme variation), a column to write in,
 `head()` for the name and a count (the name sits on one dab of her
 watercolour in the station's wash, `LoosePage.heading()`: one mark of the
 journal per page), `set_hints()` for key caps along the foot
-and `LoosePage.button()` for a choice. `LoosePage.paper()` is the sheet alone,
+and `BookKit.act(text, rank)` for a choice (see "Button ranks"). `LoosePage.paper()` is the sheet alone,
 for a station that places its own (the ride's whole-screen leaf). The station owns its content and its `ScreenStack` push;
 it builds no scrim, card or key caps itself (`test_loose_page.gd`).
 `tools/ui/loose_page_probe.tscn -- <dir> [phase]` saves a frame of each.
@@ -81,10 +81,48 @@ station that pauses. The station asks the tin for every part:
 | `OpenTin.well(chosen)` | a paper tile set into the tin; type inside is the book's own, ink on paper |
 | `lid(width)`, `drop_lid()` | a standing sheet hinged at the tray's left end, for what she reads |
 | `slip(width)`, `drop_slip()` | a small sheet above the tray's right end |
-| `OpenTin.button(text)` | the one thing a well does (`TinAct`): ringed in `glow` while it will work, faint when `disabled` |
-| `OpenTin.hints(pairs)`, `hint_button(key, word)`, `key_button(key, word)` | key caps that read on the tin, and a button that carries one |
+| `OpenTin.hints(pairs)`, `hint_button(key, word)`, `key_button(key, word, rank)` | key caps that read on the tin, a leaving key she can also click, and a ranked button (the main one unless told) that carries its key |
 
 Type on the tin is `paper` or `glow` (7 to 1 on `ink` in both acts); a
 meter on it is `MeterRow.on_tin(row)`. LB and RB step the chosen pan; focus
 is the pan's ring. The station owns its content and its `ScreenStack` push;
 it builds no tray, well, lid, scrim or key cap itself (`test_open_tin.gd`).
+
+## Button ranks
+
+Every pressable pill in the game wears one of six ranks (owner, 2026-12-01:
+"a color scheme hierarchy for like primary secondary etc etc button colors";
+gold fill picked for the main one). A screen never styles a button: it asks
+`BookKit.act(text, rank)` for something she does and `BookKit.chip(text)` for
+a setting (`test_button_ranks.gd`).
+
+| Rank | Variation | Look | For |
+|---|---|---|---|
+| Primary | `ActPrimary` | `glow` fill, brass rim, ink words | the one thing to do here: Resume, Brew, Make it, Put it on her, Use, Finish and set it aside. One on a screen, or one in a well of the tin |
+| Secondary | `ActSecondary` | paper pill, brass rim | other things she can do: Save & Title, Take it off, Think on it, a key's cap, a setting that steps |
+| Quiet | `ActQuiet` | no pill, a brass rule under the words | leaving and housekeeping: Stay, Undo, Done, Reset keys, Show tips again. On the tin, leaving is `OpenTin.hint_button` (a key cap and a word) |
+| Danger | `ActDanger`, then `ActDangerSure` | `danger` rim and words; the second, sure press is a `danger` fill | what can't be taken back: Delete, Delete it, Begin anew, Leave it here |
+| Choice | `Choice` | paper pill; the chosen one is ink with a `glow` rim | a setting: movement set, text size, HUD mode, a pocket, a brewing method |
+| Can't press | any rank, `disabled` | one faint whole pill, no rim, ink at `JournalTheme.CANT_PRESS` | not now. The reason is written beside it |
+
+Focus is a `glow` ring `JournalTheme.FOCUS_OFF` px outside the pill, the same
+on every rank. The title's menu and its stories page stay lines of type
+(`TitleChoice`, `PageChoice`); the book's index tabs and a thing drawn on the
+page (`BookTab`, `BookRibbon`, `SatchelSlot`, `TinPan`) are not pills.
+
+## The map of every menu
+
+Three families share the frame. A screen belongs to exactly one, and that
+decides its layout, how it opens and how it closes.
+
+| Family | Built on | Opens | Closes | Screens |
+|---|---|---|---|---|
+| The book | `MenuShell`, `MenuTab` | Tab or Esc, or a page's own key; Q and E turn pages; the game pauses | Esc | Satchel (with "How I am"), Wardrobe, Collection, Sketchbook, Map, Bonds, Weapons, and Settings on the ribbon (the pause page, with Keybindings on its right sheet) |
+| A loose page | `LoosePage` | E where she reads | Esc | the market stall, the whorl stone travel card, the easel |
+| The open tin | `OpenTin` | E or T where she works with her hands; the world stays in view | Esc, or the key that opened it | the mare's tending, brewing |
+
+Outside the families, wearing the same ranks and tokens: the title (the shut
+book and its stories page), the HUD (vitals, signs, minimap, quick strap,
+the prompt, key hints, notices), said lines and Feyre's thoughts. A new
+screen picks a family before it is built; a fourth family is a contract
+change.

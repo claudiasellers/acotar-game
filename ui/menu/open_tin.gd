@@ -147,17 +147,6 @@ static func well(chosen: bool = false) -> PanelContainer:
 	return p
 
 
-## A choice she presses, in a well or on the lid. It wears the chosen ring
-## while it will work; `disabled` takes the ring off and fades it.
-static func button(text: String) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.theme_type_variation = JournalTheme.TIN_ACT
-	b.focus_mode = Control.FOCUS_ALL
-	b.pressed.connect(func() -> void: Juice.bounce_control(b, 0.06))
-	return b
-
-
 ## Key caps on the tin: [["Esc", "Step away"]]. A paper cap with an inked
 ## letter, so it reads on the dark.
 static func hints(pairs: Array) -> HBoxContainer:
@@ -180,8 +169,8 @@ static func hints(pairs: Array) -> HBoxContainer:
 
 ## The one thing a well is for, full width, with its key in it: [E] Brew.
 ## Its cap and word are the child "Row".
-static func key_button(key: String, word: String) -> Button:
-	var b := button("")
+static func key_button(key: String, word: String, rank: StringName = JournalTheme.ACT_PRIMARY) -> Button:
+	var b := BookKit.act("", rank)
 	b.custom_minimum_size.y = 46
 	var line := BookKit.key_hint(key, word)
 	line.name = "Row"

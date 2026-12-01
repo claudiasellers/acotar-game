@@ -627,8 +627,6 @@ static func describe(r: Dictionary) -> String:
 
 
 func _small_button(text: String, action: Callable) -> Button:
-	var b := Button.new()
-	b.theme_type_variation = &"SatchelTab"
-	b.text = text
+	var b := BookKit.act(text)
 	b.pressed.connect(action)
 	return b

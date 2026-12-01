@@ -374,9 +374,7 @@ func _build() -> void:
 	var think_row := HBoxContainer.new()
 	think_row.add_theme_constant_override(&"separation", 14)
 	rc.add_child(think_row)
-	_think = Button.new()
-	_think.text = "Think on it"
-	_think.theme_type_variation = &"SatchelTab"
+	_think = BookKit.act("Think on it")
 	_think.focus_mode = Control.FOCUS_NONE
 	_think.pressed.connect(think)
 	think_row.add_child(_think)

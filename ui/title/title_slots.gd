@@ -137,9 +137,8 @@ func _slot_row(slot: String) -> void:
 		var room := Control.new()
 		room.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(room)
-		var del := BookKit.chip("Delete", false)
+		var del := BookKit.act("Delete", JournalTheme.ACT_DANGER)
 		del.name = "Delete"
-		del.focus_mode = Control.FOCUS_ALL
 		del.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		del.pressed.connect(_ask.bind(slot))
 		row.add_child(del)
@@ -167,8 +166,11 @@ func _ask(slot: String) -> void:
 	add_child(HSeparator.new())
 	add_child(BookKit.label("The story saved there will be lost." if overwrite else "It can't be brought back.", &"SatchelBody"))
 	add_child(BookKit.gap(18))
-	var yes := _button("Begin anew" if overwrite else "Delete it", _confirmed.bind(slot))
+	var yes := BookKit.act("Begin anew" if overwrite else "Delete it", JournalTheme.ACT_SURE)
 	yes.name = "Yes"
+	yes.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	yes.pressed.connect(_confirmed.bind(slot))
+	add_child(yes)
 	var keep := _button("Keep it", back)
 	keep.name = "Keep"
 	keep.grab_focus.call_deferred()

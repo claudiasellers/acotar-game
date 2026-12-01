@@ -91,7 +91,7 @@ None in the sealed `autumn_foothills` or in `suriel_glade` (a dread place).
   0.4 s settled (≥ 1.3 s held, 45 s cap), then fades into the arrival.
 - **Look:** the card and the ride take everything from `JournalTheme`
   (LoosePage paper with L65's framed edge, SatchelHeading/Small labels,
-  SatchelTab buttons, the theme's ink and accent): no StyleBoxFlat and no
+  `BookKit.act` buttons in their ranks, the theme's ink and accent): no StyleBoxFlat and no
   fonts of their own.
 - **Map:** `WhorlMapMarks` draws a spiral pictogram on the minimap and full
   map for each pair whose ground is sketched (`MapReveal.is_seen` at its

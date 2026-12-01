@@ -34,13 +34,28 @@ static func section(text: String) -> VBoxContainer:
 	return box
 
 
-## A pill that stays pressed: a pocket, a category, a choice.
-static func chip(text: String, toggle: bool = true) -> Button:
+## A setting that stays pressed while it is the chosen one: a pocket, a
+## category, a text size. For something she does, use `act`.
+static func chip(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
-	b.theme_type_variation = &"SatchelTab"
-	b.toggle_mode = toggle
+	b.theme_type_variation = JournalTheme.CHOICE
+	b.toggle_mode = true
 	b.focus_mode = Control.FOCUS_NONE
+	return b
+
+
+## A button that does something, in its rank (JournalTheme.ACT_*): one
+## ACT_PRIMARY on a screen or in a well, ACT_QUIET for leaving and
+## housekeeping, ACT_DANGER for what can't be taken back and ACT_SURE for
+## its second press. Setting `disabled` gives the one can't-press look; say
+## why beside it. Every pressable pill in the game is this or `chip`.
+static func act(text: String, rank: StringName = JournalTheme.ACT_SECONDARY) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.theme_type_variation = rank
+	b.focus_mode = Control.FOCUS_ALL
+	b.pressed.connect(func() -> void: Juice.bounce_control(b, 0.06))
 	return b
 
 

@@ -112,7 +112,7 @@ static func open(feyre: Node3D, easel: Node3D) -> void:
 		b.pressed.connect(func() -> void: s.canvas.size_index = i)
 		sizes.add_child(b)
 	right.add_child(sizes)
-	var undo := LoosePage.button("Undo")
+	var undo := BookKit.act("Undo", JournalTheme.ACT_QUIET)
 	undo.pressed.connect(func() -> void:
 		if s.canvas.undo():
 			s.dirty = true)
@@ -122,9 +122,9 @@ static func open(feyre: Node3D, easel: Node3D) -> void:
 	right.add_child(title)
 	var status := BookKit.label("", &"SatchelSmall", true)
 	right.add_child(status)
-	var finish := LoosePage.button("Finish and set it aside")
+	var finish := BookKit.act("Finish and set it aside", JournalTheme.ACT_PRIMARY)
 	right.add_child(finish)
-	var leave := LoosePage.button("Leave it for now")
+	var leave := BookKit.act("Leave it for now")
 	right.add_child(leave)
 
 	# --- Behaviour ----------------------------------------------------------
@@ -226,8 +226,8 @@ static func close() -> void:
 
 ## One of a set of choices (a brush, a size): stays pressed.
 static func _choice(text: String) -> Button:
-	var b := LoosePage.button(text)
-	b.toggle_mode = true
+	var b := BookKit.chip(text)
+	b.focus_mode = Control.FOCUS_ALL
 	return b
 
 

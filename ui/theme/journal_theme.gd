@@ -135,7 +135,24 @@ const PANELS: Array[StringName] = [
 	&"SatchelCard", &"LoosePage", &"NotifyCard", &"LineBand", &"LineFlood", &"LineBare", &"ThoughtMark", &"SatchelChip", &"SatchelKey",
 	&"PromptPill", &"BowCard", &"PickupRow", &"TinTray", &"TinWell", &"TinWellChosen", &"TinLid", &"TinKey",
 ]
-const BUTTONS: Array[StringName] = [&"SatchelTab", &"MenuTab", &"SatchelSlot", TIN_ACT]
+## Every pressable pill wears one of these ranks (owner, 2026-12-01; build
+## one with BookKit.act or BookKit.chip, never by hand):
+## the one thing to do here; other things she can do; leaving and
+## housekeeping; what can't be taken back, and its second, sure press; a
+## setting, whose chosen one is filled. A disabled one of any rank is the
+## same faint pill.
+const ACT_PRIMARY := &"ActPrimary"
+const ACT_SECONDARY := &"ActSecondary"
+const ACT_QUIET := &"ActQuiet"
+const ACT_DANGER := &"ActDanger"
+const ACT_SURE := &"ActDangerSure"
+const CHOICE := &"Choice"
+const RANKS: Array[StringName] = [ACT_PRIMARY, ACT_SECONDARY, ACT_QUIET, ACT_DANGER, ACT_SURE, CHOICE]
+## How strong the words of a button that will not work are.
+const CANT_PRESS := 0.6
+## The rim of the main button and of a dangerous one, and how far the focus ring stands off.
+const RANK_RIM := 2
+const FOCUS_OFF := 3
 ## The badges on a thing in her book: how many, which pan, and new.
 const COUNT_BADGE := &"SatchelCount"
 const SLOT_BADGE := &"SlotKey"
@@ -165,11 +182,6 @@ const TITLE_CHOICE := &"TitleChoice"
 const PAGE_CHOICE := &"PageChoice"
 ## How far apart the cover's foil capitals are set, in px.
 const FOIL_SPACING := 5
-## The one thing a well of the open tin does (OpenTin.button): ringed in glow
-## while it will work, faint while it will not.
-const TIN_ACT := &"TinAct"
-## How strong the words of a tin button that will not work are.
-const TIN_ACT_FAINT := 0.6
 ## A pan of the open tin (OpenTin.Pan).
 const TIN_PAN := &"TinPan"
 ## The open tin's brass rim, and how much paper shows in a meter's track on it.
@@ -313,37 +325,58 @@ static func build(of_act: Act) -> Theme:
 	t.set_stylebox(&"panel", &"TinLid", lid)
 	t.set_stylebox(&"panel", &"TinKey", _pill(c.paper, c.line, 1, Vector2(12, 5), 8))
 
-	for v in BUTTONS:
+	# A thing drawn on the page: no box until it is pointed at or chosen.
+	var slot := &"SatchelSlot"
+	t.set_type_variation(slot, &"Button")
+	t.set_stylebox(&"normal", slot, _arch(Color(c.paper, 0.0), Color(c.line, 0.0), 0))
+	t.set_stylebox(&"hover", slot, _arch(Color(c.paper_deep, 0.6), Color(c.line, 0.5), 1))
+	t.set_stylebox(&"pressed", slot, _arch(Color(c.glow, 0.16), c.glow, 3))
+	t.set_stylebox(&"hover_pressed", slot, _arch(Color(c.glow, 0.22), c.glow, 3))
+	t.set_stylebox(&"disabled", slot, _arch(Color(c.paper, 0.0), Color(c.line, 0.0), 0))
+	t.set_stylebox(&"focus", slot, _arch(Color(c.glow, 0.0), c.glow, 3))
+	t.set_font(&"font", slot, font("body", 700))
+	t.set_font_size(&"font_size", slot, 17)
+	for state in [&"font_color", &"font_hover_color", &"font_focus_color", &"font_pressed_color", &"font_hover_pressed_color"]:
+		t.set_color(state, slot, c.ink)
+	t.set_color(&"font_disabled_color", slot, Color(c.ink, 0.35))
+
+	# The ranks. [fill, rim, rim width, words] at rest, pointed at and held down.
+	var pad := Vector2(15, 7)
+	var clear := Color(c.paper, 0.0)
+	var looks := {
+		ACT_PRIMARY: [[c.glow, c.line, RANK_RIM, c.ink], [c.glow.lightened(0.18), c.line, RANK_RIM, c.ink], [c.ink, c.glow, RANK_RIM, c.paper]],
+		ACT_SECONDARY: [[c.paper, c.line, 1, c.ink], [c.paper_deep, c.line, 1, c.ink], [c.ink, c.glow, RANK_RIM, c.paper]],
+		ACT_QUIET: [[clear, c.line, 0, c.ink], [Color(c.paper_deep, 0.7), c.line, 0, c.ink], [c.paper_deep, c.line, 0, c.ink]],
+		ACT_DANGER: [[c.paper, c.danger, RANK_RIM, c.danger], [c.paper_deep, c.danger, RANK_RIM, c.danger], [c.danger, c.danger, RANK_RIM, c.paper]],
+		ACT_SURE: [[c.danger, c.danger, RANK_RIM, c.paper], [c.danger.lightened(0.12), c.danger, RANK_RIM, c.paper], [c.ink, c.danger, RANK_RIM, c.paper]],
+		CHOICE: [[c.paper, Color(c.line, 0.55), 1, c.ink], [c.paper_deep, c.line, 1, c.ink], [c.ink, c.glow, RANK_RIM, c.paper]],
+	}
+	for v: StringName in RANKS:
 		t.set_type_variation(v, &"Button")
-		if v == &"SatchelSlot":
-			# A thing drawn on the page: no box until it is pointed at or chosen.
-			t.set_stylebox(&"normal", v, _arch(Color(c.paper, 0.0), Color(c.line, 0.0), 0))
-			t.set_stylebox(&"hover", v, _arch(Color(c.paper_deep, 0.6), Color(c.line, 0.5), 1))
-			t.set_stylebox(&"pressed", v, _arch(Color(c.glow, 0.16), c.glow, 3))
-			t.set_stylebox(&"hover_pressed", v, _arch(Color(c.glow, 0.22), c.glow, 3))
-			t.set_stylebox(&"disabled", v, _arch(Color(c.paper, 0.0), Color(c.line, 0.0), 0))
-			t.set_stylebox(&"focus", v, _arch(Color(c.glow, 0.0), c.glow, 3))
-		else:
-			var pad := Vector2(15, 7)
-			var will_work: bool = v == TIN_ACT
-			t.set_stylebox(&"normal", v, _pill(c.paper, c.glow if will_work else Color(c.line, 0.55), TIN_RIM if will_work else 1, pad))
-			t.set_stylebox(&"hover", v, _pill(c.paper_deep, c.glow if will_work else c.line, TIN_RIM if will_work else 1, pad))
-			t.set_stylebox(&"pressed", v, _pill(c.ink, c.glow, 2, pad))
-			t.set_stylebox(&"hover_pressed", v, _pill(c.ink, c.glow, 2, pad))
-			# A tin button that won't work keeps a whole pill, so its words read on the ink tray too.
-			t.set_stylebox(&"disabled", v, _pill(c.paper_deep if will_work else Color(c.paper, 0.4), Color(c.line, 0.2), 1, pad))
-			var ring := _pill(Color(0, 0, 0, 0), c.glow, 2, pad)
-			ring.draw_center = false
-			t.set_stylebox(&"focus", v, ring)
+		var look: Array = looks[v]
+		for i in 3:
+			var box := _pill(look[i][0], look[i][1], look[i][2], pad)
+			if v == ACT_QUIET:
+				# Quiet has no pill at rest: a brass rule under its words.
+				box.set_border_width_all(0)
+				box.border_width_bottom = RANK_RIM
+				box.set_corner_radius_all(0 if i == 0 else 8)
+			for state: StringName in [[&"normal"], [&"hover"], [&"pressed", &"hover_pressed"]][i]:
+				t.set_stylebox(state, v, box)
+		# Can't press: one faint, whole pill for every rank, so its words read on the ink tray too.
+		t.set_stylebox(&"disabled", v, _pill(c.paper_deep, Color(c.line, 0.0), 0, pad))
+		var ring := _pill(Color(0, 0, 0, 0), c.glow, 3, pad)
+		ring.draw_center = false
+		ring.set_expand_margin_all(FOCUS_OFF)
+		t.set_stylebox(&"focus", v, ring)
 		t.set_font(&"font", v, font("body", 700))
 		t.set_font_size(&"font_size", v, 17)
-		for state in [&"font_color", &"font_hover_color", &"font_focus_color"]:
-			t.set_color(state, v, c.ink)
+		for state in [&"font_color", &"font_focus_color"]:
+			t.set_color(state, v, look[0][3])
+		t.set_color(&"font_hover_color", v, look[1][3])
 		for state in [&"font_pressed_color", &"font_hover_pressed_color"]:
-			t.set_color(state, v, c.paper)
-		t.set_color(&"font_disabled_color", v, Color(c.ink, TIN_ACT_FAINT if v == TIN_ACT else 0.35))
-	for state in [&"font_pressed_color", &"font_hover_pressed_color"]:
-		t.set_color(state, &"SatchelSlot", c.ink)
+			t.set_color(state, v, look[2][3])
+		t.set_color(&"font_disabled_color", v, Color(c.ink, CANT_PRESS))
 
 	# A pan of the open tin draws its own disc and rings (OpenTin.Pan).
 	t.set_type_variation(TIN_PAN, &"Button")

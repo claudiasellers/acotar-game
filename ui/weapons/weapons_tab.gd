@@ -123,11 +123,11 @@ func _build() -> void:
 	var choices := HBoxContainer.new()
 	choices.add_theme_constant_override(&"separation", 10)
 	right.add_child(choices)
-	_hold = LoosePage.button("")
+	_hold = BookKit.act("", JournalTheme.ACT_PRIMARY)
 	_hold.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_hold.pressed.connect(hold_or_put_away)
 	choices.add_child(_hold)
-	_leave = LoosePage.button("Leave it here")
+	_leave = BookKit.act("Leave it here", JournalTheme.ACT_DANGER)
 	_leave.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_leave.pressed.connect(leave_here)
 	choices.add_child(_leave)

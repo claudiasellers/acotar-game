@@ -65,7 +65,7 @@ func _ready() -> void:
 		b.pressed.connect(func() -> void: choose(dest))
 		list.add_child(b)
 		buttons.append(b)
-	var stay := _tab("Stay")
+	var stay := _tab("Stay", JournalTheme.ACT_QUIET)
 	stay.name = "Stay"
 	stay.pressed.connect(close)
 	list.add_child(stay)
@@ -75,8 +75,8 @@ func _ready() -> void:
 	page.settle()
 
 
-func _tab(text: String) -> Button:
-	var b := LoosePage.button(text)
+func _tab(text: String, rank: StringName = JournalTheme.ACT_SECONDARY) -> Button:
+	var b := BookKit.act(text, rank)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	return b
 
