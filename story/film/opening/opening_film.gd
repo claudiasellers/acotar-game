@@ -29,7 +29,14 @@ var dusk_camera: Camera3D
 
 var _dusk_t: float = -1.0
 ## How this scene moves on (tests replace it).
-var change_scene: Callable = func(path: String) -> void: get_tree().change_scene_to_file(path)
+## The game scene is read in the background from the film's first frame, so
+## the cut at the Wall waits only for it to be built, not loaded (the pause
+## before "My name is Feyre" is about 4 s).
+## Headless runs never started it: they request it here and wait.
+var change_scene: Callable = func(path: String) -> void:
+	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		ResourceLoader.load_threaded_request(path, "PackedScene", true)
+	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(path) as PackedScene)
 
 
 ## Where the title's New Game / Continue go: a new game (no slot to load)
@@ -46,6 +53,7 @@ func _ready() -> void:
 	if player == null:
 		_go_on.call_deferred()
 		return
+	ResourceLoader.load_threaded_request(GAME_SCENE, "PackedScene", true)
 	# The title washed to cream on New Game; the film begins from there.
 	player.veil_to(1.0, 0.0, Color(1.0, 0.95, 0.86))
 	insert = FilmInsert.new()
