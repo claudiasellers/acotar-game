@@ -112,7 +112,7 @@ func _on_beat(beat_name: StringName) -> void:
 	match beat_name:
 		&"cottage_ext":
 			# Night. The cottage half buried in snow, one window lit; push in.
-			_shot(Vector3(7.5, 2.4, -14.0), Vector3(1.2, 1.2, -3.1), 34.0, 3.0, 10.0)
+			_shot(Vector3(7.5, 2.4, -14.0), Vector3(1.2, 1.2, -3.1), 34.0, 3.0, _span(&"cottage_ext", &"interior") + 1.0)
 			player.veil_to(0.0, 1.8)
 		&"interior":
 			# By the low fire, past the sisters' painted drawers to the daffodils.
@@ -120,31 +120,34 @@ func _on_beat(beat_name: StringName) -> void:
 			var a := _c(Vector3(0.4, 0.9, 2.42))
 			var b := _c(Vector3(1.95, 1.6, 2.7))
 			var t0 := Time.get_ticks_msec()
+			var d := _span(&"interior", &"mother")
 			cine.claim(self)
 			cine.shot(Transform3D(Basis(), from).looking_at(a, Vector3.UP), 44.0, 0.0,
-					func() -> Vector3: return a.lerp(b, smoothstep(2.0, 10.0, (Time.get_ticks_msec() - t0) / 1000.0)),
-					0.6, 12.0)
+					func() -> Vector3: return a.lerp(b, smoothstep(0.2 * d, d, (Time.get_ticks_msec() - t0) / 1000.0)),
+					0.6, d + 1.0)
 			player.veil_to(0.0, 0.0)
 		&"mother":
 			insert.set_stage(mural)
-			mural.play(&"mother", 10.0)
+			var d := _span(&"mother", &"fall_house")
+			mural.play(&"mother", d)
 			insert.cover_to(1.0, 1.4)
-			get_tree().create_timer(4.5).timeout.connect(func() -> void: mural.mother_fades(4.0))
+			# She fades while Feyre makes the promise, gone by "She never lived".
+			get_tree().create_timer(d * 0.45).timeout.connect(func() -> void: mural.mother_fades(d * 0.4))
 		&"fall_house":
-			mural.play(&"house", 2.6)
+			mural.play(&"house", _span(&"fall_house", &"fall_ships"))
 		&"fall_ships":
-			mural.play(&"ships", 6.5, 1.2)
-			mural.sink_ships(6.0)
+			mural.play(&"ships", _span(&"fall_ships", &"fall_men"), 1.2)
+			mural.sink_ships(_span(&"fall_ships", &"fall_men") * 0.9)
 		&"fall_men":
-			mural.play(&"house", 3.6, 0.0)
-			mural.men_take(3.5)
+			mural.play(&"house", _span(&"fall_men", &"cane"), 0.0)
+			mural.men_take(minf(3.5, _span(&"fall_men", &"cane")))
 		&"cane":
 			insert.cover_to(0.0, 1.2)
-			_shot(Vector3(1.3, 1.15, 0.1), Vector3(2.62, 0.55, 1.25), 36.0, 0.25, 3.0)
+			_shot(Vector3(1.3, 1.15, 0.1), Vector3(2.62, 0.55, 1.25), 36.0, 0.25, _span(&"cane", &"foxglove"))
 		&"foxglove":
-			_shot(Vector3(0.95, 1.05, -1.25), Vector3(-0.15, 0.74, -0.25), 30.0, 0.3, 7.0)
+			_shot(Vector3(0.95, 1.05, -1.25), Vector3(-0.15, 0.74, -0.25), 30.0, 0.3, _span(&"foxglove", &"larder"))
 		&"larder":
-			_shot(Vector3(1.0, 1.55, -0.9), Vector3(2.2, 1.45, -2.7), 38.0, 0.2, 7.0)
+			_shot(Vector3(1.0, 1.55, -0.9), Vector3(2.2, 1.45, -2.7), 38.0, 0.2, _span(&"larder", &"dawn"))
 		&"dawn":
 			# Dawn, under a breath of black: the Clock back to the game's own hour.
 			player.veil_to(1.0, 0.35)
@@ -178,6 +181,11 @@ func _on_beat(beat_name: StringName) -> void:
 				cine.shot(Transform3D(Basis(), from).looking_at(feyre.global_position + face * 6.0 + Vector3.UP * 1.2, Vector3.UP),
 						50.0, 0.0)
 			player.veil_to(0.0, 1.2)
+
+
+## Seconds from one beat to the next in the film's data (shots run to the next cut).
+func _span(from: StringName, to: StringName) -> float:
+	return player.data.span(from, to)
 
 
 func _facing() -> Vector3:

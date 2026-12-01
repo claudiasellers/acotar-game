@@ -4,11 +4,23 @@
 ## timing (FilmCapture); a 6 fps clip packed in atlases. Script: /mnt/project-files/plans/film/scripts.md §1.
 extends Node
 
-## film #2 land, #3 court, #4 beasts, #5 slaves, #6 war, #7 treaty, #8 wall,
-## #9 dusk, #11 interior, #12 mother, #13 ships, #14 foxglove, #16 dawn,
-## #17 eye, #18 title, #19 play.
-const STILLS: Array[float] = [14.0, 27.0, 40.5, 49.0, 60.0, 73.0, 84.5, 96.0,
-		121.0, 131.0, 143.0, 155.0, 167.5, 174.6, 180.0, 188.0]
+## One still into each key shot (beat, then the next cut), read from the
+## film's data so a retime moves them: land, court, beasts, slaves, war,
+## treaty, wall, dusk, cottage, interior, mother, house, ships, the men,
+## cane, foxglove, dawn, shoulder, eye, title, play.
+const KEY_SHOTS: Array[StringName] = [&"land_fill", &"court", &"beasts", &"slaves", &"war", &"treaty",
+		&"wall", &"ripple", &"cottage_ext", &"interior", &"mother", &"fall_house", &"fall_ships",
+		&"fall_men", &"cane", &"foxglove", &"dawn", &"shoulder", &"wolf_eye", &"title", &"handover"]
+
+
+static func key_stills() -> PackedFloat32Array:
+	var d := OpeningFilm.DATA
+	var out := PackedFloat32Array()
+	for i in KEY_SHOTS.size():
+		var at := d.beat_time(KEY_SHOTS[i])
+		var nxt := d.beat_time(KEY_SHOTS[i + 1]) if i + 1 < KEY_SHOTS.size() else d.length + 3.0
+		out.append(snappedf(at + (nxt - at) * 0.6, 0.1))
+	return out
 
 
 func _ready() -> void:
@@ -20,9 +32,9 @@ func _run() -> void:
 	var cap := FilmCapture.new()
 	cap.name = "FilmCapture"
 	cap.out = args[0] if args.size() > 0 else "user://opening_film_shot"
-	cap.stills = PackedFloat32Array(STILLS)
+	cap.stills = key_stills()
 	cap.fps = 0.0 if args.has("noclip") else 6.0
-	cap.quit_after = 190.0
+	cap.quit_after = OpeningFilm.DATA.length + 5.0
 	for a in args:
 		if a.begins_with("until="):
 			cap.quit_after = float(a.substr(6))

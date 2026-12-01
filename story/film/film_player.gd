@@ -3,7 +3,7 @@
 ## One FilmPlayer lives under the scene tree's root while a film plays, so a
 ## film can run across a scene change (the opening film does). A director
 ## script listens to `beat` and moves cameras and sets; the player only keeps
-## time, shows lines, plays the score and holds the frame:
+## time, shows lines, plays the score and the voice and holds the frame:
 ## - StoryControl is held at NONE for the whole film (re-asserted every frame,
 ##   so a story moment ending underneath can't hand control back early), and
 ##   released at the end.
@@ -13,8 +13,10 @@
 ## - Skippable (FilmSkip). Paused with the tree (the pause menu).
 ## - The script's seen_flag (a fact.* flag, never a phase deed) is written on
 ##   every way out: finished, skipped, or freed early.
-## Time is the wall clock, pulled onto the score's playback position when
-## the audio device advances it, so cuts land on the music. Films never play headless unless a test opts in.
+## A film's voice (FilmScript.voice) plays beside the score from 0:00.
+## Time is the wall clock, pulled onto the voice's (else the score's) playback
+## position when the audio device advances it, so lines and cuts land on her
+## words. Films never play headless unless a test opts in.
 ## Contract: docs/contracts/film.md.
 class_name FilmPlayer
 extends Node
@@ -40,13 +42,15 @@ var ended: bool = false
 var veil: ColorRect
 var skip_control: FilmSkip
 var music: AudioStreamPlayer
+## The film's voice (FilmScript.voice), started, paused, sought and faded with the score.
+var voice: AudioStreamPlayer
 
 var _veil_layer: CanvasLayer
 var _text_layer: CanvasLayer
 var _next_line: int = 0
 var _next_beat: int = 0
 var _last_usec: int = 0
-var _music_started: bool = false
+var _audio_started: bool = false
 var _last_pos: float = -1.0
 var _veil_tween: Tween
 
@@ -92,6 +96,13 @@ func _ready() -> void:
 		music.bus = GameSettings.MUSIC_BUS
 	music.add_to_group(GameSettings.MUSIC_GROUP)
 	add_child(music)
+	voice = AudioStreamPlayer.new()
+	voice.name = "Voice"
+	voice.process_mode = Node.PROCESS_MODE_ALWAYS
+	if AudioServer.get_bus_index(GameSettings.SOUND_BUS) != -1:
+		voice.bus = GameSettings.SOUND_BUS
+	voice.stream = data.voice
+	add_child(voice)
 	_load_score()
 	playing = true
 	_last_usec = Time.get_ticks_usec()
@@ -149,19 +160,21 @@ func _process(_delta: float) -> void:
 		return
 	var paused := get_tree().paused
 	music.stream_paused = paused
+	voice.stream_paused = paused
 	if paused:
 		return
 	if StoryControl.mode != StoryControl.Mode.NONE:
 		StoryControl.hold(self, StoryControl.Mode.NONE)
-	if not _music_started and music.stream != null:
-		_music_started = true
-		music.play(time)
+	if not _audio_started and (music.stream != null or voice.stream != null):
+		_audio_started = true
+		_play_audio(time)
 	time += dt
-	# Follow the score where it really advances (a real audio device): cuts
-	# land on the music. The Dummy driver (tests, Mac probes) may not advance
-	# it, so the wall clock carries the film there.
-	if _music_started and music.playing:
-		var pos := music.get_playback_position()
+	# Follow the voice (else the score) where it really advances (a real audio
+	# device): lines and cuts land on her words. The Dummy driver (tests, Mac
+	# probes) may not advance it, so the wall clock carries the film there.
+	var clock := voice if voice.stream != null and voice.playing else music
+	if _audio_started and clock.playing:
+		var pos := clock.get_playback_position()
 		if pos != _last_pos and pos > 0.0:
 			var heard := pos + AudioServer.get_time_since_last_mix() - AudioServer.get_output_latency()
 			time = heard if absf(heard - time) > 0.25 else lerpf(time, heard, 0.2)
@@ -193,8 +206,18 @@ func _fire_until(t: float) -> void:
 func seek(t: float) -> void:
 	time = t
 	_fire_until(t)
-	if _music_started and music.stream != null:
+	if _audio_started:
+		_play_audio(t)
+
+
+## Starts the score and the voice together at `t` (both files start with the film).
+func _play_audio(t: float) -> void:
+	if music.stream != null:
 		music.play(t)
+	if voice.stream != null and t < voice.stream.get_length():
+		voice.play(t)
+	else:
+		voice.stop()
 
 
 ## Fades the veil (a full-screen colour above the picture, under the words).
@@ -224,8 +247,12 @@ func _finish(was_skipped: bool) -> void:
 	_mark_seen()
 	if was_skipped:
 		var fade := create_tween()
+		fade.set_parallel()
 		fade.tween_property(music, ^"volume_db", -40.0, 1.0)
-		fade.tween_callback(music.stop)
+		fade.tween_property(voice, ^"volume_db", -40.0, 0.4)
+		fade.chain().tween_callback(func() -> void:
+			music.stop()
+			voice.stop())
 	LinePresenter.of(get_tree()).clear()
 	if data.bars > 0.0:
 		Cine.of(get_tree()).bars_to(0.0, 1.2)

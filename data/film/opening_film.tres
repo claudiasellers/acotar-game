@@ -1,14 +1,15 @@
-[gd_resource type="Resource" script_class="FilmScript" load_steps=54 format=3]
+[gd_resource type="Resource" script_class="FilmScript" load_steps=55 format=3]
 
 [ext_resource type="Script" path="res://story/film/film_script.gd" id="1_script"]
 [ext_resource type="Script" path="res://story/film/film_line.gd" id="2_line"]
 [ext_resource type="Script" path="res://story/film/film_beat.gd" id="3_beat"]
+[ext_resource type="AudioStream" path="res://audio/voice/opening_film.ogg" id="4_voice"]
 
 [sub_resource type="Resource" id="L00"]
 script = ExtResource("2_line")
 id = &"op_01"
-at = 1.5
-hold = 6.8
+at = 1.55
+hold = 7.94
 speaker = &""
 text = "Every human child learns the story the same way. In lullabies. In rhymes we chant before we can read."
 canon = "C"
@@ -16,8 +17,8 @@ canon = "C"
 [sub_resource type="Resource" id="L01"]
 script = ExtResource("2_line")
 id = &"op_02"
-at = 11.0
-hold = 7.5
+at = 9.64
+hold = 4.13
 speaker = &""
 text = "Once, the whole of this land belonged to the faeries."
 canon = "C"
@@ -25,8 +26,8 @@ canon = "C"
 [sub_resource type="Resource" id="L02"]
 script = ExtResource("2_line")
 id = &"op_03"
-at = 21.0
-hold = 10.0
+at = 13.92
+hold = 10.97
 speaker = &""
 text = "The greatest of them, the High Fae, were ageless, and so beautiful it hurt to look at them. Stronger than us, faster than us, with magic in their blood."
 canon = "C"
@@ -34,8 +35,8 @@ canon = "C"
 [sub_resource type="Resource" id="L03"]
 script = ExtResource("2_line")
 id = &"op_04"
-at = 34.5
-hold = 6.5
+at = 25.04
+hold = 5.12
 speaker = &""
 text = "But not every faerie looked like a lord. Some wore the shapes of beasts."
 canon = "C"
@@ -43,8 +44,8 @@ canon = "C"
 [sub_resource type="Resource" id="L04"]
 script = ExtResource("2_line")
 id = &"op_05"
-at = 43.0
-hold = 8.6
+at = 30.31
+hold = 8.79
 speaker = &""
 text = "For thousands of years, we were their slaves. We built their cities with our blood and sweat, and raised temples to their savage gods."
 canon = "C"
@@ -52,8 +53,8 @@ canon = "C"
 [sub_resource type="Resource" id="L05"]
 script = ExtResource("2_line")
 id = &"op_06"
-at = 54.5
-hold = 2.6
+at = 39.25
+hold = 3.67
 speaker = &""
 text = "Until, at last, we rose against them."
 canon = "C"
@@ -61,8 +62,8 @@ canon = "C"
 [sub_resource type="Resource" id="L06"]
 script = ExtResource("2_line")
 id = &"op_07"
-at = 57.8
-hold = 5.4
+at = 43.07
+hold = 5.99
 speaker = &""
 text = "Then one of them turned traitor, and told us their secret. Ash wood can kill them."
 canon = "A/X"
@@ -70,8 +71,8 @@ canon = "A/X"
 [sub_resource type="Resource" id="L07"]
 script = ExtResource("2_line")
 id = &"op_08"
-at = 64.0
-hold = 4.4
+at = 49.21
+hold = 4.81
 speaker = &""
 text = "Still the killing went on, on both sides, until the ground was red."
 canon = "A/X"
@@ -79,8 +80,8 @@ canon = "A/X"
 [sub_resource type="Resource" id="L08"]
 script = ExtResource("2_line")
 id = &"op_09"
-at = 68.8
-hold = 5.0
+at = 54.17
+hold = 5.7
 speaker = &""
 text = "Six human queens signed a Treaty with them, five hundred years ago. A promise."
 canon = "C"
@@ -88,8 +89,8 @@ canon = "C"
 [sub_resource type="Resource" id="L09"]
 script = ExtResource("2_line")
 id = &"op_10"
-at = 75.7
-hold = 9.8
+at = 60.02
+hold = 9.35
 speaker = &""
 text = "The faeries kept the north, and took their magic with them. They called it Prythian. We were given the south, and a Wall between us that no one can see."
 canon = "C"
@@ -97,8 +98,8 @@ canon = "C"
 [sub_resource type="Resource" id="L10"]
 script = ExtResource("2_line")
 id = &"op_11"
-at = 86.5
-hold = 10.2
+at = 69.52
+hold = 9.68
 speaker = &""
 text = "The war was so terrible that no one could bear to speak of it. So we turned it into songs, as warnings for our children. Songs are all we know of them now."
 canon = "A/X"
@@ -106,8 +107,8 @@ canon = "A/X"
 [sub_resource type="Resource" id="L11"]
 script = ExtResource("2_line")
 id = &"op_12"
-at = 97.4
-hold = 7.4
+at = 79.35
+hold = 7.69
 speaker = &""
 text = "Five hundred years on, we still wear iron to keep them away. We tell our children that ash wood can kill them."
 canon = "C"
@@ -115,8 +116,8 @@ canon = "C"
 [sub_resource type="Resource" id="L12"]
 script = ExtResource("2_line")
 id = &"op_13"
-at = 107.0
-hold = 6.5
+at = 90.01
+hold = 4.85
 speaker = &""
 text = "My name is Feyre. I am nineteen, the youngest of three sisters."
 canon = "C?"
@@ -124,8 +125,8 @@ canon = "C?"
 [sub_resource type="Resource" id="L13"]
 script = ExtResource("2_line")
 id = &"op_14"
-at = 125.0
-hold = 8.4
+at = 95.01
+hold = 7.68
 speaker = &""
 text = "When I was eight, my mother died. On her deathbed, she made me promise to keep our family together, and to look after them."
 canon = "C"
@@ -133,8 +134,8 @@ canon = "C"
 [sub_resource type="Resource" id="L14"]
 script = ExtResource("2_line")
 id = &"op_15"
-at = 133.8
-hold = 7.0
+at = 102.84
+hold = 7.09
 speaker = &""
 text = "She never lived to see us lose everything. My father was a merchant, and when she was alive, we were rich."
 canon = "A"
@@ -142,8 +143,8 @@ canon = "A"
 [sub_resource type="Resource" id="L15"]
 script = ExtResource("2_line")
 id = &"op_16"
-at = 141.0
-hold = 8.4
+at = 109.96
+hold = 10.56
 speaker = &""
 text = "Three years after she died, he bet everything we had on three trading ships with fine goods he could sell. All three sank, and our entire fortune went down with them."
 canon = "A"
@@ -151,8 +152,8 @@ canon = "A"
 [sub_resource type="Resource" id="L16"]
 script = ExtResource("2_line")
 id = &"op_17"
-at = 149.6
-hold = 10.0
+at = 120.67
+hold = 12.57
 speaker = &""
 text = "The men he owed money took our house, and we fled to a cottage in a poor village. One of them found us there anyway. His men smashed my father's knee. He has walked with a cane ever since."
 canon = "A"
@@ -160,8 +161,8 @@ canon = "A"
 [sub_resource type="Resource" id="L17"]
 script = ExtResource("2_line")
 id = &"op_18"
-at = 160.0
-hold = 6.0
+at = 133.39
+hold = 7.86
 speaker = &""
 text = "This winter is the worst yet. We are starving. My father can't hunt. My sisters won't."
 canon = "C"
@@ -169,8 +170,8 @@ canon = "C"
 [sub_resource type="Resource" id="L18"]
 script = ExtResource("2_line")
 id = &"op_19"
-at = 166.4
-hold = 2.2
+at = 141.4
+hold = 1.83
 speaker = &""
 text = "So I hunt."
 canon = "C"
@@ -178,8 +179,8 @@ canon = "C"
 [sub_resource type="Resource" id="L19"]
 script = ExtResource("2_line")
 id = &"op_20"
-at = 168.4
-hold = 3.0
+at = 143.38
+hold = 6.14
 speaker = &""
 text = "They say some of them are getting through the Wall now, into these woods. Out of Prythian."
 canon = "C"
@@ -187,8 +188,8 @@ canon = "C"
 [sub_resource type="Resource" id="L20"]
 script = ExtResource("2_line")
 id = &"op_21"
-at = 171.3
-hold = 2.0
+at = 149.67
+hold = 3.45
 speaker = &""
 text = "If I meet one, I'll kill it."
 canon = "C"
@@ -201,148 +202,149 @@ at = 0.0
 [sub_resource type="Resource" id="B01"]
 script = ExtResource("3_beat")
 name = &"land_fill"
-at = 10.0
+at = 9.1
 
 [sub_resource type="Resource" id="B02"]
 script = ExtResource("3_beat")
 name = &"court"
-at = 20.0
+at = 13.6
 
 [sub_resource type="Resource" id="B03"]
 script = ExtResource("3_beat")
 name = &"beasts"
-at = 33.0
+at = 24.8
 
 [sub_resource type="Resource" id="B04"]
 script = ExtResource("3_beat")
 name = &"eye_open"
-at = 39.0
+at = 28.7
 
 [sub_resource type="Resource" id="B05"]
 script = ExtResource("3_beat")
 name = &"slaves"
-at = 42.0
+at = 30.2
 
 [sub_resource type="Resource" id="B06"]
 script = ExtResource("3_beat")
 name = &"war"
-at = 54.0
+at = 39.1
 
 [sub_resource type="Resource" id="B07"]
 script = ExtResource("3_beat")
 name = &"war_crack"
-at = 63.0
+at = 49.0
 
 [sub_resource type="Resource" id="B08"]
 script = ExtResource("3_beat")
 name = &"treaty"
-at = 68.0
+at = 53.9
 
 [sub_resource type="Resource" id="B09"]
 script = ExtResource("3_beat")
 name = &"seal"
-at = 72.5
+at = 58.4
 
 [sub_resource type="Resource" id="B10"]
 script = ExtResource("3_beat")
 name = &"wall"
-at = 78.0
+at = 59.8
 
 [sub_resource type="Resource" id="B11"]
 script = ExtResource("3_beat")
 name = &"wash"
-at = 87.5
+at = 70.1
 
 [sub_resource type="Resource" id="B12"]
 script = ExtResource("3_beat")
 name = &"ripple"
-at = 93.0
+at = 75.1
 
 [sub_resource type="Resource" id="B13"]
 script = ExtResource("3_beat")
 name = &"to_world"
-at = 101.0
+at = 84.5
 
 [sub_resource type="Resource" id="B14"]
 script = ExtResource("3_beat")
 name = &"change_scene"
-at = 103.0
+at = 86.5
 
 [sub_resource type="Resource" id="B15"]
 script = ExtResource("3_beat")
 name = &"cottage_ext"
-at = 105.0
+at = 88.3
 
 [sub_resource type="Resource" id="B16"]
 script = ExtResource("3_beat")
 name = &"interior"
-at = 115.0
+at = 91.2
 
 [sub_resource type="Resource" id="B17"]
 script = ExtResource("3_beat")
 name = &"mother"
-at = 124.5
+at = 94.7
 
 [sub_resource type="Resource" id="B18"]
 script = ExtResource("3_beat")
 name = &"fall_house"
-at = 137.0
+at = 105.8
 
 [sub_resource type="Resource" id="B19"]
 script = ExtResource("3_beat")
 name = &"fall_ships"
-at = 144.5
+at = 111.7
 
 [sub_resource type="Resource" id="B20"]
 script = ExtResource("3_beat")
 name = &"fall_men"
-at = 149.5
+at = 120.5
 
 [sub_resource type="Resource" id="B21"]
 script = ExtResource("3_beat")
 name = &"cane"
-at = 156.0
+at = 128.0
 
 [sub_resource type="Resource" id="B22"]
 script = ExtResource("3_beat")
 name = &"foxglove"
-at = 158.0
+at = 132.75
 
 [sub_resource type="Resource" id="B23"]
 script = ExtResource("3_beat")
 name = &"larder"
-at = 159.0
+at = 135.5
 
 [sub_resource type="Resource" id="B24"]
 script = ExtResource("3_beat")
 name = &"dawn"
-at = 166.0
+at = 140.4
 
 [sub_resource type="Resource" id="B25"]
 script = ExtResource("3_beat")
 name = &"shoulder"
-at = 168.4
+at = 143.15
 
 [sub_resource type="Resource" id="B26"]
 script = ExtResource("3_beat")
 name = &"wolf_eye"
-at = 172.0
+at = 150.35
 
 [sub_resource type="Resource" id="B27"]
 script = ExtResource("3_beat")
 name = &"title"
-at = 176.0
+at = 154.35
 
 [sub_resource type="Resource" id="B28"]
 script = ExtResource("3_beat")
 name = &"handover"
-at = 183.0
+at = 161.35
 
 [resource]
 script = ExtResource("1_script")
 id = &"opening"
-length = 185.0
+length = 163.35
 music_cue = &"music_opening_film"
+voice = ExtResource("4_voice")
 seen_flag = ""
 bars = 1.0
 lines = Array[ExtResource("2_line")]([SubResource("L00"), SubResource("L01"), SubResource("L02"), SubResource("L03"), SubResource("L04"), SubResource("L05"), SubResource("L06"), SubResource("L07"), SubResource("L08"), SubResource("L09"), SubResource("L10"), SubResource("L11"), SubResource("L12"), SubResource("L13"), SubResource("L14"), SubResource("L15"), SubResource("L16"), SubResource("L17"), SubResource("L18"), SubResource("L19"), SubResource("L20")])

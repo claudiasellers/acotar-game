@@ -10,7 +10,7 @@ and the newcomer critic). Data rows are written by `tools/film/gen_film_data.py`
 
 | File | What |
 |---|---|
-| `story/film/film_script.gd` `FilmScript` | Data: `id`, `length`, `music_cue` (a SoundBank cue), `seen_flag`, `bars` (letterbox amount), `lines: Array[FilmLine]`, `beats: Array[FilmBeat]`. `line(id)`, `beat_time(name)`. |
+| `story/film/film_script.gd` `FilmScript` | Data: `id`, `length`, `music_cue` (a SoundBank cue), `voice` (an AudioStream that starts with the film, or null), `seen_flag`, `bars` (letterbox amount), `lines: Array[FilmLine]`, `beats: Array[FilmBeat]`. `line(id)`, `beat_time(name)`, `span(from, to)` (seconds between two beats: a shot that runs to the next cut lasts its span, so a retime of the data retimes the film). |
 | `story/film/film_line.gd` `FilmLine` | One caption: `id`, `at`, `hold`, `speaker` (empty = narration), `text`, `canon` (`C`, `C?`, `X`). |
 | `story/film/film_beat.gd` `FilmBeat` | A named cue at time `at` for the film's director. |
 | `story/film/film_player.gd` `FilmPlayer` | Plays one `FilmScript`. A root child named `FilmPlayer`, so it outlives a scene change. Clock, lines (through `LinePresenter`), score, skip, veil, letterbox. |
@@ -29,7 +29,11 @@ and the newcomer critic). Data rows are written by `tools/film/gen_film_data.py`
 - While it plays it holds `StoryControl` at `NONE` every frame (no walking,
   looking, pause menu or HUD) and emits
   `EventBus.scene_space_started("film_<id>")` / `scene_space_finished`.
-- Time follows the wall clock, pulled toward the score's playback position.
+- A film's `voice` plays on a `Voice` player (Sound bus, not the music
+  group) that starts, pauses, seeks and fades on a skip with the score; 0:00
+  in the file is 0:00 in the film.
+- Time follows the wall clock, pulled toward the voice's playback position
+  (the score's when the film has no voice, or once the voice has ended).
   `beat(name)` and `line_shown(line)` fire in order. `seek(t)` fires
   everything up to `t`.
 - `veil_to(alpha, s, color)`,
@@ -48,6 +52,19 @@ and the newcomer critic). Data rows are written by `tools/film/gen_film_data.py`
 
 ## The opening film
 
+- The owner's ElevenLabs voiceover (2026-12-01) is its clock (lane L93).
+  `tools/film/opening_voice.py` cuts the read (three repeated passages at its
+  end, a pause opened before "My name is Feyre") into
+  `audio/voice/opening_film.ogg`, and holds every caption's spoken span and
+  every beat on the word it belongs to. `gen_film_data.py` writes the lines
+  and beats from it; `tools/audio/film.py` starts each score section on those
+  beats and ducks the score 12 dB under the voice. A new read: change the
+  source times there, rerun `opening_voice.py`, `gen_film_data.py` and
+  `gen_act1_audio.py opening_film`. Source:
+  `/mnt/project-files/film/narration/feyre_intro_voiceover.mp3`.
+- Part one's and part two's shots run to the next cut (`span`), never a
+  fixed length.
+
 - `OpeningFilm.route(load_slot)`: New Game (no slot) goes to
   `OpeningFilm.SCENE`; Continue goes straight to `act1_game.tscn`.
   `title_screen.gd` routes through it.
@@ -64,7 +81,7 @@ and the newcomer critic). Data rows are written by `tools/film/gen_film_data.py`
   (RGB: ink, body, draw-in order) from `tools/film/gen_mural_map_detail.py`
   over Kenney's Cartography Pack (CC0, `art/film/mural/cartography/kenney/`).
   `mural_map.gdshader` draws sea icons with the coastline (`draw`) and land
-  icons on `detail` (0 at build; `land_fill` tweens it 0→1 over 9 s; `wall`
+  icons on `detail` (0 at build; `land_fill` tweens it 0→1 over most of the land shot; `wall`
   sets it to 1). At the split the south's icons fade (ch 13: no markers in
   the human realm). Test: `tests/unit/film/test_mural_map_detail.gd`.
 

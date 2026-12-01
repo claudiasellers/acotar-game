@@ -150,8 +150,9 @@ func test_new_game_routes_through_the_film_to_the_game() -> void:
 func test_opening_film_data_matches_the_script() -> void:
 	var f := load("res://data/film/opening_film.tres") as FilmScript
 	assert_eq(f.id, &"opening")
-	assert_eq(f.length, 185.0, "cut to the 3:05 score")
 	assert_eq(f.music_cue, &"music_opening_film")
+	assert_not_null(f.voice, "the owner's voiceover")
+	assert_gt(f.length, f.voice.get_length(), "the voice ends before the title and the hand-over")
 	assert_eq(f.seen_flag, "", "a new game's flags stay empty for its first thought")
 	assert_gt(f.lines.size(), 0, "the film has its lines")
 	var last := -1.0
@@ -165,4 +166,35 @@ func test_opening_film_data_matches_the_script() -> void:
 		assert_gt(b.at, last, String(b.name))
 		last = b.at
 	assert_lt(f.beat_time(&"change_scene"), f.beat_time(&"cottage_ext"))
+	assert_lt(f.beat_time(&"cottage_ext"), f.line(&"op_13").at, "her name is said over the cottage, after the pause")
+	assert_lt(f.lines[-1].at, f.beat_time(&"wolf_eye"), "the last line, then the wolf's eye under it")
+	assert_lt(f.lines[-1].at + f.lines[-1].hold, f.voice.get_length() + 1.5)
 	assert_lt(f.beat_time(&"wolf_eye"), f.beat_time(&"title"))
+
+
+## Lane L93: a film's voice starts with the film, on the Sound bus, and is
+## sought, skipped and silenced with the score.
+func test_the_voice_plays_from_the_films_clock() -> void:
+	FilmPlayer.headless_opt_in = true
+	var f := _film()
+	f.voice = load("res://audio/voice/opening_film.ogg") as AudioStream
+	var p := FilmPlayer.start(get_tree(), f)
+	assert_eq(p.voice.stream, f.voice)
+	if AudioServer.get_bus_index(GameSettings.SOUND_BUS) != -1:
+		assert_eq(p.voice.bus, GameSettings.SOUND_BUS, "a voice, not music: the Sound slider")
+	assert_false(p.voice.is_in_group(GameSettings.MUSIC_GROUP))
+	p._process(0.0)
+	assert_true(p.voice.playing, "starts with the film")
+	p.seek(1.6)
+	assert_true(p.voice.playing, "a seek moves the voice with the film")
+	p.skip()
+	await wait_seconds(0.6)
+	assert_false(p.voice.playing, "a skip silences her")
+
+
+func test_a_film_without_a_voice_plays_captions_only() -> void:
+	FilmPlayer.headless_opt_in = true
+	var p := FilmPlayer.start(get_tree(), _film())
+	p._process(0.0)
+	assert_null(p.voice.stream)
+	assert_false(p.voice.playing)

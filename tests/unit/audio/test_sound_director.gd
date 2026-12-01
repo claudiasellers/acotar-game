@@ -246,7 +246,8 @@ func test_the_opening_film_score_plays_on_music_and_stops_on_skip() -> void:
 	var c := bank.cue(&"music_opening_film")
 	assert_not_null(c)
 	assert_true(c.music)
-	assert_between(c.streams[0].get_length(), 180.0, 190.0)
+	var film := load("res://data/film/opening_film.tres") as FilmScript
+	assert_almost_eq(c.streams[0].get_length(), film.length, 0.5, "the score runs the film's length (its voice's timeline)")
 	SoundDirector.cue(&"music_opening_film")
 	var playing := d.get_children().filter(func(p: Node) -> bool: return p.get_meta(&"cue", &"") == &"music_opening_film")
 	assert_eq(playing.size(), 1)

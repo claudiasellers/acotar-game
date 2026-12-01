@@ -64,7 +64,7 @@ func _go_on() -> void:
 func _process(delta: float) -> void:
 	if _dusk_t < 0.0 or dusk_camera == null:
 		return
-	_dusk_t = minf(1.0, _dusk_t + delta / 13.0)
+	_dusk_t = minf(1.0, _dusk_t + delta / DATA.span(&"wash", &"to_world"))
 	# Forward through the line, then rise and turn south over the trees.
 	var k := _dusk_t * _dusk_t * (3.0 - 2.0 * _dusk_t)
 	var pos := DUSK_FROM.lerp(DUSK_THROUGH, k / 0.6) if k < 0.6 \
@@ -81,42 +81,42 @@ func _on_beat(beat_name: StringName) -> void:
 			var tw := create_tween()
 			tw.tween_property(player.veil, ^"color", Color(0, 0, 0, 1), 0.8)
 			tw.tween_property(player.veil, ^"color:a", 0.0, 1.0)
-			mural.play(&"land", 10.0, 0.0)
+			mural.play(&"land", DATA.span(&"black_open", &"land_fill"), 0.0)
 			insert.cover_to(1.0, 0.0)
-			_tween_shader(land, &"draw", 0.0, 1.0, 9.0)
+			_tween_shader(land, &"draw", 0.0, 1.0, DATA.span(&"black_open", &"land_fill"))
 		&"land_fill":
-			mural.play(&"land", 10.0, 0.0)
+			mural.play(&"land", DATA.span(&"land_fill", &"court"), 0.0)
 			(mural.tableaux[&"land"] as Dictionary).rail = [mural.camera.global_transform,
 					Transform3D(Basis(), Vector3(2.0, 9.0, 4.5)).looking_at(Vector3(0.0, 0.0, -1.0), Vector3.UP)]
-			_tween_shader(land, &"fill", 0.0, 1.0, 6.0)
+			_tween_shader(land, &"fill", 0.0, 1.0, DATA.span(&"land_fill", &"court") * 0.6)
 			# The map's icons draw in after the woods and rivers, one by one,
 			# until just before the cut to the court (lane L67).
-			_tween_shader(land, &"detail", 0.0, 1.0, 9.0)
+			_tween_shader(land, &"detail", 0.0, 1.0, DATA.span(&"land_fill", &"court") * 0.9)
 		&"court":
-			mural.play(&"court", 13.0)
+			mural.play(&"court", DATA.span(&"court", &"beasts"))
 		&"beasts":
 			mural.tween_param(&"court", &"drain", 0.0, 1.0, 2.5, "fae")
-			mural.court_to_beasts(9.0)
+			mural.court_to_beasts(DATA.span(&"beasts", &"slaves"))
 		&"eye_open":
 			var eye := mural.root_of(&"court").get_node("Eye") as Node3D
 			create_tween().tween_property(eye, ^"scale:y", 1.0, 0.8).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		&"slaves":
-			mural.play(&"slaves", 12.0)
-			mural.tween_param(&"slaves", &"rust", 0.0, 0.85, 11.0)
+			mural.play(&"slaves", DATA.span(&"slaves", &"war"))
+			mural.tween_param(&"slaves", &"rust", 0.0, 0.85, DATA.span(&"slaves", &"war") * 0.92)
 		&"war":
-			mural.play(&"war", 14.0, 1.4)
+			mural.play(&"war", DATA.span(&"war", &"treaty"), 1.4)
 			mural.shake(0.6)
 		&"war_crack":
 			mural.tween_param(&"war", &"crack", 0.0, 1.0, 3.0)
 		&"treaty":
-			mural.play(&"treaty", 10.0)
+			mural.play(&"treaty", DATA.span(&"treaty", &"wall"))
 		&"seal":
-			mural.press_seal(2.4)
+			mural.press_seal(minf(2.4, DATA.span(&"seal", &"wall")))
 		&"wall":
 			land.set_shader_parameter(&"draw", 1.0)
 			land.set_shader_parameter(&"fill", 1.0)
 			land.set_shader_parameter(&"detail", 1.0)
-			mural.play(&"land", 8.0, 0.0)
+			mural.play(&"land", DATA.span(&"wall", &"wash") * 0.85, 0.0)
 			(mural.tableaux[&"land"] as Dictionary).rail = [
 					Transform3D(Basis(), Vector3(0.0, 13.0, 8.0)).looking_at(Vector3(0.0, 0.0, 0.0), Vector3.UP),
 					# Stays high enough that the island and its one line of light

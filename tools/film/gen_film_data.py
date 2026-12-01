@@ -3,56 +3,51 @@
 
 Source: /mnt/project-files/plans/film/scripts.md v2.1 (Keeper and newcomer
 critic signed off 2026-11-02). Times are seconds from the film's start; the
-opening film is cut to the score music_opening_film (3:05, sound lane L15).
+opening film is cut to the owner's voiceover (tools/film/opening_voice.py).
 Rerun after a script change:  python3 tools/film/gen_film_data.py
 """
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import opening_voice  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
+OPENING_BEATS, OPENING_LINES = opening_voice.timeline()
+
 FILMS = {
+    # The opening film is timed to the owner's voiceover (2026-12-01): the
+    # times come from tools/film/opening_voice.py, which cuts the read and
+    # places every caption and beat on its words.
     "opening_film": dict(
-        id="opening", length=185.0, music="music_opening_film", seen="", bars=1.0,
-        beats=[
-            ("black_open", 0.0), ("land_fill", 10.0), ("court", 20.0), ("beasts", 33.0),
-            ("eye_open", 39.0), ("slaves", 42.0), ("war", 54.0), ("war_crack", 63.0),
-            ("treaty", 68.0), ("seal", 72.5), ("wall", 78.0), ("wash", 87.5), ("ripple", 93.0),
-            ("to_world", 101.0), ("change_scene", 103.0), ("cottage_ext", 105.0),
-            ("interior", 115.0), ("mother", 124.5), ("fall_house", 137.0), ("fall_ships", 144.5),
-            ("fall_men", 149.5), ("cane", 156.0), ("foxglove", 158.0), ("larder", 159.0),
-            ("dawn", 166.0), ("shoulder", 168.4), ("wolf_eye", 172.0), ("title", 176.0),
-            ("handover", 183.0),
-        ],
-        lines=[
-            ("op_01", 1.5, 6.8, "", "C", "Every human child learns the story the same way. In lullabies. In rhymes we chant before we can read."),
-            ("op_02", 11.0, 7.5, "", "C", "Once, the whole of this land belonged to the faeries."),
-            ("op_03", 21.0, 10.0, "", "C", "The greatest of them, the High Fae, were ageless, and so beautiful it hurt to look at them. Stronger than us, faster than us, with magic in their blood."),
-            ("op_04", 34.5, 6.5, "", "C", "But not every faerie looked like a lord. Some wore the shapes of beasts."),
-            # Owner-approved narration (2026-11-25, Keeper): spoken throughout, never sung.
-            # Voice tags, every line: /mnt/project-files/film/narration/opening-narration-voice-tags.md (v3;
-            # low and even, no pauses but the one before her name, so the holds are tight).
-            ("op_05", 43.0, 8.6, "", "C", "For thousands of years, we were their slaves. We built their cities with our blood and sweat, and raised temples to their savage gods."),
-            ("op_06", 54.5, 2.6, "", "C", "Until, at last, we rose against them."),
-            ("op_07", 57.8, 5.4, "", "A/X", "Then one of them turned traitor, and told us their secret. Ash wood can kill them."),
-            ("op_08", 64.0, 4.4, "", "A/X", "Still the killing went on, on both sides, until the ground was red."),
-            ("op_09", 68.8, 5.0, "", "C", "Six human queens signed a Treaty with them, five hundred years ago. A promise."),
-            ("op_10", 75.7, 9.8, "", "C", "The faeries kept the north, and took their magic with them. They called it Prythian. We were given the south, and a Wall between us that no one can see."),
-            ("op_11", 86.5, 10.2, "", "A/X", "The war was so terrible that no one could bear to speak of it. So we turned it into songs, as warnings for our children. Songs are all we know of them now."),
-            ("op_12", 97.4, 7.4, "", "C", "Five hundred years on, we still wear iron to keep them away. We tell our children that ash wood can kill them."),
-            ("op_13", 107.0, 6.5, "", "C?", "My name is Feyre. I am nineteen, the youngest of three sisters."),
-            # Keeper 2026-11-25, the owner's telling (v3 file) [A], ch 2 and ch 18: the
-            # mother, then the fall; the fine house sits under "when she was alive".
-            ("op_14", 125.0, 8.4, "", "C", "When I was eight, my mother died. On her deathbed, she made me promise to keep our family together, and to look after them."),
-            # Three captions, so each can be read (40 words or fewer): the loss, the ships, the creditors.
-            ("op_15", 133.8, 7.0, "", "A", "She never lived to see us lose everything. My father was a merchant, and when she was alive, we were rich."),
-            ("op_16", 141.0, 8.4, "", "A", "Three years after she died, he bet everything we had on three trading ships with fine goods he could sell. All three sank, and our entire fortune went down with them."),
-            ("op_17", 149.6, 10.0, "", "A", "The men he owed money took our house, and we fled to a cottage in a poor village. One of them found us there anyway. His men smashed my father's knee. He has walked with a cane ever since."),
-            ("op_18", 160.0, 6.0, "", "C", "This winter is the worst yet. We are starving. My father can't hunt. My sisters won't."),
-            ("op_19", 166.4, 2.2, "", "C", "So I hunt."),
-            ("op_20", 168.4, 3.0, "", "C", "They say some of them are getting through the Wall now, into these woods. Out of Prythian."),
-            # Carried over the cut to the dark wood: the eye opens under it.
-            ("op_21", 171.3, 2.0, "", "C", "If I meet one, I'll kill it."),
-        ],
+        id="opening", length=opening_voice.film_length(), music="music_opening_film", seen="", bars=1.0,
+        voice="res://audio/voice/opening_film.ogg",
+        beats=OPENING_BEATS,
+        lines=[(lid,) + OPENING_LINES[lid] + tuple(rest) for lid, *rest in [
+            # The read's order and words; the Keeper signed this narration off 2026-11-25.
+            ("op_01", "", "C", "Every human child learns the story the same way. In lullabies. In rhymes we chant before we can read."),
+            ("op_02", "", "C", "Once, the whole of this land belonged to the faeries."),
+            ("op_03", "", "C", "The greatest of them, the High Fae, were ageless, and so beautiful it hurt to look at them. Stronger than us, faster than us, with magic in their blood."),
+            ("op_04", "", "C", "But not every faerie looked like a lord. Some wore the shapes of beasts."),
+            ("op_05", "", "C", "For thousands of years, we were their slaves. We built their cities with our blood and sweat, and raised temples to their savage gods."),
+            ("op_06", "", "C", "Until, at last, we rose against them."),
+            ("op_07", "", "A/X", "Then one of them turned traitor, and told us their secret. Ash wood can kill them."),
+            ("op_08", "", "A/X", "Still the killing went on, on both sides, until the ground was red."),
+            ("op_09", "", "C", "Six human queens signed a Treaty with them, five hundred years ago. A promise."),
+            ("op_10", "", "C", "The faeries kept the north, and took their magic with them. They called it Prythian. We were given the south, and a Wall between us that no one can see."),
+            ("op_11", "", "A/X", "The war was so terrible that no one could bear to speak of it. So we turned it into songs, as warnings for our children. Songs are all we know of them now."),
+            ("op_12", "", "C", "Five hundred years on, we still wear iron to keep them away. We tell our children that ash wood can kill them."),
+            ("op_13", "", "C?", "My name is Feyre. I am nineteen, the youngest of three sisters."),
+            ("op_14", "", "C", "When I was eight, my mother died. On her deathbed, she made me promise to keep our family together, and to look after them."),
+            ("op_15", "", "A", "She never lived to see us lose everything. My father was a merchant, and when she was alive, we were rich."),
+            ("op_16", "", "A", "Three years after she died, he bet everything we had on three trading ships with fine goods he could sell. All three sank, and our entire fortune went down with them."),
+            ("op_17", "", "A", "The men he owed money took our house, and we fled to a cottage in a poor village. One of them found us there anyway. His men smashed my father's knee. He has walked with a cane ever since."),
+            ("op_18", "", "C", "This winter is the worst yet. We are starving. My father can't hunt. My sisters won't."),
+            ("op_19", "", "C", "So I hunt."),
+            ("op_20", "", "C", "They say some of them are getting through the Wall now, into these woods. Out of Prythian."),
+            ("op_21", "", "C", "If I meet one, I'll kill it."),
+        ]],
     ),
     # Cutscene A (scripts.md section 2): the glamour lifts in the glen (ch 23).
     # The moment raises glamour_lifted on fact.film_eyes_open_lift, under the
@@ -161,11 +156,13 @@ def write(name, f):
     lines = f["lines"]
     out = []
     n_sub = len(lines) + len(f["beats"])
-    out.append('[gd_resource type="Resource" script_class="FilmScript" load_steps=%d format=3]' % (n_sub + 4))
+    out.append('[gd_resource type="Resource" script_class="FilmScript" load_steps=%d format=3]' % (n_sub + 4 + (1 if f.get("voice") else 0)))
     out.append("")
     out.append('[ext_resource type="Script" path="res://story/film/film_script.gd" id="1_script"]')
     out.append('[ext_resource type="Script" path="res://story/film/film_line.gd" id="2_line"]')
     out.append('[ext_resource type="Script" path="res://story/film/film_beat.gd" id="3_beat"]')
+    if f.get("voice"):
+        out.append('[ext_resource type="AudioStream" path="%s" id="4_voice"]' % f["voice"])
     out.append("")
     ids_l, ids_b = [], []
     for i, (lid, at, hold, spk, canon, text) in enumerate(lines):
@@ -193,6 +190,8 @@ def write(name, f):
     out.append('id = &"%s"' % f["id"])
     out.append("length = %s" % repr(float(f["length"])))
     out.append('music_cue = &"%s"' % f["music"])
+    if f.get("voice"):
+        out.append('voice = ExtResource("4_voice")')
     out.append('seen_flag = "%s"' % f["seen"])
     out.append("bars = %s" % repr(float(f["bars"])))
     out.append("lines = Array[ExtResource(\"2_line\")]([%s])" % ", ".join('SubResource("%s")' % s for s in ids_l))

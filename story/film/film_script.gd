@@ -7,6 +7,10 @@ extends Resource
 @export var length: float = 60.0
 ## SoundBank cue played once at 0:00 (one continuous score), or none.
 @export var music_cue: StringName = &""
+## The film's spoken voice: one file that starts with the film (0:00 in the
+## file is 0:00 in the film), played on the Sound bus beside the score. The
+## score is mixed to duck under it. Null: captions only.
+@export var voice: AudioStream
 ## Written when the film ends, however it ends (finished, skipped or freed).
 ## Always a fact.* flag, never a phase deed (R2). Empty: write nothing.
 @export var seen_flag: String = ""
@@ -28,3 +32,9 @@ func beat_time(beat_name: StringName) -> float:
 		if b.name == beat_name:
 			return b.at
 	return -1.0
+
+
+## Seconds from one beat to another: a shot that runs until the next cut
+## lasts span(this, next), so retiming the data retimes the film.
+func span(from: StringName, to: StringName) -> float:
+	return maxf(beat_time(to) - beat_time(from), 0.1)
