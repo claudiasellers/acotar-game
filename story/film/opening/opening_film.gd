@@ -35,7 +35,7 @@ var _dusk_t: float = -1.0
 ## Headless runs never started it: they request it here and wait.
 var change_scene: Callable = func(path: String) -> void:
 	if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-		ResourceLoader.load_threaded_request(path, "PackedScene", true)
+		ResourceLoader.load_threaded_request(path, "PackedScene")
 	get_tree().change_scene_to_packed(ResourceLoader.load_threaded_get(path) as PackedScene)
 
 
@@ -53,7 +53,7 @@ func _ready() -> void:
 	if player == null:
 		_go_on.call_deferred()
 		return
-	ResourceLoader.load_threaded_request(GAME_SCENE, "PackedScene", true)
+	ResourceLoader.load_threaded_request(GAME_SCENE, "PackedScene")
 	# The title washed to cream on New Game; the film begins from there.
 	player.veil_to(1.0, 0.0, Color(1.0, 0.95, 0.86))
 	insert = FilmInsert.new()
