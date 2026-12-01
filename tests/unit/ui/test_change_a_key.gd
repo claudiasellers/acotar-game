@@ -113,6 +113,24 @@ func test_one_movement_key_changes_alone_and_a_set_takes_it_back() -> void:
 	assert_false(InputSettings.moves_custom())
 
 
+func test_a_movement_key_given_another_actions_key_leaves_neither_without_one() -> void:
+	InputSettings.set_scheme(InputSettings.Scheme.WASD)
+	# Through the list, the other action is swapped onto the key that moved her.
+	var use := InputSettings.board_events(&"interact")[0]
+	assert_true(InputSettings.rebind(&"move_forward", use, KeyList.changeable()))
+	assert_eq(InputSettings.board_events(&"move_forward").size(), 1)
+	assert_eq(InputSettings.board_events(&"interact").size(), 1, "use took W; it was not left bare")
+	InputSettings.reset_keys()
+	# Called with nobody to swap with (the fire button is outside `among`),
+	# both keep a key: she can never bind herself out of moving or shooting.
+	var fire := InputSettings.board_events(&"fire")[0]
+	assert_true(InputSettings.rebind(&"move_forward", fire, []))
+	assert_false(InputSettings.board_events(&"move_forward").is_empty(), "she can still walk forward")
+	assert_false(InputSettings.board_events(&"fire").is_empty(), "and still loose")
+	for move: StringName in InputSettings.MOVES:
+		assert_false(InputSettings.board_events(move).is_empty(), "%s has a key" % move)
+
+
 func test_a_new_movement_scheme_takes_its_keys_back() -> void:
 	InputSettings.set_scheme(InputSettings.Scheme.WASD)
 	assert_true(InputSettings.rebind(&"cycle_bow", _key(KEY_UP), KeyList.changeable()))
