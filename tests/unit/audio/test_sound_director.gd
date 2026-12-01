@@ -315,6 +315,20 @@ func test_films_silence_space_music_and_halve_the_bed() -> void:
 	assert_almost_eq(d.film_hold, 0.0, 0.01)
 
 
+func test_a_film_already_running_when_the_director_arrives_holds_the_music() -> void:
+	var film := Node.new()
+	film.add_to_group(&"story_space_live")
+	film.set_meta(&"story_space_id", &"film_opening")
+	add_child_autofree(film)
+	var d := _director()
+	assert_almost_eq(d.film_hold, 1.0, 0.001, "held from the first frame, no fade-in of region music under the score")
+	for p in d._music:
+		assert_almost_eq(p.volume_linear, 0.0, 0.01, "no space music audible while the film runs")
+	EventBus.scene_space_finished.emit(&"film_opening")
+	await wait_seconds(3.2)
+	assert_almost_eq(d.film_hold, 0.0, 0.01, "the music comes back after the film hands back")
+
+
 func test_cutscene_scores_match_the_film_lengths() -> void:
 	for spec in [[&"music_film_eyes_open", 76.0], [&"music_film_night_court", 105.0], [&"music_film_silent_manor", 150.0]]:
 		var c := bank.cue(spec[0])
