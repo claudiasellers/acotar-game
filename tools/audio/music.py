@@ -76,7 +76,33 @@ FILES = {"music/" + k for k in TRACKS}
 _CUE_FILE = {"music_" + k: k for k in TRACKS if k not in ("solstice_meadow", "horror")}
 _CUE_FILE["music_spring_estate"] = "solstice_meadow"
 _CUE_FILE["music_dread"] = "horror"
-CUES = {cid: (["music/" + f], -8 if f == "horror" else -9, 0, True, True, 0) for cid, f in _CUE_FILE.items()}
+# Loudness (T165): the tracks are mastered anywhere from -12 to -33 dBFS RMS, so one
+# flat cue level left the quiet ones (the cottage, the border woods, the horror
+# layer) 10-20 dB under the ambience beds and the owner heard no music at all.
+# Each cue lifts or trims its track to TARGET_RMS_DB, the film scores' own level,
+# without its peak passing PEAK_CEILING_DB. LEVELS is (rms, peak) dBFS of each
+# encoded OGG, measured over the whole file; re-measure when a track changes.
+TARGET_RMS_DB = -22.0
+PEAK_CEILING_DB = -1.0
+LEVELS = {
+    "autumn_foothills": (-20.9, -4.4), "blighted_reaches": (-26.1, -2.2),
+    "blossom_vale": (-20.3, -4.3), "border_woods": (-33.4, -14.3),
+    "cottage": (-26.7, -9.4), "eastern_woods": (-20.3, -0.2),
+    "fae_village": (-11.7, -0.1), "hill_of_the_rite": (-22.3, -4.9),
+    "horror": (-29.1, -8.8), "hunting_forest": (-23.7, -6.5),
+    "manor_estate": (-21.2, -0.1), "rosewild": (-17.8, 0.0),
+    "solstice_meadow": (-21.3, -2.5), "starlight_glen": (-18.7, 0.0),
+    "suriel_glade": (-18.5, -0.1), "village": (-24.8, -2.3),
+    "western_fells": (-18.9, 0.0), "workshop": (-15.9, -0.1),
+}
+
+
+def cue_db(f):
+    rms, peak = LEVELS[f]
+    return round(min(TARGET_RMS_DB - rms, PEAK_CEILING_DB - peak), 1)
+
+
+CUES = {cid: (["music/" + f], cue_db(f), 0, True, True, 0) for cid, f in _CUE_FILE.items()}
 DREAD_MUSIC = "music_dread"
 
 SPACE_MUSIC = {

@@ -419,3 +419,4 @@ Numbers the slice tests hold the game to, derived from the systems' own rates.
 | `RISEN_SECONDS` | story/act2/first_dinner.gd | 0.35 s | 0.2–0.6 | She is on her feet this long before the green hands press her back down. | L86-31 |
 | `WHERE_AFTER` | story/act2/alis_welcome.gd | 8 s | 5–15 | Quiet seconds after Alis shows her the bath door before she points again (was 12). | L86-31 |
 | `ALIS_PACE` | story/act2/alis_welcome.gd | 2.0 m/s | 1.4–2.6 | Alis's walk to the bathing chamber's door. | L86-31 |
+| Music loudness `TARGET_RMS_DB` / `PEAK_CEILING_DB` | tools/audio/music.py (cue volume_db in data/audio/act1_sound_bank.tres) | -22 dBFS RMS / -1 dBFS | -26 to -18 / -3 to -0.5 | Each region track, the solstice dance and the horror layer are lifted or trimmed to the film scores' level (was a flat -9 dB, which left most tracks 8-20 dB under the ambience). test_music_audible holds it. | T165 |
