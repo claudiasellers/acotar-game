@@ -1,0 +1,64 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/claudiasellers/Documents/acotar-game/.git/mq/batches/1796086678/gate/scratch/gut_tests_unit_film_test_film_player.gd/Library/Application Support/Godot/app_userdata/ACOTAR- The Spring Court] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/unit/film/test_film_player.gd
+* test_films_never_play_headless_unless_a_test_opts_in
+* test_beats_and_lines_fire_in_order_and_control_is_held
+* test_skip_writes_the_seen_fact_and_hands_back
+* test_finishing_writes_the_fact_once
+* test_freed_early_still_never_leaves_the_story_waiting
+* test_film_hides_the_game_hud_and_brings_it_back
+* test_a_skip_press_is_any_confirm_or_escape
+* test_take_is_false_unless_the_opening_film_just_ran
+    1 Orphans
+        * [<Node#445871295760>]
+* test_new_game_routes_through_the_film_to_the_game
+* test_opening_film_data_matches_the_script
+* test_the_voice_plays_from_the_films_clock
+    --- Awaiting 0.6 seconds  ---
+    [Failed]:  a skip silences her
+      at line 192
+* test_a_film_without_a_voice_plays_captions_only
+1 orphans
+11/12 passed.
+
+
+
+
+==============================================
+= 1 Orphans
+==============================================
+test_film_player.gd
+    - test_take_is_false_unless_the_opening_film_just_ran
+        * [<Node#445871295760>]
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/unit/film/test_film_player.gd
+- test_the_voice_plays_from_the_films_clock
+    [Failed]:  a skip silences her
+          at line 192
+
+Totals
+------
+Scripts               1
+Tests                12
+Passing Tests        11
+Failing Tests         1
+Asserts           140/141
+Orphans               1
+Time              1.24s
+
+
+---- 1 failing tests ----
+
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
