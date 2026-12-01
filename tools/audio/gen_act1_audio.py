@@ -1,10 +1,12 @@
-"""Generates every Act I sound and music file from fixed seeds (R8, R15).
+"""Generates every Act I sound file from fixed seeds (R8, R15), and the sound
+bank that also lists the soundtrack (recorded tracks, tools/audio/music.py).
 
     python3 tools/audio/gen_act1_audio.py            # all files
     python3 tools/audio/gen_act1_audio.py beast_roar # only names containing it
 
-Writes OGG Vorbis into audio/ and audio/CREDITS.md. Everything is synthesised
-here (no samples, no downloads), so every file is self-made and CC0. Canon
+Writes OGG Vorbis into audio/ and audio/CREDITS.md. Every sound is synthesised
+here (no samples, no downloads), so it is self-made and CC0; the soundtrack is
+encoded by tools/audio/music.py and credited at the end of CREDITS.md. Canon
 notes come from the Storykeeper (lore/07-story/book-scene-spaces.md):
 the wolf arrives in silence and dies whining; the beast is a hush cut by a
 roar and a bellow; the Spring Court arrival has small birds and no music.
@@ -820,106 +822,6 @@ def ui_celebrate():
 
 
 # ======================================================================
-# Music (one cue per Act I space; stereo loops; none at the Spring arrival)
-# ======================================================================
-
-def _render_music(L, F, events, ir, wet, seed):
-    x = np.zeros((2, secs(L + F)))
-    for (at, sig, gain, pan) in events:
-        place(x, sig, at, gain, pan)
-    x = reverb(x, ir, wet)
-    return loop_seam(x, L, F)
-
-
-def mus_cottage():
-    """Cold, tender, D minor: the family at the edge of starving."""
-    r = rng(701)
-    bpm = 66
-    beat = 60 / bpm
-    chords = [[50, 57, 62, 65], [46, 53, 58, 62], [41, 48, 53, 57], [45, 52, 57, 61],
-              [50, 57, 62, 65], [43, 50, 55, 58], [46, 53, 58, 62], [45, 52, 57, 61]]
-    melody = [(0, 74, 2), (2, 72, 1), (3, 69, 1), (4, 70, 3), (8, 69, 2), (10, 65, 2), (12, 64, 4),
-              (16, 74, 2), (18, 77, 1), (19, 76, 1), (20, 74, 3), (24, 70, 2), (26, 69, 2), (28, 69, 4)]
-    # Second pass: the tune drops an octave and thins out, then a high answer.
-    melody += [(32 + b, m - 12, d) for (b, m, d) in melody[:7]]
-    melody += [(48, 81, 3), (52, 79, 2), (54, 77, 2), (56, 76, 4), (60, 74, 4)]
-    chords = chords * 2
-    bars = len(chords)
-    L = bars * 4 * beat
-    ev = []
-    for b, ch in enumerate(chords):
-        t0 = b * 4 * beat
-        ev.append((t0, pad([midi(m) for m in ch[:3]], 4 * beat + 2.5, 1.2, 2.0, 900, r), 0.5, 0.0))
-        for k, m in enumerate([ch[0], ch[1], ch[2], ch[3], ch[2], ch[1]]):
-            ev.append((t0 + k * beat * 0.66, piano(midi(m), 3.0, r), 0.18, -0.3 + 0.12 * k))
-    for (bt, m, d) in melody:
-        ev.append((bt * beat, piano(midi(m), d * beat + 2, r), 0.32, 0.15))
-    x = _render_music(L, 4.0, ev, reverb_ir(r, 2.6, 0.4), 0.35, 701)
-    return rms_to(x, -22)
-
-
-def mus_winter_forest():
-    """Hunger: mostly silence, a low drone, a few cold bell notes."""
-    r = rng(702)
-    L, F = 72.0, 5.0
-    ev = [(0.0, pad([midi(38), midi(45)], L + F, 6.0, 6.0, 500, r), 0.7, 0.0),
-          (L / 2, pad([midi(41), midi(48)], L / 2 + F, 8.0, 6.0, 450, r), 0.4, 0.0)]
-    t = 4.0
-    notes = [74, 77, 81, 76, 72, 69, 74, 79]
-    i = 0
-    while t < L - 4:
-        ev.append((t, bell(midi(notes[i % len(notes)]), 4.0, r), 0.12, r.uniform(-0.7, 0.7)))
-        i += 1
-        t += r.uniform(5.0, 9.0)
-    x = _render_music(L, F, ev, reverb_ir(r, 4.0, 0.3), 0.55, 702)
-    return rms_to(x, -28)
-
-
-def mus_village():
-    """A small market in a poor town: A dorian, a plucked lute and a drone."""
-    r = rng(703)
-    bpm = 92
-    beat = 60 / bpm
-    prog = [[57, 64, 69], [55, 62, 67], [57, 64, 69], [52, 59, 64]] * 8
-    L = len(prog) * 3 * beat
-    ev = [(0.0, pad([midi(45), midi(52)], L + 4, 2.0, 2.0, 600, r), 0.35, 0.0)]
-    tune = [69, 71, 72, 74, 72, 71, 69, 67, 69, 71, 69, 64, 66, 67, 69, 71]
-    for b, ch in enumerate(prog):
-        t0 = b * 3 * beat
-        for k in range(3):
-            ev.append((t0 + k * beat, harp(midi(ch[k] - 12 if k == 0 else ch[k]), 1.4, r), 0.25, -0.3))
-        if b % 2 == 0:
-            ev.append((t0, harp(midi(tune[b % len(tune)] + 12), 2.0, r), 0.3, 0.25))
-            ev.append((t0 + 1.5 * beat, harp(midi(tune[(b + 1) % len(tune)] + 12), 1.6, r), 0.22, 0.25))
-    x = _render_music(L, 3.0, ev, reverb_ir(r, 1.6, 0.5), 0.3, 703)
-    return rms_to(x, -24)
-
-
-def mus_spring_estate():
-    """For the estate once the story allows music (not the arrival, which the
-    book keeps silent): a harp waltz in E lydian, celesta, warm strings."""
-    r = rng(704)
-    bpm = 84
-    beat = 60 / bpm
-    prog = [[52, 59, 64, 68], [54, 61, 66, 70], [56, 63, 68, 71], [49, 56, 61, 64],
-            [52, 59, 64, 68], [54, 61, 66, 70], [45, 52, 57, 61], [47, 54, 59, 63]] * 4
-    L = len(prog) * 3 * beat
-    ev = []
-    mel = [76, 78, 80, 83, 82, 80, 78, 76, 75, 76, 78, 80, 81, 80, 78, 75]
-    for b, ch in enumerate(prog):
-        t0 = b * 3 * beat
-        ev.append((t0, pad([midi(m) for m in ch], 3 * beat + 2.0, 0.8, 1.6, 1600, r), 0.45, 0.0))
-        ev.append((t0, harp(midi(ch[0] - 12), 2.4, r), 0.35, -0.2))
-        for k, m in enumerate(ch[1:] + [ch[1] + 12, ch[2] + 12, ch[3] + 12]):
-            ev.append((t0 + beat * (0.5 + k * 0.42), harp(midi(m + 12), 1.8, r), 0.2, -0.4 + k * 0.15))
-        ev.append((t0 + beat, celesta(midi(mel[b % len(mel)] + 12), 2.0, r), 0.22, 0.3))
-        ev.append((t0 + 2 * beat, celesta(midi(mel[(b * 3 + 1) % len(mel)] + 12), 1.6, r), 0.16, 0.35))
-    x = _render_music(L, 4.0, ev, reverb_ir(r, 3.2, 0.8), 0.45, 704)
-    x += np.vstack([_glitter(r, x.shape[1] / SR, 6, 5000, 9000)] * 2) * 0.05
-    return rms_to(x, -21)
-
-
-# ======================================================================
 
 SOUNDS = {
     "amb/winter_wood": (amb_winter_wood, 3, "Winter hunting forest: gusting wind, whistles, sifting snow, creaking trees, a distant crow"),
@@ -962,10 +864,6 @@ SOUNDS = {
     "ui/deny": (ui_deny, 4, "Not allowed: soft wooden tock"),
     "ui/satchel_pickup": (satchel_pickup, 4, "Satchel pickup: celesta pair and glitter"),
     "ui/celebrate": (ui_celebrate, 4, "Deed or unlock: harp sweep, bell chord, glitter shower"),
-    "music/cottage": (mus_cottage, 3, "Music, cottage: D minor, piano and pad"),
-    "music/winter_forest": (mus_winter_forest, 3, "Music, winter forest: drone and sparse cold bells"),
-    "music/village": (mus_village, 3, "Music, village: A dorian lute and drone"),
-    "music/spring_estate": (mus_spring_estate, 3, "Music, spring estate (from Act II): harp waltz in E lydian"),
 }
 for _kind, _fn, _n in (("snow", _snow_step, 5), ("wood", _wood_step, 4), ("grass", _grass_step, 4), ("stone", _stone_step, 4)):
     for _i in range(_n):
@@ -1035,10 +933,6 @@ CUES = {
     "ui_deny": (["ui/deny"], -6, 0, False, False, 0),
     "ui_pickup": (["ui/satchel_pickup"], -4, 0.03, False, False, 0),
     "ui_celebrate": (["ui/celebrate"], -3, 0, False, False, 0),
-    "music_cottage": (["music/cottage"], -6, 0, True, True, 0),
-    "music_winter_forest": (["music/winter_forest"], -4, 0, True, True, 0),
-    "music_village": (["music/village"], -6, 0, True, True, 0),
-    "music_spring_estate": (["music/spring_estate"], -6, 0, True, True, 0),
 }
 import horrors  # noqa: E402  (the court's horrors, Acts II-III)
 
@@ -1053,9 +947,11 @@ import cutscenes  # noqa: E402  (L33's three cutscene scores)
 SOUNDS.update(cutscenes.SOUNDS)
 CUES.update(cutscenes.CUES)
 import bow_feel  # noqa: E402  (the bow's feel sounds, bow design §5.8)
+import music as soundtrack  # noqa: E402  (the soundtrack: recorded tracks, tools/audio/music.py)
 
 SOUNDS.update(bow_feel.SOUNDS)
 CUES.update(bow_feel.CUES)
+CUES.update(soundtrack.CUES)
 
 SPRING = ["border_woods", "manor_estate", "eastern_woods", "suriel_glade", "blossom_vale", "rosewild",
           "solstice_meadow", "starlight_glen", "western_fells", "autumn_foothills", "hill_of_the_rite",
@@ -1064,16 +960,19 @@ SPACE_BEDS = {"cottage": "amb_cottage_yard", "cottage_interior": "amb_cottage_he
               "hunting_forest": "amb_winter_wood", "workshop": "amb_winter_wood",
               "village": "amb_village", "wall_seam": "amb_wall_seam"}
 SPACE_BEDS.update({k: "amb_spring_arrival" for k in SPRING})
-# None at the wall or past it: the book keeps the Spring Court arrival silent.
-SPACE_MUSIC = {"cottage": "music_cottage", "cottage_interior": "music_cottage",
-               "hunting_forest": "music_winter_forest", "workshop": "music_winter_forest",
-               "village": "music_village"}
+# The soundtrack (tools/audio/music.py): recorded tracks, one per space. None
+# at the Wall; the Spring Court waits on a flag (canon: the arrival is hushed).
+SPACE_MUSIC = dict(soundtrack.SPACE_MUSIC)
+SPACE_MUSIC_AFTER = {k: soundtrack.SPRING_MUSIC_AFTER for k in SPRING if k in SPACE_MUSIC}
 SPACE_SURFACES = {"cottage_interior": "wood"}
 SPACE_SURFACES.update({k: "grass" for k in SPRING})
 
 
-def _gd_dict(d):
-    return "{\n" + ",\n".join('&"%s": &"%s"' % (k, v) for k, v in sorted(d.items())) + "\n}"
+def _gd_dict(d, key_only_name=False):
+    """A Godot dictionary of StringName keys; values are StringNames, or plain
+    Strings (WorldState flags) when key_only_name."""
+    val = '"%s"' if key_only_name else '&"%s"'
+    return "{\n" + ",\n".join(('&"%s": ' + val) % (k, v) for k, v in sorted(d.items())) + "\n}"
 
 
 def write_bank():
@@ -1091,6 +990,8 @@ def write_bank():
     out += ["", "[resource]", 'script = ExtResource("1")',
             'cues = Array[ExtResource("2")]([%s])' % ", ".join('SubResource("c%d")' % i for i in range(len(CUES))),
             "space_beds = " + _gd_dict(SPACE_BEDS), "space_music = " + _gd_dict(SPACE_MUSIC),
+            "space_music_after = " + _gd_dict(SPACE_MUSIC_AFTER, key_only_name=True),
+            'dread_music = &"%s"' % soundtrack.DREAD_MUSIC,
             "space_surfaces = " + _gd_dict(SPACE_SURFACES)]
     BANK.parent.mkdir(parents=True, exist_ok=True)
     BANK.write_text("\n".join(out) + "\n")
@@ -1098,13 +999,18 @@ def write_bank():
 
 def write_credits():
     lines = ["# Audio credits and licences", "",
-             "Every file in this folder is self-made: synthesised from seeded noise and sine",
-             "partials by `%s` (no recordings, samples or downloads)." % GEN,
-             "Licence: CC0 1.0 (public domain dedication). Rebuild any file with",
-             "`python3 %s <name>`." % GEN, "",
+             "Two licences live in this folder:", "",
+             "- **Sound effects and ambience** (the first table): self-made, synthesised from",
+             "  seeded noise and sine partials by `%s` (no recordings, samples or" % GEN,
+             "  downloads). Licence: CC0 1.0 (public domain dedication). Rebuild any file with",
+             "  `python3 %s <name>`." % GEN,
+             "- **Soundtrack** (the last table, `audio/music/` except the `film_*` scores, which",
+             "  are self-made CC0): recorded music by Kevin MacLeod, licensed CC BY 4.0. It",
+             "  must be credited to players as listed there.", "",
              "| File | What it is | Source | Licence |", "|---|---|---|---|"]
     for name in sorted(SOUNDS):
         lines.append("| audio/%s.ogg | %s | self-made, `%s` | CC0 |" % (name, SOUNDS[name][2], GEN))
+    lines += [""] + soundtrack.credit_lines()
     (OUT / "CREDITS.md").write_text("\n".join(lines) + "\n")
 
 
@@ -1112,7 +1018,7 @@ def main(argv):
     only = argv[1] if len(argv) > 1 else ""
     for cid, spec in CUES.items():
         for f in spec[0]:
-            assert f in SOUNDS, "%s names a file nobody makes: %s" % (cid, f)
+            assert f in SOUNDS or f in soundtrack.FILES, "%s names a file nobody makes: %s" % (cid, f)
     for name, (fn, q, _desc) in SOUNDS.items():
         if only and only not in name:
             continue

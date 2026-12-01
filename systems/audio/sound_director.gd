@@ -5,8 +5,9 @@
 ##
 ## Horror (experience bar 1.5, Storykeeper canon): EventBus.mood_requested
 ## &"dread" pulls the bed and the music down toward silence and swaps in a
-## sub-bass pressure; a dread that rises outside a story scene ends on the
-## single wrong sound.
+## sub-bass pressure and the horror music layer (SoundBank.dread_music) rises
+## with it past DREAD_MUSIC_FROM; a dread that rises outside a story scene ends
+## on the single wrong sound.
 class_name SoundDirector
 extends Node
 
@@ -15,6 +16,13 @@ const SPACE_EVERY := 0.25
 const BED_FADE := 2.5
 const MUSIC_FADE := 4.0
 const SILENT_DB := -60.0
+## The horror music layer is silent below this dread and full at DREAD_MUSIC_FULL,
+## so a low unease stays the near-silence and only real threat brings the strings.
+const DREAD_MUSIC_FROM := 0.35
+const DREAD_MUSIC_FULL := 0.85
+## A story score (a music cue played by name) holds the space music this long.
+const SCORE_IN := 1.5
+const SCORE_OUT := 3.0
 ## Spring Court spaces with no RegionDef loaded yet.
 const PRYTHIAN_SPACE := &"border_woods"
 const INTERIOR_SPACE := &"cottage_interior"
@@ -63,6 +71,11 @@ var _music: Array[AudioStreamPlayer] = []
 var _bed_cue: StringName = &""
 var _music_cue: StringName = &""
 var _dread_bed: AudioStreamPlayer
+var _dread_music: AudioStreamPlayer
+## 0..1 while a story score (a music cue played by name: the films, the
+## solstice dance) sounds: space music and the horror layer step aside for it.
+var score_hold: float = 0.0
+var _scores: Array[Node] = []
 var _loops: Dictionary = {}
 var _dread_tween: Tween
 var _space_timer: float = 0.0
@@ -102,6 +115,9 @@ func _ready() -> void:
 		_music.append(_make_player(true))
 	_dread_bed = _make_player(false)
 	_start_loop(_dread_bed, &"amb_dread")
+	_dread_music = _make_player(true)
+	if bank.dread_music != &"":
+		_start_loop(_dread_music, bank.dread_music)
 	var ui := UiSounds.new()
 	ui.director = self
 	add_child(ui)
@@ -114,6 +130,7 @@ func _ready() -> void:
 	EventBus.journal_entry_added.connect(_on_journal_entry)
 	EventBus.scene_space_started.connect(_on_space_started)
 	EventBus.scene_space_finished.connect(_on_space_finished)
+	EventBus.flag_changed.connect(_on_flag_changed)
 	get_tree().node_added.connect(_on_node_added)
 	for node in get_tree().root.find_children("*", "", true, false):
 		_on_node_added(node)
@@ -172,6 +189,7 @@ func play(cue_id: StringName, at: Vector3 = Vector3.INF, volume_offset_db: float
 		player = spot
 	if c.music:
 		player.add_to_group(GameSettings.MUSIC_GROUP)
+		_scores.append(player)
 	player.set_meta(&"cue", cue_id)
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(player)
@@ -212,6 +230,7 @@ func _process(delta: float) -> void:
 		_space_timer = SPACE_EVERY
 		if is_instance_valid(_feyre):
 			_set_space(space_at(_feyre.global_position))
+	_update_score_hold(delta)
 	_mix()
 	_update_bow()
 
@@ -237,7 +256,26 @@ func _set_space(next: StringName) -> void:
 	space = next
 	surface = StringName(bank.space_surfaces.get(space, &"snow"))
 	_crossfade(_beds, StringName(bank.space_beds.get(space, &"")), BED_FADE, true)
-	_crossfade(_music, StringName(bank.space_music.get(space, &"")), MUSIC_FADE, false)
+	_crossfade(_music, music_for(space), MUSIC_FADE, false)
+
+
+## The music a space plays now: its cue, unless it waits on a flag not yet set.
+func music_for(space_id: StringName) -> StringName:
+	var gate := String(bank.space_music_after.get(space_id, ""))
+	if gate != "" and not WorldState.has_flag(gate):
+		return &""
+	return StringName(bank.space_music.get(space_id, &""))
+
+
+func _on_flag_changed(flag: String, _value: Variant) -> void:
+	if space != &"" and String(bank.space_music_after.get(space, "")) == flag:
+		_crossfade(_music, music_for(space), MUSIC_FADE, false)
+
+
+func _update_score_hold(delta: float) -> void:
+	_scores.assign(_scores.filter(func(p: Variant) -> bool: return is_instance_valid(p) and (p as Node).get_meta(&"cue", &"") != &""))
+	var target := 1.0 if not _scores.is_empty() else 0.0
+	score_hold = move_toward(score_hold, target, delta / (SCORE_IN if target > 0.0 else SCORE_OUT))
 
 
 func _crossfade(pair: Array[AudioStreamPlayer], cue_id: StringName, seconds: float, is_bed: bool) -> void:
@@ -291,12 +329,14 @@ func _mix() -> void:
 	var paused_db := -6.0 if get_tree().paused else 0.0
 	var voice_db := VOICE_DUCK_DB * voice_duck
 	var film_bed := 1.0 - 0.5 * film_hold
-	var film_music := 1.0 - film_hold
+	var film_music := (1.0 - film_hold) * (1.0 - score_hold)
 	for p in _beds:
 		_apply(p, float(p.get_meta(&"level", 0.0)) * calm * wall_keep * film_bed, paused_db + voice_db)
 	for p in _music:
 		_apply(p, float(p.get_meta(&"level", 0.0)) * calm * calm * wall_keep * film_music, voice_db * 1.5)
 	_apply(_dread_bed, dread, 0.0)
+	var horror := smoothstep(DREAD_MUSIC_FROM, DREAD_MUSIC_FULL, dread)
+	_apply(_dread_music, horror * wall_keep * film_music, voice_db)
 
 
 func _apply(p: AudioStreamPlayer, level: float, offset_db: float) -> void:

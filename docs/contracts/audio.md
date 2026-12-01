@@ -2,16 +2,20 @@
 
 The game's sound is one node, `SoundDirector` (`systems/audio/sound_director.gd`),
 added by the game scene (`story/act1/act1_game.gd`). It only listens, so a lane
-gets sound by emitting what it already emits. Files are self-made and CC0
-(`audio/CREDITS.md`); `tools/audio/gen_act1_audio.py` rebuilds every file and
-`data/audio/act1_sound_bank.tres` from fixed seeds.
+gets sound by emitting what it already emits. Sound files are self-made and CC0;
+`tools/audio/gen_act1_audio.py` rebuilds them and `data/audio/act1_sound_bank.tres`
+from fixed seeds. The soundtrack is recorded music by Kevin MacLeod, CC BY 4.0,
+encoded by `tools/audio/music.py`; every track is credited in `audio/CREDITS.md`
+(title, artist, source page, licence), which the game's credits must carry.
 
 ## What already makes a sound
 
 | Event (owner) | Sound |
 |---|---|
-| Feyre crosses a space (`WorldStreamer.region_at`, cottage interior anchor) | ambience bed crossfade 2.5 s, music crossfade 4 s |
-| `EventBus.mood_changed(&"dread", i, s)` (GradeDirector's settled mood) | bed x (1-i), music x (1-i)^2, sub-bass dread bed x i. Outside a story scene, a dread rising past 0.5 plays the one wrong sound (`horror_wrong`) |
+| Feyre crosses a space (`WorldStreamer.region_at`, cottage interior anchor) | ambience bed crossfade 2.5 s, music crossfade 4 s (`SoundBank.space_music`) |
+| `EventBus.flag_changed` for a space's `SoundBank.space_music_after` flag | that space's music fades in. Every Spring Court region waits on `first_dinner_eaten` (canon: the arrival is hushed) |
+| `EventBus.mood_changed(&"dread", i, s)` (GradeDirector's settled mood) | bed x (1-i), music x (1-i)^2, sub-bass dread bed x i, and the horror music (`SoundBank.dread_music`, `music_dread`) x smoothstep(0.35, 0.85, i), so low unease stays near-silent and a real threat brings the strings. Outside a story scene, a dread rising past 0.5 plays the one wrong sound (`horror_wrong`) |
+| Any music cue played by name (`SoundDirector.cue`: the films, the solstice dance's `music_spring_estate`) | space music and the horror layer fade out (1.5 s) while it sounds and return after (3 s) |
 | `WallSenseVolume.proximity_changed(a)` | bed and music drop to 10% at the line |
 | Feyre moves on the floor | footstep per stride (0.6–2.1 m by speed), surface by space: snow, wood (cottage interior), grass (Prythian) |
 | `Feyre.jump_motor.jumped / landed` | cloth whoosh; heavy snow landing above 7 m/s impact |
@@ -60,10 +64,14 @@ need no guard. Cue ids are listed in `data/audio/act1_sound_bank.tres`.
 
 ## Adding sound
 
-- New space: add its region id to `SPACE_BEDS`, `SPACE_MUSIC` (leave it out for
-  silence) and `SPACE_SURFACES` in the generator, and rerun it.
-- New file: a function and a `SOUNDS` row in the generator, a `CUES` row, and
-  rerun. Keep each file under 2 MB (the contract test checks this).
+- New space: add its region id to `SPACE_BEDS` and `SPACE_SURFACES` in the
+  generator and to `SPACE_MUSIC` in `tools/audio/music.py` (leave it out for
+  silence), and rerun the generator.
+- New track: a `TRACKS` row in `tools/audio/music.py` (licence must allow games:
+  CC0 or CC BY, never NC/ND), `python3 tools/audio/music.py <mp3 dir>`, then the
+  generator for the bank and credits. Music files stay under 5 MB.
+- New sound file: a function and a `SOUNDS` row in the generator, a `CUES` row,
+  and rerun. Keep each file under 2 MB (the contract test checks this).
 - Buses: music players join `GameSettings.MUSIC_GROUP`, everything else lands on
   `Sound`, so the pause menu's two sliders cover all of it.
 
@@ -73,4 +81,5 @@ The wolf arrives in silence ("The forest went silent. The wind died."), barks
 when hit, growls, and dies whining. The beast cuts a quiet room with a roar,
 snow bursting in, bellows "MURDERERS!" and "WHO KILLED HIM?", shakes the
 plates, sinks its claws into the table; Feyre's heartbeat pounds. The Spring
-Court arrival is hushed: breeze and small birds, no music.
+Court arrival is hushed: breeze and small birds, no music. The court's music
+begins once `first_dinner_eaten` is raised.

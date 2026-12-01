@@ -1,9 +1,14 @@
 # Audio credits and licences
 
-Every file in this folder is self-made: synthesised from seeded noise and sine
-partials by `tools/audio/gen_act1_audio.py` (no recordings, samples or downloads).
-Licence: CC0 1.0 (public domain dedication). Rebuild any file with
-`python3 tools/audio/gen_act1_audio.py <name>`.
+Two licences live in this folder:
+
+- **Sound effects and ambience** (the first table): self-made, synthesised from
+  seeded noise and sine partials by `tools/audio/gen_act1_audio.py` (no recordings, samples or
+  downloads). Licence: CC0 1.0 (public domain dedication). Rebuild any file with
+  `python3 tools/audio/gen_act1_audio.py <name>`.
+- **Soundtrack** (the last table, `audio/music/` except the `film_*` scores, which
+  are self-made CC0): recorded music by Kevin MacLeod, licensed CC BY 4.0. It
+  must be credited to players as listed there.
 
 | File | What it is | Source | Licence |
 |---|---|---|---|
@@ -14,14 +19,10 @@ Licence: CC0 1.0 (public domain dedication). Rebuild any file with
 | audio/amb/village.ogg | The village market in winter: a muffled crowd, steps in slush, a passing cart, a distant bargain, wind | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/amb/wall_seam.ogg | The Wall: wind thins out, low pressure hum, glassy shimmer | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/amb/winter_wood.ogg | Winter hunting forest: gusting wind, whistles, sifting snow, creaking trees, a distant crow | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
-| audio/music/cottage.ogg | Music, cottage: D minor, piano and pad | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/music/film_eyes_open.ogg | Cutscene A 'Eyes Open' (76 s): veiled glen, the senses open into birds, a singing willow, celesta | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/music/film_night_court.ogg | Cutscene B 'The Night Court' (105 s): silence, marble steps, a cold rising hum, whispers in her mind | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/music/film_silent_manor.ogg | Cutscene C 'The Silent Manor' (150 s): wind through broken glass, the lullaby detuned, a cracked waltz, the theme | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/music/opening_film.ogg | Opening film score 'Once' (3:05): lullaby, beauty, war, the Wall, hearth, title swell | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
-| audio/music/spring_estate.ogg | Music, spring estate (from Act II): harp waltz in E lydian | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
-| audio/music/village.ogg | Music, village: A dorian lute and drone | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
-| audio/music/winter_forest.ogg | Music, winter forest: drone and sparse cold bells | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/sfx/arrow/select_ash.ogg | The ash arrow comes to hand | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/sfx/arrow/select_barbed.ogg | The barbed arrow comes to hand | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/sfx/arrow/select_fire.ogg | The fire arrow comes to hand | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
@@ -126,3 +127,28 @@ Licence: CC0 1.0 (public domain dedication). Rebuild any file with
 | audio/ui/hover.ogg | UI hover: glass tick | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/ui/open.ogg | Menu open: harp rise and glitter | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
 | audio/ui/satchel_pickup.ogg | Satchel pickup: celesta pair and glitter | self-made, `tools/audio/gen_act1_audio.py` | CC0 |
+
+## Soundtrack
+
+Recorded music by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Encoded to OGG by `tools/audio/music.py`.
+
+| File | Title | Artist | Source | Licence | Scores |
+|---|---|---|---|---|---|
+| audio/music/autumn_foothills.ogg | "Ascending the Vale" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600064 | CC BY 4.0 | The Autumn Foothills: harp, choir and flute, mystical and calm |
+| audio/music/blighted_reaches.ogg | "Lightless Dawn" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100655 | CC BY 4.0 | The Blighted Reaches: the blight, somber and unnerving |
+| audio/music/blossom_vale.ogg | "Morning" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2300003 | CC BY 4.0 | Blossom Vale: harp, flutes and guitar in the morning light |
+| audio/music/border_woods.ogg | "Fairytale Waltz" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100232 | CC BY 4.0 | The Border Woods once she belongs: celesta, oboe, a faerie edge |
+| audio/music/cottage.ogg | "Dreams Become Real" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500027 | CC BY 4.0 | The cottage: somber piano, a family going hungry |
+| audio/music/eastern_woods.ogg | "Enchanted Valley" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200093 | CC BY 4.0 | The Eastern Woods: celesta and flutes, playful and strange |
+| audio/music/fae_village.ogg | "Village Consort" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700007 | CC BY 4.0 | The fae village: recorders, gemshorn and drum |
+| audio/music/hill_of_the_rite.ogg | "Magic Forest" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600044 | CC BY 4.0 | The Hill of the Rite: dark, mystical strings |
+| audio/music/horror.ogg | "Unseen Horrors" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400043 | CC BY 4.0 | The horror layer: rises with dread over any space (wolves, the beast, naga, the Bogge, the Attor) |
+| audio/music/hunting_forest.ogg | "Ossuary 6 - Air" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500048 | CC BY 4.0 | The winter hunting forest: cold, bleak drones |
+| audio/music/manor_estate.ogg | "Canon in D for Two Harps" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000015 | CC BY 4.0 | The manor and its gardens: two concert harps |
+| audio/music/rosewild.ogg | "Night Vigil" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1900047 | CC BY 4.0 | The Rosewild: choir and flute, beautiful with something waiting in it |
+| audio/music/solstice_meadow.ogg | "Devonshire Waltz Allegretto" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2100017 | CC BY 4.0 | Solstice Meadow and the solstice dance: a ballroom waltz |
+| audio/music/starlight_glen.ogg | "Frost Waltz" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100516 | CC BY 4.0 | Starlight Glen at night: celesta and glockenspiel |
+| audio/music/suriel_glade.ogg | "Gathering Darkness" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100849 | CC BY 4.0 | The Suriel's glade: eerie, unnerving drones |
+| audio/music/village.ogg | "Teller of the Tales" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400020 | CC BY 4.0 | The human village: a lone, somber lute |
+| audio/music/western_fells.ogg | "Healing" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200048 | CC BY 4.0 | The Western Fells: a calm, mystical flute over strings |
+| audio/music/workshop.ogg | "Winter Reflections" | Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100580 | CC BY 4.0 | The workshop and woodlots: a quiet winter pad |
