@@ -358,6 +358,10 @@ func _build_page() -> void:
 			MarePage.think()
 			_show(_tab))
 		page.add_child(think)
+		if think.disabled:
+			var why := BookKit.label("Nothing new to think on yet.", &"SatchelSmall", true)
+			why.name = "NoThought"
+			page.add_child(why)
 	var kept := MarePage.memories()
 	if not kept.is_empty():
 		page.add_child(BookKit.section("Remembered"))

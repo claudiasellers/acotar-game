@@ -168,6 +168,8 @@ const FOIL_SPACING := 5
 ## The one thing a well of the open tin does (OpenTin.button): ringed in glow
 ## while it will work, faint while it will not.
 const TIN_ACT := &"TinAct"
+## How strong the words of a tin button that will not work are.
+const TIN_ACT_FAINT := 0.6
 ## A pan of the open tin (OpenTin.Pan).
 const TIN_PAN := &"TinPan"
 ## The open tin's brass rim, and how much paper shows in a meter's track on it.
@@ -328,7 +330,8 @@ static func build(of_act: Act) -> Theme:
 			t.set_stylebox(&"hover", v, _pill(c.paper_deep, c.glow if will_work else c.line, TIN_RIM if will_work else 1, pad))
 			t.set_stylebox(&"pressed", v, _pill(c.ink, c.glow, 2, pad))
 			t.set_stylebox(&"hover_pressed", v, _pill(c.ink, c.glow, 2, pad))
-			t.set_stylebox(&"disabled", v, _pill(Color(c.paper, 0.4), Color(c.line, 0.2), 1, pad))
+			# A tin button that won't work keeps a whole pill, so its words read on the ink tray too.
+			t.set_stylebox(&"disabled", v, _pill(c.paper_deep if will_work else Color(c.paper, 0.4), Color(c.line, 0.2), 1, pad))
 			var ring := _pill(Color(0, 0, 0, 0), c.glow, 2, pad)
 			ring.draw_center = false
 			t.set_stylebox(&"focus", v, ring)
@@ -338,7 +341,7 @@ static func build(of_act: Act) -> Theme:
 			t.set_color(state, v, c.ink)
 		for state in [&"font_pressed_color", &"font_hover_pressed_color"]:
 			t.set_color(state, v, c.paper)
-		t.set_color(&"font_disabled_color", v, Color(c.ink, 0.35))
+		t.set_color(&"font_disabled_color", v, Color(c.ink, TIN_ACT_FAINT if v == TIN_ACT else 0.35))
 	for state in [&"font_pressed_color", &"font_hover_pressed_color"]:
 		t.set_color(state, &"SatchelSlot", c.ink)
 

@@ -202,5 +202,9 @@ func test_a_button_that_will_work_wears_the_chosen_ring() -> void:
 	assert_eq(will.border_color, JournalTheme.color(&"glow"), "what she can do now is ringed")
 	assert_eq(will.border_width_top, JournalTheme.TIN_RIM)
 	assert_lt(wont.border_width_top, will.border_width_top, "what she can't do has no ring")
-	assert_lt(wont.bg_color.a, will.bg_color.a, "and is faint")
+	assert_eq(wont.bg_color.a, 1.0, "its pill is whole, so its words read on the ink tray")
+	var faint := theme.get_color(&"font_disabled_color", JournalTheme.TIN_ACT)
+	var paper := wont.bg_color
+	var ink := Color(paper.lerp(Color(faint, 1.0), faint.a), 1.0)
+	assert_gt(JournalTheme.contrast(ink, paper), 3.0, "faint words still read (UX review G32)")
 
