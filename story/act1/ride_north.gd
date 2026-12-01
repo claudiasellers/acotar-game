@@ -89,6 +89,11 @@ const TIER_HOLD := 3.0
 const SETTLE := 4.0
 ## Seconds the mare stands stock still when he blocks her.
 const FREEZE := 1.6
+## When he turns on her: the camera from behind her shoulder (in a frame at the
+## mare facing him), its lens and how long it holds before her camera comes back.
+const PUSH_OFFSET := Vector3(0.6, 2.1, 3.4)
+const PUSH_FOV := 38.0
+const PUSH_SECONDS := 2.4
 ## The drive rounds the fountain on the forecourt's gravel ring (ManorFrontGarden:
 ## turf to 15 m, gravel to 25 m) and stops in front of the steps with the
 ## saddle just outside ManorArrival's door radius, facing along the facade, so
@@ -182,6 +187,7 @@ var _cam_tween: Tween
 var _estate: bool = false
 var _off_at: Vector3
 var _tips: RideTips
+var _push_left: float = 0.0
 
 
 func _init() -> void:
@@ -484,6 +490,7 @@ func _begin(_space: SceneSpace) -> void:
 
 func _end(_space: SceneSpace) -> void:
 	step = Step.DONE
+	_end_push(0.0)
 	WorldStreamer.let_go(MANOR)
 	UsePrompt.of(get_tree()).offer(self, "")
 	_open_wall(false)
@@ -721,6 +728,10 @@ func _open_wall(on: bool) -> void:
 # ------------------------------------------------------------------ each tick
 
 func follow(delta: float) -> bool:
+	if _push_left > 0.0:
+		_push_left -= delta
+		if _push_left <= 0.0:
+			_end_push()
 	match step:
 		Step.TO_MARE:
 			_on_foot(delta)
@@ -917,10 +928,10 @@ func _escalate(to: int) -> void:
 		tier = t
 		match t:
 			1:
-				if horse:
-					horse.snort()
 				if step == Step.RIDING:
-					_say(&"stray_mare", true)
+					_turn_on(feyre)
+				elif horse:
+					horse.snort()
 			2:
 				if beast is BeastActor:
 					(beast as BeastActor).menace(1, feyre)
@@ -936,6 +947,51 @@ func _escalate(to: int) -> void:
 				_say(&"stray_roar", true)
 			4:
 				_block(feyre)
+
+
+## She pulls away on the mare and he wheels on her (owner, L86-43; it replaced
+## her "She won't go. She's his."): the turn and lunge (BeastActor.turn_on),
+## his snarl, her heart, and the camera pushed in past her shoulder at him.
+func _turn_on(feyre: Vector3) -> void:
+	if horse:
+		horse.snort()
+	if beast is BeastActor:
+		(beast as BeastActor).turn_on(feyre)
+	SoundDirector.cue(&"beast_snarl", beast.global_position if beast else feyre)
+	SoundDirector.cue(&"beast_heartbeat", feyre)
+	EventBus.mood_requested.emit(self, &"dread", 0.7, 0.4)
+	StoryControl.shake = 0.4
+	_push_in()
+
+
+## A short push in from behind her shoulder at him, then her own camera back.
+func _push_in() -> void:
+	if not is_inside_tree() or beast == null or horse == null:
+		return
+	var cine := Cine.of(get_tree())
+	if cine == null:
+		return
+	var her_frame := func() -> Transform3D:
+		var her := horse.global_position if is_instance_valid(horse) else Vector3.ZERO
+		var to := (beast.global_position - her) if is_instance_valid(beast) else Vector3.FORWARD
+		to.y = 0.0
+		return Transform3D(Basis.looking_at(to.normalized() if to.length() > 0.1 else Vector3.FORWARD), her)
+	var at_him := func() -> Vector3:
+		if not is_instance_valid(beast):
+			return horse.global_position if is_instance_valid(horse) else Vector3.ZERO
+		var size: float = float(beast.get(&"body_scale")) if &"body_scale" in beast else 1.0
+		return beast.global_position + Vector3.UP * 1.3 * size
+	cine.claim(self)
+	cine.rig(her_frame, PUSH_OFFSET, at_him, PUSH_FOV, 0.25, 6.0)
+	_push_left = PUSH_SECONDS
+
+
+func _end_push(blend: float = 0.9) -> void:
+	_push_left = 0.0
+	if is_inside_tree():
+		var cine := Cine.of(get_tree())
+		if cine:
+			cine.drop(self, blend)
 
 
 ## He circles round in front of her, between her and wherever she was going,
@@ -1020,7 +1076,8 @@ func _hold_by_the_mare() -> void:
 func _lead(to: float) -> void:
 	if beast == null or not is_instance_valid(beast):
 		return
-	if tier >= 2:
+	# Turned on her (tier 1 in the saddle) or worse, he holds where he is.
+	if tier >= 2 or (tier >= 1 and step == Step.RIDING):
 		return
 	var dt := get_physics_process_delta_time() if is_inside_tree() else 1.0 / 60.0
 	var her_speed := horse.speed if step == Step.RIDING and horse else 2.5

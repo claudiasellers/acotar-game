@@ -398,8 +398,8 @@ ride("rn_fool", "stairs", "Only a fool would run with no food, no strength.", ca
 ride("rn_food", "stairs", "Food first. Then run.", canon="A", delivery="inner voice: decided, low")
 # Still in the saddle at his doors (owner 2026-11-26): he waits, looking back.
 ride("rn_get_down", "get_down", "He's waiting at the doors. Get down.", delivery="inner voice: steeling herself")
-# Straying (Keeper's tiers): the mare first, then his growl, his roar, the block.
-ride("rn_stray_mare", "stray_mare", "She won't go. She's his.", delivery="inner voice: the reins useless, rising fear")
+# Straying (Keeper's tiers): first he wheels on her and lunges (no line: owner
+# L86-43, it replaced "She won't go. She's his."), then his growl, his roar, the block.
 ride("rn_stray_growl", "stray_growl", "Live, not die.", canon="V", delivery="inner voice: a whisper, frozen")
 ride("rn_stray_roar", "stray_roar", "I wouldn't get half a mile before he caught me.", canon="A",
      delivery="inner voice: shaking, after the roar")
