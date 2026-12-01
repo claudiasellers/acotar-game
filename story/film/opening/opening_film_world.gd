@@ -15,6 +15,8 @@ extends Node
 ## A deep-night hour for the cottage (01:00) and the game's own dawn.
 const NIGHT := 1.0 / 24.0
 const DAWN := 0.27
+## The cottage exterior stays up at least this long before the interior.
+const EXT_MIN := 2.6
 const INTERIOR_ANCHOR := &"act1_cottage_interior"
 
 static var _pending: OpeningFilmWorld = null
@@ -31,6 +33,8 @@ var title: FilmTitleCard
 var ready_in_world: bool = false
 
 var _held_beat: StringName = &""
+## When the cottage exterior went up (ms), so a slow world load can't cut it short.
+var _ext_msec: int = -1
 var _done: bool = false
 
 
@@ -112,9 +116,20 @@ func _on_beat(beat_name: StringName) -> void:
 	match beat_name:
 		&"cottage_ext":
 			# Night. The cottage half buried in snow, one window lit; push in.
+			_ext_msec = Time.get_ticks_msec()
 			_shot(Vector3(7.5, 2.4, -14.0), Vector3(1.2, 1.2, -3.1), 34.0, 3.0, _span(&"cottage_ext", &"interior") + 1.0)
 			player.veil_to(0.0, 1.8)
 		&"interior":
+			# The world can finish loading late (3 to 5 s after the scene
+			# change on the Mac): the exterior still gets its moment, as long
+			# as the mother hasn't come.
+			var shown := (Time.get_ticks_msec() - _ext_msec) / 1000.0
+			if _ext_msec >= 0 and shown < EXT_MIN:
+				get_tree().create_timer(EXT_MIN - shown).timeout.connect(func() -> void:
+					if not _done and player.time < player.data.beat_time(&"mother"):
+						_ext_msec = -1
+						_on_beat(&"interior"))
+				return
 			# By the low fire, past the sisters' painted drawers to the daffodils.
 			var from := _c(Vector3(-1.4, 1.5, -1.6))
 			var a := _c(Vector3(0.4, 0.9, 2.42))
