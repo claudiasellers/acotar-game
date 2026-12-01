@@ -247,12 +247,12 @@ func _finish(was_skipped: bool) -> void:
 	_mark_seen()
 	if was_skipped:
 		var fade := create_tween()
-		fade.set_parallel()
 		fade.tween_property(music, ^"volume_db", -40.0, 1.0)
-		fade.tween_property(voice, ^"volume_db", -40.0, 0.4)
-		fade.chain().tween_callback(func() -> void:
-			music.stop()
-			voice.stop())
+		fade.tween_callback(music.stop)
+		# Her words go quicker than the music.
+		var hush := create_tween()
+		hush.tween_property(voice, ^"volume_db", -40.0, 0.4)
+		hush.tween_callback(voice.stop)
 	LinePresenter.of(get_tree()).clear()
 	if data.bars > 0.0:
 		Cine.of(get_tree()).bars_to(0.0, 1.2)
