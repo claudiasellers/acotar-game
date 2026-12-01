@@ -4,7 +4,7 @@ Reproducible build (cloud Blender module, deterministic: seeded, no clock):
     /opt/bpyenv/bin/python tools/blender/cast/build_tamlin_beast.py [--no-render]
 
 Writes (relative to the repo root):
-    characters/tamlin/beast/tamlin_beast.glb        Body (+ Body_LOD1), Armature, 6 clips
+    characters/tamlin/beast/tamlin_beast.glb        Body (+ Body_LOD1), Armature, 7 clips
     characters/tamlin/beast/tamlin_beast.blend      editable source (images packed)
     characters/tamlin/beast/tamlin_beast_eye.png    emissive iris (slit pupil, amber flecks)
     /mnt/project-files/art/cast/tamlin_beast_lineup.png   lineup render (unless --no-render)
@@ -1349,6 +1349,55 @@ def roar_frame(t):
     return fr
 
 
+def lunge_frame(rig, t):
+    """The ride north (owner, L86-43): she bolts and he has wheeled on her. A
+    coil low on his haunches, a lunge at her that plants both forepaws a
+    stride nearer with a snap of the jaws, then he stays low and close,
+    snarling, head down, lips off the fangs, shaking with it."""
+    fr = Frame()
+    coil = env(t, 0.0, 0.10, 0.20)
+    lunge = sm(0.14, 0.27, t) * (1 - 0.35 * sm(0.45, 0.75, t))
+    snap = env(t, 0.17, 0.25, 0.29)
+    bite = env(t, 0.28, 0.31, 0.36)
+    hold = sm(0.30, 0.48, t)
+    tr = math.sin(2 * math.pi * 11 * t) * hold
+    br = math.sin(2 * math.pi * 3 * t)
+    breathe(fr, br, 1.2 * hold)
+    # Weight back and down, then thrown forward over the forepaws.
+    fr.o("Hips", (0, 0.13 * coil - 0.30 * lunge, -0.10 * coil - 0.08 * lunge - 0.06 * hold))
+    fr.r("Hips", pitch=-4 * coil + 3 * lunge)
+    fr.r("Spine1", pitch=4 * coil - 3 * lunge)
+    fr.r("Spine3", pitch=7 * coil - 5 * lunge + 4 * hold)
+    # Head low at her, then thrust out on the snap, then low and level, fangs first.
+    fr.r("Neck1", pitch=20 * coil - 10 * snap + 16 * hold, yaw=0.8 * tr)
+    fr.r("Neck2", pitch=6 * coil + 4 * hold)
+    fr.r("Head", pitch=-12 * coil - 18 * snap - 18 * hold + 1.0 * tr, yaw=0.8 * tr, roll=1.2 * tr)
+    fr.r("Jaw", pitch=6 * coil + 42 * snap + 2 * bite + 26 * hold * (1 - bite) + 1.4 * tr)
+    curl = max(coil, snap, hold)
+    for side, s in SIDES:
+        fr.o("Lip" + side, (s * 0.008 * curl, 0.012 * curl, 0.034 * curl + 0.002 * tr))
+        fr.r("Lip" + side, roll=-s * 7 * curl)
+        fr.r("Ear" + side, pitch=-58 * curl, yaw=-s * 20 * curl)
+    # Forepaws a stride nearer her; the hind feet stay dug in.
+    step = sm(0.15, 0.27, t)
+    lift = math.sin(math.pi * sm(0.15, 0.27, t)) * (1 - sm(0.27, 0.28, t))
+    for side, s in SIDES:
+        key = "Front" + side
+        B0 = rig.leg[key]["ball"]
+        fr.legs[key] = (Vector((B0.x, B0.y - 0.30 * step, B0.z + 0.14 * lift)), -20.0 * lift, 30.0 * lift)
+    # Tail stiff and low behind him, a lash on the snap.
+    for i in range(1, 7):
+        fr.r("Tail%d" % i, pitch=(-14 if i == 1 else -2) * max(coil, hold),
+             yaw=(10 + 3 * i) * snap * math.sin(2 * math.pi * (2 * t - 0.06 * i)) + 0.6 * i * tr)
+    for _ in range(6):
+        rig.ik_err = 0.0
+        rig.solve(fr)
+        if rig.ik_err < 0.003:
+            break
+        fr.o("Hips", (0, 0, -rig.ik_err * 0.9))
+    return fr
+
+
 def add_actions(arm):
     scene = bpy.context.scene
     scene.render.fps, scene.render.fps_base = FPS, 1.0
@@ -1359,6 +1408,7 @@ def add_actions(arm):
     clips.append(("snarl", [snarl_frame(f / 45) for f in range(46)], False))
     clips.append(("snarl_hold", [snarl_hold_frame(f / 60) for f in range(60)], True))
     clips.append(("roar", [roar_frame(f / 75) for f in range(76)], False))
+    clips.append(("lunge_snarl", [lunge_frame(rig, f / 66) for f in range(67)], False))
     names = []
     for name, frames, loop in clips:
         rig.ik_err = 0.0
