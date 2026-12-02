@@ -39,6 +39,8 @@ static func save(checkpoint: String, from: String = "") -> Error:
 ## Newest first: {name, saved_at, phase}.
 static func list() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	if not DirAccess.dir_exists_absolute(DIR):
+		return out   # none saved yet
 	for file in DirAccess.get_files_at(DIR):
 		if not file.ends_with(".json"):
 			continue
@@ -51,7 +53,8 @@ static func list() -> Array[Dictionary]:
 
 
 static func remove(checkpoint: String) -> void:
-	DirAccess.remove_absolute(path_of(checkpoint))
+	if FileAccess.file_exists(path_of(checkpoint)):
+		DirAccess.remove_absolute(path_of(checkpoint))
 
 
 ## Opens the game on the checkpoint, as Continue does.
