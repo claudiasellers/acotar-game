@@ -405,7 +405,16 @@ func locate(at: Vector3) -> Vector2:
 ## Not while the cottage scene still runs: he says "Now", her father says
 ## goodbye, and only then is she sent out to the mare.
 func can_start() -> bool:
-	return super.can_start() and not _cottage_busy()
+	return super.can_start() and not _cottage_busy() and _she_has_ground()
+
+
+## Not while she is still being set down: on a load or a dev jump the claim is
+## already made while the cottage builds, and the mare would be stood on
+## ground that isn't there yet and fall through the world. Act1Game and
+## PlayerPlacement hold her physics until there is ground under her.
+func _she_has_ground() -> bool:
+	var p := player() as Feyre if is_inside_tree() else null
+	return p == null or p.is_physics_processing()
 
 
 func _cottage_busy() -> bool:

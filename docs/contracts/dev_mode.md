@@ -22,7 +22,7 @@ checkpoints, in one sitting. Debug builds only; none of it ships.
 | `StoryJumper` | `dev/story/story_jumper.gd` | writes a jump's story, opens the game, places her |
 | `DevPlaces` | `dev/dev_places.gd` | travel to a region, story spot or whorl stone; the story is untouched |
 | `DevCheckpoints` | `dev/dev_checkpoints.gd` | named whole-game snapshots in `user://dev_checkpoints/` |
-| check | `dev/tools/verify_jump.tscn -- --jump=<id> [--after]` | one jump in the real game, headless |
+| check | `dev/tools/verify_jump.tscn -- --jump=<id> [--after]` | one jump in the real game, headless: phase, flags, placement, hour, and nothing its scenes made fallen through the world |
 | check | `dev/tools/verify_cheats.tscn [-- --jump=<id>]` | every cheat and creature tool in the real game, headless |
 
 Nothing outside `dev/`, `tests/` and `tools/` names `res://dev/` or a dev class,

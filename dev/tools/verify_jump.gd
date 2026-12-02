@@ -4,12 +4,17 @@
 ## then checks: PhaseManager reached the row's phase on its own, the row's own
 ## flags are unset (just before) or set (just after), Feyre was placed and is
 ## standing on ground near her start at the row's hour (the clock runs while
-## a far region streams in, so within 0.05 of a day), and is still standing 3 s later.
+## a far region streams in, so within 0.05 of a day), and is still standing 3 s later
+## with nothing the scenes made fallen through the world.
 ## Prints DEV_JUMP ok|fail <id> <why>; exit 0 on ok.
 extends Node
 
 const PLACE_TIMEOUT := 900.0
 const NEAR_METRES := 4.0
+const FALLEN_METRES := 30.0
+## Only around her: the terrain's collision is built near her, so wildlife far
+## out is a separate matter (reported 2026-12-02), not a jump's.
+const NEAR_FALL_METRES := 100.0
 
 var jumper: StoryJumper
 
@@ -55,6 +60,9 @@ func _run(row: StoryJump, after: bool) -> void:
 	await get_tree().create_timer(3.0).timeout
 	if not feyre.is_on_floor() and absf(feyre.velocity.y) > 1.0:
 		return _done(false, row.id, "falling at %s (vy %.1f)" % [feyre.global_position, feyre.velocity.y])
+	var fallen := _fallen(feyre)
+	if not fallen.is_empty():
+		return _done(false, row.id, "fell through the world: %s" % ", ".join(fallen))
 	# A scene may take her straight away (a staged walk, a carry): that is it starting.
 	_done(true, row.id, "phase %s, placed at %s, %.1f m on after 3 s (control %s), %.0f s" % [
 		PhaseManager.current_phase, placed_at, placed_at.distance_to(feyre.global_position),
@@ -66,6 +74,21 @@ func _start_point(row: StoryJump) -> Vector3:
 		return Vector3(row.spot.x, 0.0, row.spot.y)
 	var a := StoryJumper.find_anchor(get_tree(), row.anchor)
 	return a.global_position if a else Vector3.INF
+
+
+## Bodies the jump's scenes stood on ground that wasn't built yet (the mare
+## after the claim, 2026-12-02): far below the terrain where they stand.
+func _fallen(feyre: CharacterBody3D) -> PackedStringArray:
+	var out := PackedStringArray()
+	var bodies := get_tree().root.find_children("*", "CharacterBody3D", true, false)
+	bodies.append_array(get_tree().root.find_children("*", "RigidBody3D", true, false))
+	for body in bodies:
+		var b := body as Node3D
+		var at := b.global_position
+		var flat := Vector2(at.x - feyre.global_position.x, at.z - feyre.global_position.z).length()
+		if b != feyre and flat < NEAR_FALL_METRES and at.y < WorldHeight.height_at(at.x, at.z) - FALLEN_METRES:
+			out.append("%s at y %.0f" % [b.name, b.global_position.y])
+	return out
 
 
 func _done(ok: bool, id: Variant, why: String) -> void:

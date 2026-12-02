@@ -144,6 +144,21 @@ func test_the_ride_waits_until_the_cottage_scene_is_over() -> void:
 	assert_true(ride.can_start(), "then out to the mare")
 
 
+## A load or a dev jump after the claim builds the cottage with the claim made:
+## the ride waits until she has ground, or the mare stands on nothing and falls.
+func test_the_ride_waits_until_she_has_ground() -> void:
+	var ride := RideNorth.new()
+	ride.auto_tick = false
+	add_child(ride)  # after_each frees the ride
+	WorldState.set_flag("beast_claim_accepted")
+	var feyre := load("res://characters/feyre/feyre.tscn").instantiate() as Feyre
+	add_child_autofree(feyre)
+	feyre.set_physics_process(false)
+	assert_false(ride.can_start(), "not while she is still being set down")
+	feyre.set_physics_process(true)
+	assert_true(ride.can_start(), "then out to the mare")
+
+
 func test_the_ridden_mare_is_gone_from_the_manor_once_she_is_down() -> void:
 	var ride := RideNorth.new()
 	ride.auto_tick = false
