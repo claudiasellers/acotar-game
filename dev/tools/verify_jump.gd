@@ -44,7 +44,9 @@ func _run(row: StoryJump, after: bool) -> void:
 	var feyre := jumper.game.get(&"feyre") as CharacterBody3D
 	var start := _start_point(row)
 	var flat := Vector2(feyre.global_position.x - start.x, feyre.global_position.z - start.z).length()
-	if flat > NEAR_METRES:
+	# A scene that starts the moment she lands may set her on its own mark
+	# (it holds her controls while it does); anything else is a bad landing.
+	if flat > NEAR_METRES and StoryControl.mode == StoryControl.Mode.FULL:
 		return _done(false, row.id, "placed %.1f m from her start %s (at %s)" % [flat, start, feyre.global_position])
 	var placed_at := feyre.global_position
 	await get_tree().create_timer(3.0).timeout

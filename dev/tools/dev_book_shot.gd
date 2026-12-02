@@ -35,7 +35,7 @@ func _run() -> void:
 	dev.toggle_book()
 	await get_tree().create_timer(1.0, true).timeout
 	await _shot("2_dev_book_story")
-	dev.book.tabs.current_tab = 1
+	dev.book.show_page(1)
 	await get_tree().create_timer(0.5, true).timeout
 	await _shot("2b_dev_book_places")
 	var stone := DevPlaces.stones()[0]

@@ -1,4 +1,4 @@
-## The dev book (F1): Story, Places and Checkpoints, over whatever is running.
+## The dev book (F1): Story, Places and Checkpoints pages, over whatever is running.
 ## A screen on ScreenStack (pauses, shows the mouse, Esc closes it), worn in
 ## the journal theme's own variations and button ranks (docs/contracts/ui-theme.md,
 ## menu_shell.md); it adds no look of its own.
@@ -8,7 +8,8 @@ extends CanvasLayer
 const SIZE := Vector2(1180, 860)
 
 var dev: DevMode
-var tabs: TabContainer
+var pages: Array[Control] = []
+var tab_buttons: Array[Button] = []
 var status: Label
 var _name_edit: LineEdit
 var _checkpoint_list: VBoxContainer
@@ -23,6 +24,12 @@ func _init(owner_mode: DevMode = null) -> void:
 func _ready() -> void:
 	_build()
 	ScreenStack.push(self, ScreenStack.Flag.PAUSES | ScreenStack.Flag.MOUSE)
+
+
+func show_page(i: int) -> void:
+	for j in pages.size():
+		pages[j].visible = j == i
+		tab_buttons[j].set_pressed_no_signal(j == i)
 
 
 func screen_cancel() -> void:
@@ -70,12 +77,23 @@ func _build() -> void:
 	head.add_child(restart)
 	head.add_child(_button("Close  (F1)", &"ActQuiet", close))
 
-	tabs = TabContainer.new()
-	tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(tabs)
-	tabs.add_child(_story_page())
-	tabs.add_child(_places_page())
-	tabs.add_child(_checkpoints_page())
+	var strip := HBoxContainer.new()
+	strip.add_theme_constant_override(&"separation", 6)
+	col.add_child(strip)
+	var holder := MarginContainer.new()
+	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(holder)
+	var group := ButtonGroup.new()
+	for tab_page: Control in [_story_page(), _places_page(), _checkpoints_page()]:
+		var i := pages.size()
+		pages.append(tab_page)
+		holder.add_child(tab_page)
+		var tab := _button(tab_page.name, &"BookTab", func() -> void: show_page(i))
+		tab.toggle_mode = true
+		tab.button_group = group
+		tab_buttons.append(tab)
+		strip.add_child(tab)
+	show_page(0)
 
 	status = _label("", &"SatchelSmall")
 	col.add_child(status)
@@ -89,7 +107,7 @@ func _story_page() -> Control:
 	for row in StoryJumper.table().jumps:
 		if row.chapter != chapter:
 			chapter = row.chapter
-			list.add_child(_label(chapter, &"PageSection"))
+			list.add_child(_label(chapter, &"SatchelHeading"))
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 12)
 		var title := _label(row.title, &"SatchelBody")
@@ -109,18 +127,18 @@ func _places_page() -> Control:
 		list.add_child(_label("Start a game, or jump to a scene, to travel. Travelling never changes the story.", &"SatchelBody", true))
 		return list.get_parent().get_parent()
 	list.add_child(_label("Moves Feyre there and leaves the story exactly as it is.", &"SatchelSmall", true))
-	list.add_child(_label("Story spots", &"PageSection"))
+	list.add_child(_label("Story spots", &"SatchelHeading"))
 	var grid := _grid(list)
 	for spot in DevPlaces.spots():
 		var region: StringName = spot.region
 		var anchor: StringName = spot.anchor
 		grid.add_child(_button(_pretty(anchor), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_anchor(region, anchor))))
-	list.add_child(_label("Regions", &"PageSection"))
+	list.add_child(_label("Regions", &"SatchelHeading"))
 	grid = _grid(list)
 	for r in DevPlaces.regions():
 		var def := r
 		grid.add_child(_button(_pretty(r.id), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_region(def))))
-	list.add_child(_label("Whorl stones", &"PageSection"))
+	list.add_child(_label("Whorl stones", &"SatchelHeading"))
 	grid = _grid(list)
 	for s in DevPlaces.stones():
 		var def := s
