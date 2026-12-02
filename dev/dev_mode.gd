@@ -19,6 +19,7 @@ const OPEN_KEY := KEY_F1
 var current: String = ""
 var book: DevBook
 var jumper: StoryJumper
+var _cheats: DevCheats
 ## Starts the fresh program and quits this one (tests swap it).
 var relaunch: Callable = func(args: PackedStringArray) -> void:
 	OS.create_instance(args)
@@ -77,6 +78,18 @@ func load_checkpoint(checkpoint: String) -> void:
 func restart() -> void:
 	if current != "":
 		relaunch.call(relaunch_args(current))
+
+
+## The cheats, made the first time one is touched.
+func cheats() -> DevCheats:
+	if not has_cheats():
+		_cheats = DevCheats.new()
+		add_child(_cheats)
+	return _cheats
+
+
+func has_cheats() -> bool:
+	return is_instance_valid(_cheats)
 
 
 func toggle_book() -> void:

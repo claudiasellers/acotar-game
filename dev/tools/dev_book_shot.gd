@@ -1,7 +1,8 @@
 ## Three pictures of the dev book at work (hand-in evidence, needs a window):
 ##   godot --path . res://dev/tools/dev_book_shot.tscn -- --out=<dir> [--jump=<id>]
 ## 1 a jump landing, 2 the book's pages over it, 3 after travelling to a
-## whorl stone from the Places page. Prints DEV_SHOT <file> for each.
+## whorl stone from the Places page, 4 a spawned wolf with frame stats on
+## (she can't be hurt). Prints DEV_SHOT <file> for each.
 extends Node
 
 var out_dir := "user://dev_shots"
@@ -38,10 +39,10 @@ func _run() -> void:
 	dev.book.show_page(1)
 	await get_tree().create_timer(0.5, true).timeout
 	await _shot("2b_dev_book_places")
-	for i in [3, 4, 5]:
+	for i in range(3, dev.book.pages.size()):
 		dev.book.show_page(i)
 		await get_tree().create_timer(0.5, true).timeout
-		await _shot("2%s_dev_book_%s" % [["", "", "", "c", "d", "e"][i], String(dev.book.pages[i].name).to_lower()])
+		await _shot("2%s_dev_book_%s" % ["abcdefgh"[i - 1], String(dev.book.pages[i].name).to_lower()])
 	var stone := DevPlaces.stones()[0]
 	for s in DevPlaces.stones():
 		if s.id == &"heron_stones":
@@ -53,6 +54,11 @@ func _run() -> void:
 	await places.arrived
 	await get_tree().create_timer(6.0).timeout
 	await _shot("3_travel_%s" % stone.id)
+	DevCreatures.spawn(get_tree(), "res://creatures/wolves/wolf.tscn")
+	dev.cheats().set_unhurt(true)
+	dev.cheats().set_overlay(true)
+	await get_tree().create_timer(3.0).timeout
+	await _shot("4_wolf_with_frame_stats")
 	get_tree().quit(0)
 
 

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dev/tools/verify_cheats.gd" id="1"]
+
+[node name="VerifyCheats" type="Node"]
+script = ExtResource("1")

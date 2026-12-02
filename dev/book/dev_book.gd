@@ -86,7 +86,8 @@ func _build() -> void:
 	col.add_child(holder)
 	var group := ButtonGroup.new()
 	for tab_page: Control in [_story_page(), _places_page(), _checkpoints_page(),
-			DevFlagsPage.make(self), DevFeyrePage.make(self), DevWorldPage.make(self)]:
+			DevFlagsPage.make(self), DevFeyrePage.make(self), DevWorldPage.make(self),
+			DevCheatsPage.make(self), DevCreaturesPage.make(self)]:
 		var i := pages.size()
 		pages.append(tab_page)
 		holder.add_child(tab_page)

@@ -1,4 +1,4 @@
-## Contract test for dev mode's book, relaunch and checkpoints
+## Contract test for dev mode's book, relaunch, checkpoints and cheats
 ## (docs/contracts/dev_mode.md).
 extends GutTest
 
@@ -14,6 +14,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Engine.time_scale = 1.0
 	GameSettings.pending_load_slot = ""
 	DevCheckpoints.remove("gut_checkpoint")
 
@@ -62,10 +63,11 @@ func test_checkpoint_round_trip() -> void:
 	assert_eq(DevCheckpoints.stage("not_there"), ERR_FILE_NOT_FOUND)
 
 
-func test_book_has_its_six_pages_without_a_game() -> void:
+func test_book_has_its_eight_pages_without_a_game() -> void:
 	dev.toggle_book()
 	var names := dev.book.pages.map(func(p: Control) -> String: return p.name)
-	assert_eq(names, ["Story", "Places", "Checkpoints", "Flags", "Feyre", "World"])
+	assert_eq(names, ["Story", "Places", "Checkpoints", "Flags", "Feyre", "World", "Cheats", "Creatures"])
+	assert_false(dev.has_cheats(), "opening the book builds no cheats")
 	dev.toggle_book()
 
 
@@ -101,3 +103,56 @@ func test_flag_edits_go_through_world_state() -> void:
 	built.free()
 	WorldState.clear()
 	dev.toggle_book()
+
+
+func test_cheats_are_built_on_first_touch_and_idle_when_off() -> void:
+	var cheats := dev.cheats()
+	assert_true(dev.has_cheats())
+	assert_same(dev.cheats(), cheats, "one cheats node per session")
+	assert_false(cheats.is_physics_processing(), "nothing runs while every cheat is off")
+	cheats.set_unhurt(true)
+	assert_true(cheats.is_physics_processing(), "can't be hurt keeps her iframes up each frame")
+	cheats.set_unhurt(false)
+	assert_false(cheats.is_physics_processing())
+	cheats.set_flying(true)
+	assert_false(cheats.flying, "no flying without Feyre")
+
+
+func test_game_speed_and_perf_overlay_switch_off_cleanly() -> void:
+	DevCheats.set_game_speed(4.0)
+	assert_eq(Engine.time_scale, 4.0)
+	DevCheats.set_game_speed(1.0)
+	var cheats := dev.cheats()
+	assert_false(cheats.has_overlay(), "frame stats are off until asked for")
+	cheats.set_overlay(true)
+	assert_true(cheats.has_overlay())
+	assert_string_contains(cheats.overlay.text.get_parsed_text(), "Draw calls")
+	cheats.set_overlay(false)
+	assert_false(cheats.has_overlay())
+
+
+func test_freeze_holds_creatures_and_lets_them_go() -> void:
+	var c := _hare()
+	add_child_autofree(c)
+	dev.cheats().set_frozen(true)
+	assert_eq(c.process_mode, Node.PROCESS_MODE_DISABLED)
+	var late := _hare()
+	add_child_autofree(late)
+	await get_tree().process_frame
+	assert_eq(late.process_mode, Node.PROCESS_MODE_DISABLED, "a creature arriving while frozen freezes too")
+	dev.cheats().set_frozen(false)
+	assert_eq(c.process_mode, Node.PROCESS_MODE_INHERIT)
+	assert_eq(late.process_mode, Node.PROCESS_MODE_INHERIT)
+
+
+func test_every_listed_creature_is_a_scene() -> void:
+	var rows := DevCreatures.scenes()
+	assert_gt(rows.size(), 20, "wolves, hostiles, fae, prey and wildlife are listed")
+	for row in rows:
+		assert_true(ResourceLoader.exists(row.path, "PackedScene"), row.path)
+
+
+func _hare() -> Creature:
+	var c := Creature.new()
+	c.data = load("res://data/creatures/hare.tres")
+	return c
