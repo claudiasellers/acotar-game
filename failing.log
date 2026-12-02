@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+---  GUT  ---
+[INFO]:  using [/Users/claudiasellers/Documents/acotar-game/.git/mq/batches/1796172285/gate/scratch/gut_tests_unit_dev_test_dev_mode.gd/Library/Application Support/Godot/app_userdata/ACOTAR- The Spring Court] for temporary output.
+Godot version:  4.7.2
+GUT version:  9.7.1
+
+
+res://tests/unit/dev/test_dev_mode.gd
+* test_run_arg_is_read_from_the_command_line
+* test_a_jump_starts_a_fresh_program
+* test_restart_opens_the_same_run_again
+* test_book_lists_every_scene_and_closes
+ERROR: Couldn't open directory at path "user://dev_checkpoints".
+   at: get_files_at (core/io/dir_access.cpp:578)
+   GDScript backtrace (most recent call first):
+       [0] list (res://dev/dev_checkpoints.gd:42)
+       [1] _fill_checkpoints (res://dev/book/dev_book.gd:175)
+       [2] _checkpoints_page (res://dev/book/dev_book.gd:168)
+       [3] _build (res://dev/book/dev_book.gd:87)
+       [4] _ready (res://dev/book/dev_book.gd:25)
+       [5] toggle_book (res://dev/dev_mode.gd:88)
+       [6] test_book_lists_every_scene_and_closes (res://tests/unit/dev/test_dev_mode.gd:45)
+       [7] _run_test (res://addons/gut/gut.gd:622)
+       [8] _test_the_scripts (res://addons/gut/gut.gd:835)
+       [9] test_scripts (res://addons/gut/gut.gd:1047)
+       [10] run_tests (res://addons/gut/gui/GutRunner.gd:198)
+       [11] _run_tests (res://addons/gut/cli/gut_cli.gd:239)
+       [12] main (res://addons/gut/cli/gut_cli.gd:297)
+       [13] _init (res://addons/gut/gut_cmdln.gd:39)
+    [Failed]:  Unexpected Errors:
+    [1] <engine-0>Condition "da.is_null()" is true. Returning: PackedStringArray()
+      at line -1
+* test_checkpoint_round_trip
+4/5 passed.
+
+
+
+
+==============================================
+= Run Summary
+==============================================
+
+res://tests/unit/dev/test_dev_mode.gd
+- test_book_lists_every_scene_and_closes
+    [Failed]:  Unexpected Errors:
+    [1] <engine-0>Condition "da.is_null()" is true. Returning: PackedStringArray()
+          at line -1
+
+Totals
+------
+Scripts               1
+Tests                 5
+Passing Tests         4
+Failing Tests         1
+Asserts           18/19
+Time              0.501s
+
+
+---- 1 failing tests ----
+
