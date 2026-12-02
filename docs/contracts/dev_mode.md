@@ -80,7 +80,10 @@ setting, no saved value. Each one works through what play already uses:
 - **Frame stats** is a CanvasLayer that exists only while it's shown.
 
 `DevCheats` runs a physics frame only while can't be hurt, fly or a speed
-other than x1 is on. A jump relaunches the program, so every cheat starts off.
+other than x1 is on. `DevCheats.release()` puts all of it back (game speed x1, her body and speeds,
+unfrozen, no overlay) when the node leaves the tree and before any jump,
+checkpoint or restart relaunches. Can't be hurt holds iframes 0.25 s at a time
+through `Vitals.grant_iframes`, so they run out on their own.
 
 ## Idle until opened
 

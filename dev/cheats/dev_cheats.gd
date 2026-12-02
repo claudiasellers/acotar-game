@@ -33,6 +33,22 @@ func _ready() -> void:
 	_wake()
 
 
+## Everything back as play has it. Called when this node leaves and before a
+## jump or restart relaunches. Can't be hurt holds iframes for only 0.25 s at a
+## time through Vitals.grant_iframes, so they run out on their own.
+func release() -> void:
+	set_game_speed(1.0)
+	unhurt = false
+	set_flying(false)
+	set_her_speed(1.0)
+	set_frozen(false)
+	set_overlay(false)
+
+
+func _exit_tree() -> void:
+	release()
+
+
 func set_unhurt(on: bool) -> void:
 	unhurt = on
 	_wake()

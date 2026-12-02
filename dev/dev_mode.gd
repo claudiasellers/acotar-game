@@ -68,15 +68,18 @@ func describe_current() -> String:
 
 
 func jump_to(id: StringName, after: bool) -> void:
+	_release_cheats()
 	relaunch.call(relaunch_args(jump_arg(id, after)))
 
 
 func load_checkpoint(checkpoint: String) -> void:
+	_release_cheats()
 	relaunch.call(relaunch_args(CHECKPOINT_ARG + checkpoint))
 
 
 func restart() -> void:
 	if current != "":
+		_release_cheats()
 		relaunch.call(relaunch_args(current))
 
 
@@ -90,6 +93,11 @@ func cheats() -> DevCheats:
 
 func has_cheats() -> bool:
 	return is_instance_valid(_cheats)
+
+
+func _release_cheats() -> void:
+	if has_cheats():
+		_cheats.release()
 
 
 func toggle_book() -> void:

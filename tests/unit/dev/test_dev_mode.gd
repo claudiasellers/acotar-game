@@ -156,3 +156,19 @@ func _hare() -> Creature:
 	var c := Creature.new()
 	c.data = load("res://data/creatures/hare.tres")
 	return c
+
+
+func test_freeing_cheats_puts_game_speed_back() -> void:
+	var cheats := dev.cheats()
+	DevCheats.set_game_speed(4.0)
+	cheats.set_overlay(true)
+	cheats.free()
+	assert_eq(Engine.time_scale, 1.0, "x4 doesn't outlive the cheats")
+	assert_false(dev.has_cheats())
+
+
+func test_a_jump_puts_game_speed_back_first() -> void:
+	dev.cheats()
+	DevCheats.set_game_speed(4.0)
+	dev.jump_to(&"naga", false)
+	assert_eq(Engine.time_scale, 1.0, "reset before the relaunch")
