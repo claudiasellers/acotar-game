@@ -19,7 +19,8 @@ var _last_usec: int = 0
 
 func _ready() -> void:
 	name = "DevPerfOverlay"
-	layer = 120
+	# Above every game layer, loading screen included, so stats show through it.
+	layer = UiLayers.LOADING + 1
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var panel := PanelContainer.new()
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
