@@ -1,0 +1,4 @@
+from dev-mode-L94
+quality look
+timeout 900
+shot devbook res://dev/tools/dev_book_shot.tscn --out={out}
