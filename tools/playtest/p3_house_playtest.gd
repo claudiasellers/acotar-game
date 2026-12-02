@@ -1,6 +1,6 @@
 ## Headless p3 playthrough of the house beats (L28), extending the Act I
 ## playtest: same walker, presses only, same report and exit codes. Starts
-## from the dev jump (story/act3/dev/p3_house_jump.tscn) in the entrance hall
+## from the dev jump (the dev book's "halls" story jump, StoryJumper) in the entrance hall
 ## at dusk and plays the canon way (ch12-13): mark the five places on her map
 ## while walking the halls, set the map down on the foyer table at night,
 ## watch the beast come in and follow Tamlin to the infirmary, dress his hand,
@@ -12,7 +12,7 @@
 ## manor_map_drawn and study_mural_seen.
 extends "res://tools/playtest/act1_playtest.gd"
 
-const JUMP_SCENE := "res://story/act3/dev/p3_house_jump.tscn"
+const JUMP_ID := &"halls"
 ## Door-to-door walks in house space (x, z), ground floor.
 const TO_MARK_2 := [Vector2(7, -38)]
 const TO_MARK_3 := [Vector2(7, -55)]
@@ -30,7 +30,7 @@ const TO_STUDY := [Vector2(60, -37.5), Vector2(54.8, -38), Vector2(54.8, -46.5),
 		Vector2(7, -55), Vector2(-1, -59), Vector2(-1.8, -62.5), Vector2(-1.8, -67.5), Vector2(-9, -67.5), Vector2(-9, -66), Vector2(-12, -66), Vector2(-15, -65),
 		Vector2(-21.5, -65), Vector2(-22.8, -68.5)]   # through Tamlin's study to the library mural (L38)
 
-var jump: Node
+var jump: StoryJumper
 var house: Node3D
 var map: HallMap
 var wound: WoundDressing
@@ -38,9 +38,10 @@ var mural: StudyMural
 
 
 func _run() -> void:
-	jump = (load(JUMP_SCENE) as PackedScene).instantiate()
+	jump = StoryJumper.new()
 	add_child(jump)
-	game = jump.get(&"game")
+	jump.open(StoryJumper.table().get_jump(JUMP_ID), false, jump)
+	game = jump.game
 	_load_seconds = Time.get_unix_time_from_system() - _started_at
 	_log("p3 house jump loaded in %.1f s (wall)" % _load_seconds)
 	await _play()

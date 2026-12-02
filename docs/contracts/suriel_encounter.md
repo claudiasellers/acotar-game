@@ -63,7 +63,7 @@ the place is sketched and named, with no celebration (horror beat).
 - `tamlin`: `tears_a_throat`.
 
 ## Dev jump
-`story/act3/dev/p3_jump.tscn`: p3 afternoon in the glade with sinew x2, a
+The dev book (F1, `dev/`), Story page, "Snaring the Suriel": p3 afternoon in the glade with sinew x2, a
 rabbit, salt, 14 wood arrows and an ash arrow. Playtest:
 `tools/playtest/p3_suriel_playtest.tscn` (extends the Act I playtest);
 `--bait=ing_dead_chicken` runs the F21 A/B with the full-blight snare.

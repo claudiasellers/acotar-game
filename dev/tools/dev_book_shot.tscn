@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://dev/tools/dev_book_shot.gd" id="1"]
+
+[node name="DevBookShot" type="Node"]
+script = ExtResource("1")

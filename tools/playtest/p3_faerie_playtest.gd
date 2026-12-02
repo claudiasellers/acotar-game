@@ -1,6 +1,6 @@
 ## Headless ch 17 playthrough (L29), extending the Act I playtest: same walker,
 ## presses only, same report and exit codes. Starts from the dev jump
-## (story/act3/summer/dev/faerie_jump.tscn) at night in the entrance hall.
+## (the dev book's "summer_faerie" story jump, StoryJumper) at night in the entrance hall.
 ##   tools/mq/godot.sh --fixed-fps 60 res://tools/playtest/p3_faerie_playtest.tscn -- --out=/tmp/p3f.json [--scenario=alone]
 ## held (default) passes with beats: spawn, carried_in, shelves, triage, words,
 ##   hand, held. She runs to the infirmary for the honey and willow bark on the
@@ -11,13 +11,13 @@
 ##   (The daytime vigil is in tests/unit/story/test_summer_faerie_triage.gd.)
 extends "res://tools/playtest/act1_playtest.gd"
 
-const JUMP_SCENE := "res://story/act3/summer/dev/faerie_jump.tscn"
+const JUMP_ID := &"summer_faerie"
 ## The stillroom bench, through the service passage (gen_service).
 const STILLROOM := Vector3(73.3, 0.0, -44.5)
 ## The infirmary's bandage shelves (gen_service.gd, larders infirmary_*).
 const SHELVES := [Vector3(66.0, 0.0, -39.4), Vector3(72.0, 0.0, -39.4)]
 
-var jump: Node
+var jump: StoryJumper
 var triage: SummerFaerieTriage
 var scenario: String = "held"
 
@@ -27,9 +27,10 @@ func _run() -> void:
 		if arg.begins_with("--scenario="):
 			scenario = arg.trim_prefix("--scenario=")
 	EventBus.journal_entry_added.connect(func(id: StringName) -> void: _log("journal %s" % id))
-	jump = (load(JUMP_SCENE) as PackedScene).instantiate()
+	jump = StoryJumper.new()
 	add_child(jump)
-	game = jump.get(&"game")
+	jump.open(StoryJumper.table().get_jump(JUMP_ID), false, jump)
+	game = jump.game
 	_load_seconds = Time.get_unix_time_from_system() - _started_at
 	_log("faerie jump loaded in %.1f s (wall), scenario %s" % [_load_seconds, scenario])
 	await _play()

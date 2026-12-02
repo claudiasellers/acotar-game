@@ -1,0 +1,380 @@
+[gd_resource type="Resource" script_class="StoryJumpTable" load_steps=36 format=3]
+
+[ext_resource type="Script" path="res://dev/story/story_jump.gd" id="1_jump"]
+[ext_resource type="Script" path="res://dev/story/story_jump_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="j_opening_hunt"]
+script = ExtResource("1_jump")
+id = &"opening_hunt"
+phase = &"p0_winter"
+title = "The opening hunt in the snow"
+chapter = "Winter"
+region = &"cottage"
+anchor = &"opening_cottage_dawn"
+time_of_day = 0.27
+leaves = PackedStringArray()
+
+[sub_resource type="Resource" id="j_wolf_kill"]
+script = ExtResource("1_jump")
+id = &"wolf_kill"
+phase = &"p0_winter"
+title = "The wolf kill"
+chapter = "Winter"
+region = &"hunting_forest"
+anchor = &"act1_wolf_clearing"
+time_of_day = 0.35
+leaves = PackedStringArray("fact.wolf_spotted", "wolf_killed")
+
+[sub_resource type="Resource" id="j_skin"]
+script = ExtResource("1_jump")
+id = &"skin"
+phase = &"p0_winter"
+title = "Skinning the wolf"
+chapter = "Winter"
+region = &"hunting_forest"
+anchor = &"act1_wolf_clearing"
+time_of_day = 0.4
+leaves = PackedStringArray("fact.wolf_skinned")
+gains = {&"obj_wolf_pelt": 1}
+
+[sub_resource type="Resource" id="j_pelt_sale"]
+script = ExtResource("1_jump")
+id = &"pelt_sale"
+phase = &"p0_winter"
+title = "Selling the pelt at the market"
+chapter = "Winter"
+region = &"village"
+anchor = &"act1_fur_stall"
+time_of_day = 0.5
+leaves = PackedStringArray("pelt_sold", "dlg.d_pelt_sold", "dlg.v_silver")
+sells = PackedStringArray("obj_wolf_pelt")
+
+[sub_resource type="Resource" id="j_evening"]
+script = ExtResource("1_jump")
+id = &"evening"
+phase = &"p1_wolf_and_crossing"
+title = "The cottage evening"
+chapter = "Winter"
+region = &"cottage"
+anchor = &"act1_cottage_door"
+time_of_day = 0.75
+leaves = PackedStringArray("fact.evening.table_laid", "fact.evening.fire_fed", "fact.evening.changed", "fact.evening.sat_down", "fact.evening.supper_eaten", "dlg.c_home_coin", "dlg.c_home_hungry", "dlg.d_wolf_killed", "dlg.d_wolf_skinned", "dlg.d_wolf_wrap", "dlg.f_sorry")
+
+[sub_resource type="Resource" id="j_sleep"]
+script = ExtResource("1_jump")
+id = &"sleep"
+phase = &"p1_wolf_and_crossing"
+title = "Going to bed"
+chapter = "Winter"
+region = &"cottage"
+anchor = &"act1_cottage_interior"
+near = &"BedKeepsake"
+time_of_day = 0.9
+leaves = PackedStringArray("fact.mother_bed_seen", "fact.evening.slept")
+
+[sub_resource type="Resource" id="j_beast_door"]
+script = ExtResource("1_jump")
+id = &"beast_door"
+phase = &"p1_wolf_and_crossing"
+title = "The beast at the cottage door"
+chapter = "The beast and the crossing"
+region = &"cottage"
+anchor = &"act1_cottage_interior"
+near = &"BedKeepsake"
+time_of_day = 0.92
+leaves = PackedStringArray("fact.cottage_door_broken", "beast_claim_accepted")
+
+[sub_resource type="Resource" id="j_ride_north"]
+script = ExtResource("1_jump")
+id = &"ride_north"
+phase = &"p1_wolf_and_crossing"
+title = "Riding north, crossing the Wall"
+chapter = "The beast and the crossing"
+region = &"cottage"
+anchor = &"act1_cottage_door"
+time_of_day = 0.93
+leaves = PackedStringArray("wall_crossed")
+
+[sub_resource type="Resource" id="j_manor_arrival"]
+script = ExtResource("1_jump")
+id = &"manor_arrival"
+phase = &"p2_grounds"
+title = "Arriving at the manor"
+chapter = "The beast and the crossing"
+region = &"manor_estate"
+anchor = &""
+use_spot = true
+spot = Vector2(0.0, 120.0)
+time_of_day = 0.55
+leaves = PackedStringArray("fact.manor_arrived")
+
+[sub_resource type="Resource" id="j_alis_bath"]
+script = ExtResource("1_jump")
+id = &"alis_bath"
+phase = &"p2_grounds"
+title = "Alis's welcome and the bath"
+chapter = "The grounds"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.6
+leaves = PackedStringArray("fact.alis_bathed")
+
+[sub_resource type="Resource" id="j_first_dinner"]
+script = ExtResource("1_jump")
+id = &"first_dinner"
+phase = &"p2_grounds"
+title = "The first dinner"
+chapter = "The grounds"
+region = &"manor_estate"
+anchor = &"manor_dining_table"
+time_of_day = 0.75
+leaves = PackedStringArray("fact.first_dinner_seen", "first_dinner_eaten")
+
+[sub_resource type="Resource" id="j_curtain_trap"]
+script = ExtResource("1_jump")
+id = &"curtain_trap"
+phase = &"p2_grounds"
+title = "Rigging the curtain trap"
+chapter = "The grounds"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.92
+leaves = PackedStringArray("curtain_trap_set", "fact.alis_tripped")
+
+[sub_resource type="Resource" id="j_bogge_hunt"]
+script = ExtResource("1_jump")
+id = &"bogge_hunt"
+phase = &"p2_grounds"
+title = "The Bogge hunt"
+chapter = "The grounds"
+region = &"manor_estate"
+anchor = &"manor_dining_table"
+time_of_day = 0.5
+leaves = PackedStringArray("fact.hunt_invited", "bogge_survived")
+
+[sub_resource type="Resource" id="j_puca"]
+script = ExtResource("1_jump")
+id = &"puca"
+phase = &"p2_grounds"
+title = "The puca at the gate"
+chapter = "The grounds"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.92
+leaves = PackedStringArray("puca_resisted")
+
+[sub_resource type="Resource" id="j_halls"]
+script = ExtResource("1_jump")
+id = &"halls"
+phase = &"p3_house_and_woods"
+title = "Walking the halls at night, mapping the manor"
+chapter = "House and woods"
+region = &"manor_estate"
+anchor = &"hall_mark_1"
+time_of_day = 0.82
+leaves = PackedStringArray("fact.hall_x_1", "fact.hall_x_2", "fact.hall_x_3", "fact.hall_x_4", "fact.hall_x_5", "fact.hall_mark_1", "fact.hall_mark_2", "fact.hall_mark_3", "fact.hall_mark_4", "fact.hall_mark_5", "manor_map_drawn")
+
+[sub_resource type="Resource" id="j_wound"]
+script = ExtResource("1_jump")
+id = &"wound"
+phase = &"p3_house_and_woods"
+title = "The beast in the hall, dressing Tamlin's wound"
+chapter = "House and woods"
+region = &"manor_estate"
+anchor = &"hall_mark_1"
+time_of_day = 0.86
+leaves = PackedStringArray("fact.hall_map_set_down", "fact.tamlin_hand_bound", "fact.tamlin_knows_she_cannot_read", "tamlin_wound_dressed")
+
+[sub_resource type="Resource" id="j_study_mural"]
+script = ExtResource("1_jump")
+id = &"study_mural"
+phase = &"p3_house_and_woods"
+title = "The study mural"
+chapter = "House and woods"
+region = &"manor_estate"
+anchor = &"manor_study_mural"
+time_of_day = 0.45
+leaves = PackedStringArray("fact.mural_studied", "fact.suriel_method_known", "study_mural_seen")
+
+[sub_resource type="Resource" id="j_suriel"]
+script = ExtResource("1_jump")
+id = &"suriel"
+phase = &"p3_house_and_woods"
+title = "Snaring the Suriel"
+chapter = "House and woods"
+region = &"suriel_glade"
+anchor = &"suriel_snare"
+time_of_day = 0.6
+leaves = PackedStringArray("fact.suriel_scouted", "fact.suriel_answered", "suriel_bound")
+kit = {&"ing_sinew": 2, &"ing_rabbit": 1, &"ing_salt": 1, &"arrow_wood": 14, &"arrow_ash": 1}
+
+[sub_resource type="Resource" id="j_naga"]
+script = ExtResource("1_jump")
+id = &"naga"
+phase = &"p3_house_and_woods"
+title = "The naga"
+chapter = "House and woods"
+region = &"suriel_glade"
+anchor = &"suriel_snare"
+time_of_day = 0.65
+leaves = PackedStringArray("fact.naga_escaped", "naga_survived")
+
+[sub_resource type="Resource" id="j_summer_faerie"]
+script = ExtResource("1_jump")
+id = &"summer_faerie"
+phase = &"p3_house_and_woods"
+title = "The wounded Summer faerie"
+chapter = "House and woods"
+region = &"manor_estate"
+anchor = &"manor_window_hide"
+time_of_day = 0.96
+leaves = PackedStringArray("fact.summer_faerie_held", "fact.summer_faerie_farewell", "fact.summer_faerie_buried", "summer_faerie_comforted")
+kit = {&"ing_fire_lily": 1}
+
+[sub_resource type="Resource" id="j_starlight_pool"]
+script = ExtResource("1_jump")
+id = &"starlight_pool"
+phase = &"p4_wider_court"
+title = "The starlight pool"
+chapter = "The wider court"
+region = &"starlight_glen"
+anchor = &"starlight_pool"
+time_of_day = 0.55
+leaves = PackedStringArray("starlight_pool_found")
+
+[sub_resource type="Resource" id="j_painting"]
+script = ExtResource("1_jump")
+id = &"painting"
+phase = &"p4_wider_court"
+title = "The painting studio and the gallery"
+chapter = "The wider court"
+region = &"manor_estate"
+anchor = &"painting_room_easel"
+time_of_day = 0.45
+leaves = PackedStringArray("gallery_opened", "first_painting", "fact.gallery_seen")
+
+[sub_resource type="Resource" id="j_attor"]
+script = ExtResource("1_jump")
+id = &"attor"
+phase = &"p4_wider_court"
+title = "The Attor in the garden"
+chapter = "The wider court"
+region = &"manor_estate"
+anchor = &"attor_hiding_spot"
+time_of_day = 0.5
+leaves = PackedStringArray("attor_evaded")
+
+[sub_resource type="Resource" id="j_calanmai_fires"]
+script = ExtResource("1_jump")
+id = &"calanmai_fires"
+phase = &"p5_calanmai"
+title = "The fire-night order and the rite fires"
+chapter = "Calanmai"
+region = &"manor_estate"
+anchor = &"manor_window_hide"
+time_of_day = 0.78
+leaves = PackedStringArray("fact.calanmai_ordered_inside", "calanmai_attended")
+
+[sub_resource type="Resource" id="j_stranger"]
+script = ExtResource("1_jump")
+id = &"stranger"
+phase = &"p5_calanmai"
+title = "The stranger at the cave"
+chapter = "Calanmai"
+region = &"hill_of_the_rite"
+anchor = &"calanmai_cave_mouth"
+time_of_day = 0.92
+leaves = PackedStringArray("fact.stranger_stepped_away", "stranger_met", "fact.calanmai_carried")
+
+[sub_resource type="Resource" id="j_bite"]
+script = ExtResource("1_jump")
+id = &"bite"
+phase = &"p5_calanmai"
+title = "The bite"
+chapter = "Calanmai"
+region = &"manor_estate"
+anchor = &"manor_window_hide"
+time_of_day = 0.94
+leaves = PackedStringArray("fact.calanmai_rite_explained", "fact.calanmai_supper_eaten", "fact.bite_held_off")
+
+[sub_resource type="Resource" id="j_morning_after"]
+script = ExtResource("1_jump")
+id = &"morning_after"
+phase = &"p5_calanmai"
+title = "The morning after: bruise, vanity, lunch"
+chapter = "Calanmai"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.35
+leaves = PackedStringArray("fact.bruise_shown", "bite_endured")
+
+[sub_resource type="Resource" id="j_roses_gown"]
+script = ExtResource("1_jump")
+id = &"roses_gown"
+phase = &"p5_calanmai"
+title = "White roses and the gown dinner"
+chapter = "Calanmai"
+region = &"manor_estate"
+anchor = &"manor_dining_table"
+time_of_day = 0.7
+leaves = PackedStringArray("fact.white_roses_given", "fact.tamlin_kept_canvas", "paintings_shown")
+gains = {&"obj_white_roses": 1}
+
+[sub_resource type="Resource" id="j_glen_picnic"]
+script = ExtResource("1_jump")
+id = &"glen_picnic"
+phase = &"p6_blight_tightens"
+title = "The glen picnic"
+chapter = "The blight tightens"
+region = &"manor_estate"
+anchor = &"hall_mark_1"
+time_of_day = 0.35
+leaves = PackedStringArray("fact.glen_ride_taken", "fact.glen_picnic_shared", "glamour_lifted", "fact.film_eyes_open_seen", "fact.eyes_open_wonders")
+
+[sub_resource type="Resource" id="j_fountain_head"]
+script = ExtResource("1_jump")
+id = &"fountain_head"
+phase = &"p6_blight_tightens"
+title = "The fountain head"
+chapter = "The blight tightens"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.33
+leaves = PackedStringArray("fact.alis_true_seen", "fact.fountain_head_seen", "fountain_head_found")
+
+[sub_resource type="Resource" id="j_solstice"]
+script = ExtResource("1_jump")
+id = &"solstice"
+phase = &"p6_blight_tightens"
+title = "Solstice: dressing, the garden, the night"
+chapter = "The blight tightens"
+region = &"manor_estate"
+anchor = &"feyre_bedroom_window"
+time_of_day = 0.6
+leaves = PackedStringArray("fact.solstice_dressed", "fact.solstice_sunrise_watched", "solstice_danced")
+
+[sub_resource type="Resource" id="j_farewell_night"]
+script = ExtResource("1_jump")
+id = &"farewell_night"
+phase = &"p6_blight_tightens"
+title = "The farewell night"
+chapter = "The blight tightens"
+region = &"manor_estate"
+anchor = &"manor_dining_table"
+time_of_day = 0.5
+leaves = PackedStringArray("fact.lunch_sat_down", "fact.film_night_court_seen", "rhysand_faced", "fact.travel_dressed")
+
+[sub_resource type="Resource" id="j_carriage"]
+script = ExtResource("1_jump")
+id = &"carriage"
+phase = &"p6_blight_tightens"
+title = "The carriage farewell, sent home"
+chapter = "The blight tightens"
+region = &"manor_estate"
+anchor = &"hall_mark_1"
+time_of_day = 0.3
+leaves = PackedStringArray("fact.carriage_boarded", "sent_home")
+
+[resource]
+script = ExtResource("2_table")
+jumps = Array[ExtResource("1_jump")]([SubResource("j_opening_hunt"), SubResource("j_wolf_kill"), SubResource("j_skin"), SubResource("j_pelt_sale"), SubResource("j_evening"), SubResource("j_sleep"), SubResource("j_beast_door"), SubResource("j_ride_north"), SubResource("j_manor_arrival"), SubResource("j_alis_bath"), SubResource("j_first_dinner"), SubResource("j_curtain_trap"), SubResource("j_bogge_hunt"), SubResource("j_puca"), SubResource("j_halls"), SubResource("j_wound"), SubResource("j_study_mural"), SubResource("j_suriel"), SubResource("j_naga"), SubResource("j_summer_faerie"), SubResource("j_starlight_pool"), SubResource("j_painting"), SubResource("j_attor"), SubResource("j_calanmai_fires"), SubResource("j_stranger"), SubResource("j_bite"), SubResource("j_morning_after"), SubResource("j_roses_gown"), SubResource("j_glen_picnic"), SubResource("j_fountain_head"), SubResource("j_solstice"), SubResource("j_farewell_night"), SubResource("j_carriage")])

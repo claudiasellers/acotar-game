@@ -1,6 +1,6 @@
 ## Headless p3 playthrough of the Suriel and the naga (L26), extending the
 ## Act I playtest: same walker, presses only, same report and exit codes.
-## Starts from the dev jump (story/act3/dev/p3_jump.tscn) in the Suriel's
+## Starts from the dev jump (the dev book's "suriel" story jump, StoryJumper) in the Suriel's
 ## glade and plays the canon way: scout the stream, rig the snare in the
 ## birches, lay the rabbit, hide downwind, go to the Suriel, hear it out,
 ## then fight the naga until Tamlin comes.
@@ -13,9 +13,9 @@
 ## be won.
 extends "res://tools/playtest/act1_playtest.gd"
 
-const JUMP_SCENE := "res://story/act3/dev/p3_jump.tscn"
+const JUMP_ID := &"suriel"
 
-var jump: Node
+var jump: StoryJumper
 var snare: SurielSnare
 var ambush: NagaAmbush
 var journal_seen: int = 0
@@ -29,9 +29,10 @@ func _run() -> void:
 	EventBus.journal_entry_added.connect(func(id: StringName) -> void:
 		journal_seen += 1
 		_log("journal %s" % id))
-	jump = (load(JUMP_SCENE) as PackedScene).instantiate()
+	jump = StoryJumper.new()
 	add_child(jump)
-	game = jump.get(&"game")
+	jump.open(StoryJumper.table().get_jump(JUMP_ID), false, jump)
+	game = jump.game
 	_load_seconds = Time.get_unix_time_from_system() - _started_at
 	_log("p3 jump loaded in %.1f s (wall)" % _load_seconds)
 	await _play()

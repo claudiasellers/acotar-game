@@ -25,6 +25,7 @@ StoryDirector="*res://story/story_director.gd"
 InputSettings="*res://core/input_settings.gd"
 ScreenStack="*res://ui/frame/screen_stack.gd"
 GameSettings="*res://systems/settings/game_settings.gd"
+DevHook="*res://core/dev_hook.gd"
 
 [display]
 

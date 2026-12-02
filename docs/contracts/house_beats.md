@@ -75,6 +75,6 @@ the worktable in the infirmary).
   WoundDressing.
 
 ## Dev jump and playtest
-`story/act3/dev/p3_house_jump.tscn`: the entrance hall at dusk, p3, nothing of
-p3 done. Playtest: `tools/playtest/p3_house_playtest.tscn` (extends the Act I
+The dev book (F1, `dev/`), Story page, "Walking the halls at night": the entrance
+hall at dusk, p3, nothing of p3 done. Playtest: `tools/playtest/p3_house_playtest.tscn` (extends the Act I
 playtest). Unit: `tests/unit/story/test_act3_house.gd`.

@@ -47,7 +47,6 @@ func _ready() -> void:
 	if regions_parent == null:
 		regions_parent = world
 	WorldStreamer.configure_from_tree("res://data/regions", regions_parent)
-	WorldStreamer.region_loaded.connect(_on_region_loaded)
 
 	feyre = FEYRE_SCENE.instantiate()
 	var start := WorldStreamer.get_region(start_region)
@@ -112,22 +111,22 @@ func _begin_continue() -> bool:
 	return true
 
 
+## Stands her at the start anchor as soon as it is in the tree. Some regions
+## (the woods, the house) only make their anchors once their build ends, after
+## region_loaded, so it is looked for every frame until she is placed.
 func _process(delta: float) -> void:
 	if spawned:
 		return
 	_wait += delta
+	if start_anchor != &"":
+		for anchor in get_tree().get_nodes_in_group(&"story_anchor"):
+			if StringName(anchor.get_meta(&"anchor_id", anchor.name)) == start_anchor:
+				_spawn_at(anchor as Node3D)
+				return
 	if _wait >= spawn_timeout:
-		push_warning("Act1Game: no '%s' anchor after %.0f s; starting at the region centre" % [start_anchor, spawn_timeout])
+		if start_anchor != &"":
+			push_warning("Act1Game: no '%s' anchor after %.0f s; starting at the region centre" % [start_anchor, spawn_timeout])
 		_spawn_at(null)
-
-
-func _on_region_loaded(_id: StringName, root: Node3D) -> void:
-	if spawned:
-		return
-	for anchor in get_tree().get_nodes_in_group(&"story_anchor"):
-		if root.is_ancestor_of(anchor) and StringName(anchor.get_meta(&"anchor_id", anchor.name)) == start_anchor:
-			_spawn_at.call_deferred(anchor)
-			return
 
 
 func _spawn_at(anchor: Node3D) -> void:
