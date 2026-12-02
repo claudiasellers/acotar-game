@@ -14,7 +14,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	Engine.time_scale = 1.0
+	TimeScale.reset()
 	GameSettings.pending_load_slot = ""
 	DevCheckpoints.remove("gut_checkpoint")
 
@@ -118,10 +118,13 @@ func test_cheats_are_built_on_first_touch_and_idle_when_off() -> void:
 	assert_false(cheats.flying, "no flying without Feyre")
 
 
-func test_game_speed_and_perf_overlay_switch_off_cleanly() -> void:
-	DevCheats.set_game_speed(4.0)
-	assert_eq(Engine.time_scale, 4.0)
+func test_slow_motion_and_perf_overlay_switch_off_cleanly() -> void:
+	DevCheats.set_game_speed(0.25)
+	assert_almost_eq(Engine.time_scale, 0.25, 0.001, "slow motion through TimeScale")
+	assert_true(TimeScale.is_requested(DevCheats.TIME_ID))
 	DevCheats.set_game_speed(1.0)
+	assert_false(TimeScale.is_requested(DevCheats.TIME_ID), "x1 lets go")
+	assert_eq(Engine.time_scale, 1.0)
 	var cheats := dev.cheats()
 	assert_false(cheats.has_overlay(), "frame stats are off until asked for")
 	cheats.set_overlay(true)
@@ -160,15 +163,15 @@ func _hare() -> Creature:
 
 func test_freeing_cheats_puts_game_speed_back() -> void:
 	var cheats := dev.cheats()
-	DevCheats.set_game_speed(4.0)
+	DevCheats.set_game_speed(0.25)
 	cheats.set_overlay(true)
 	cheats.free()
-	assert_eq(Engine.time_scale, 1.0, "x4 doesn't outlive the cheats")
+	assert_eq(Engine.time_scale, 1.0, "slow motion doesn't outlive the cheats")
 	assert_false(dev.has_cheats())
 
 
 func test_a_jump_puts_game_speed_back_first() -> void:
 	dev.cheats()
-	DevCheats.set_game_speed(4.0)
+	DevCheats.set_game_speed(0.25)
 	dev.jump_to(&"naga", false)
 	assert_eq(Engine.time_scale, 1.0, "reset before the relaunch")

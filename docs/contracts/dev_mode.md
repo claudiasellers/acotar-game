@@ -13,7 +13,7 @@ checkpoints, in one sitting. Debug builds only; none of it ships.
 | `DevFlagsPage` | `dev/book/dev_flags_page.gd` | every flag, searchable; set (a deed by `raise_deed`, a fact by `set_flag`) or clear one: a dev edit, never used by jumps |
 | `DevFeyrePage` | `dev/book/dev_feyre_page.gd` | refill (vitals `rest`, stamina, nerve), fill the quiver, give any item or ingredient, wear any piece (`Gameplay.wardrobe`), whistle the mare (`MountDirector.whistle`) |
 | `DevWorldPage` | `dev/book/dev_world_page.gd` | time forward only (`Clock.advance`) to an hour or the next morning; stop or run the clock |
-| `DevCheatsPage` | `dev/book/dev_cheats_page.gd` | can't be hurt, fly, her speed x1/x2/x4, game speed x0.25 to x4, frame stats |
+| `DevCheatsPage` | `dev/book/dev_cheats_page.gd` | can't be hurt, fly, her speed x1/x2/x4, slow motion x0.25/x0.5/x1, frame stats |
 | `DevCreaturesPage` | `dev/book/dev_creatures_page.gd` | spawn any creature in front of her, clear those within 80 m, freeze them all |
 | `DevCheats` | `dev/cheats/dev_cheats.gd` | the cheat switches, made by `DevMode.cheats()` on first touch |
 | `DevCreatures` | `dev/cheats/dev_creatures.gd` | the creature scenes (read from the creature folders), spawn, near, clear |
@@ -74,13 +74,15 @@ setting, no saved value. Each one works through what play already uses:
   move keys, jump and crouch. Walking again gives both back.
 - **Her speed** scales her `walk_speed`, `run_speed` and `sprint_speed` from
   her own values, and follows a new Feyre after a checkpoint load.
-- **Game speed** is `Engine.time_scale`.
+- **Slow motion** is a `TimeScale` request (`dev_game_speed`); x1 releases
+  it. TimeScale owns the clock and never runs faster than x1, so there is no
+  fast-forward: the World page moves time on instead.
 - **Freeze** disables processing on the `creatures` group and on any creature
   that arrives while frozen; letting go restores exactly those.
 - **Frame stats** is a CanvasLayer that exists only while it's shown.
 
 `DevCheats` runs a physics frame only while can't be hurt, fly or a speed
-other than x1 is on. `DevCheats.release()` puts all of it back (game speed x1, her body and speeds,
+other than x1 is on. `DevCheats.release()` puts all of it back (slow motion released, her body and speeds,
 unfrozen, no overlay) when the node leaves the tree and before any jump,
 checkpoint or restart relaunches. Can't be hurt holds iframes 0.25 s at a time
 through `Vitals.grant_iframes`, so they run out on their own.

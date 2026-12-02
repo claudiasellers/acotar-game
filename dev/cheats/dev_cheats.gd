@@ -1,5 +1,5 @@
 ## Dev cheats: can't be hurt, fly through walls, her speed, game speed and
-## frozen creatures. All of it lives here and nothing in the game reads it:
+## frozen creatures; slow motion through TimeScale. All of it lives here and nothing in the game reads it:
 ## each cheat works through the same calls play uses (Vitals iframes, her own
 ## speed exports, process modes), and only while it is switched on. DevMode
 ## makes this node the first time a cheat is touched, so a session that never
@@ -10,7 +10,9 @@ extends Node
 const FLY_SPEED := 14.0
 const FLY_SPRINT := 4.0
 const SPEEDS := [1.0, 2.0, 4.0]
-const GAME_SPEEDS := [0.25, 0.5, 1.0, 2.0, 4.0]
+## Slow motion only: TimeScale owns the clock and never runs it faster than x1.
+const GAME_SPEEDS := [0.25, 0.5, 1.0]
+const TIME_ID := &"dev_game_speed"
 const SPEED_KEYS := [&"walk_speed", &"run_speed", &"sprint_speed"]
 
 var unhurt: bool = false
@@ -77,8 +79,12 @@ func set_her_speed(scale: float) -> void:
 	_wake()
 
 
+## Asks TimeScale, the clock's one owner; x1 lets go of the request.
 static func set_game_speed(scale: float) -> void:
-	Engine.time_scale = scale
+	if scale >= 1.0:
+		TimeScale.release(TIME_ID)
+	else:
+		TimeScale.request(TIME_ID, scale)
 
 
 func set_frozen(on: bool) -> void:

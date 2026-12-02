@@ -4,7 +4,7 @@
 ## systems: a wolf bite does nothing while she can't be hurt and hurts again
 ## after; flying lifts her through the air with jump held and she stands again
 ## when it's switched off; x2 doubles her run speed and x1 puts it back; game speed sets
-## Engine.time_scale; a spawned wolf stands in front of her, freezes, and is
+## the clock through TimeScale; a spawned wolf stands in front of her, freezes, and is
 ## cleared; every listed creature spawns; the perf overlay shows draw calls and goes away.
 ## Prints DEV_CHEATS ok|fail <why>; exit 0 on ok.
 extends Node
@@ -92,10 +92,10 @@ func _speed() -> String:
 	dev.cheats().set_her_speed(1.0)
 	if not is_equal_approx(feyre.get(&"run_speed"), base):
 		return "x1 didn't put her speed back"
-	DevCheats.set_game_speed(2.0)
-	var fast := Engine.time_scale
+	DevCheats.set_game_speed(0.5)
+	var slow := Engine.time_scale
 	DevCheats.set_game_speed(1.0)
-	if fast != 2.0 or Engine.time_scale != 1.0:
+	if not is_equal_approx(slow, 0.5) or Engine.time_scale != 1.0:
 		return "game speed didn't follow the buttons"
 	notes.append("speed ok")
 	return ""

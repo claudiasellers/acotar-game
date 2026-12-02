@@ -41,7 +41,7 @@ func _build() -> Control:
 		speeds.append(b)
 		sp.add_child(b)
 
-	list.add_child(DevBook.label("Game speed", &"SatchelHeading"))
+	list.add_child(DevBook.label("Slow motion", &"SatchelHeading"))
 	var gs := DevBook.grid(list, DevCheats.GAME_SPEEDS.size())
 	for s in DevCheats.GAME_SPEEDS:
 		var scale: float = s
