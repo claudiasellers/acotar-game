@@ -60,3 +60,44 @@ func test_checkpoint_round_trip() -> void:
 	assert_eq(GameSettings.pending_load_slot, DevCheckpoints.SLOT, "loads through Continue, from its own slot")
 	assert_false(SaveSystem.SLOTS.has(DevCheckpoints.SLOT), "never one of the owner's slots")
 	assert_eq(DevCheckpoints.stage("not_there"), ERR_FILE_NOT_FOUND)
+
+
+func test_book_has_its_six_pages_without_a_game() -> void:
+	dev.toggle_book()
+	var names := dev.book.pages.map(func(p: Control) -> String: return p.name)
+	assert_eq(names, ["Story", "Places", "Checkpoints", "Flags", "Feyre", "World"])
+	dev.toggle_book()
+
+
+func test_world_page_only_moves_time_forward() -> void:
+	assert_almost_eq(DevWorldPage.seconds_until(0.9, 0.27), 0.37 * Clock.DAY_LENGTH_SECONDS, 0.01)
+	assert_almost_eq(DevWorldPage.seconds_until(0.27, 0.5), 0.23 * Clock.DAY_LENGTH_SECONDS, 0.01)
+
+
+func test_every_item_can_be_given() -> void:
+	var rows := DevFeyrePage.item_rows()
+	var ids := {}
+	for r in rows:
+		ids[r.id] = true
+	assert_gt(rows.size(), 100, "every item and ingredient is listed")
+	assert_eq(ids.size(), rows.size(), "each once")
+
+
+func test_flag_edits_go_through_world_state() -> void:
+	var seen: Array[String] = []
+	var on_deed := func(flag: String) -> void: seen.append(flag)
+	EventBus.deed_performed.connect(on_deed)
+	dev.toggle_book()
+	var page := DevFlagsPage.new()
+	page.book = dev.book
+	var built := page._build()
+	page._write("gut_dev_deed", true)
+	page._write("fact.gut_dev_fact", false)
+	assert_true(WorldState.has_flag("gut_dev_deed"))
+	assert_eq(seen, ["gut_dev_deed"], "a deed is raised as a deed, a fact is only set")
+	page._clear("gut_dev_deed")
+	assert_false(WorldState.has_flag("gut_dev_deed"))
+	EventBus.deed_performed.disconnect(on_deed)
+	built.free()
+	WorldState.clear()
+	dev.toggle_book()

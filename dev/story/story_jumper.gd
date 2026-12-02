@@ -4,7 +4,8 @@
 ## The story is written first, onto a fresh one, in the order play writes it:
 ## PhaseManager starts its ladder, then every earlier row's deeds are raised
 ## (the ladder climbs through its own exit conditions; the phase is never set),
-## its facts and heard lines set, its items gained or sold, and the hour set.
+## its facts and heard lines set, its items gained or sold. The hour is set once the game is built (a new
+## game opens at dawn).
 ## Only then is the game scene built, the way a save load builds it: every
 ## node reads the story in its own _ready. Feyre starts at the row's anchor
 ## (Act1Game.start_anchor), beside its `near` node, or on its outdoor spot.
@@ -85,6 +86,8 @@ func open(row: StoryJump, played: bool, host: Node = null) -> void:
 
 
 func _on_game_ready() -> void:
+	# A new game opens at dawn (Act1Game._ready); the scene's own hour wins.
+	Clock.from_dict({"time_of_day": jump.time_of_day, "day": 1})
 	var feyre := game.get(&"feyre") as Node3D
 	if jump.use_spot:
 		var p := Vector3(jump.spot.x, WorldHeight.height_at(jump.spot.x, jump.spot.y) + 1.0, jump.spot.y)

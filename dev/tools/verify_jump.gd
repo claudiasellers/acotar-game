@@ -3,7 +3,8 @@
 ## Writes the story and opens the game exactly as the dev book's relaunch does,
 ## then checks: PhaseManager reached the row's phase on its own, the row's own
 ## flags are unset (just before) or set (just after), Feyre was placed and is
-## standing on ground near her start, and she is still there 3 s later.
+## standing on ground near her start at the row's hour (the clock runs while
+## a far region streams in, so within 0.05 of a day), and is still standing 3 s later.
 ## Prints DEV_JUMP ok|fail <id> <why>; exit 0 on ok.
 extends Node
 
@@ -48,6 +49,8 @@ func _run(row: StoryJump, after: bool) -> void:
 	# (it holds her controls while it does); anything else is a bad landing.
 	if flat > NEAR_METRES and StoryControl.mode == StoryControl.Mode.FULL:
 		return _done(false, row.id, "placed %.1f m from her start %s (at %s)" % [flat, start, feyre.global_position])
+	if absf(Clock.time_of_day - row.time_of_day) > 0.05:
+		return _done(false, row.id, "the hour is %.3f, the row says %.3f" % [Clock.time_of_day, row.time_of_day])
 	var placed_at := feyre.global_position
 	await get_tree().create_timer(3.0).timeout
 	if not feyre.is_on_floor() and absf(feyre.velocity.y) > 1.0:

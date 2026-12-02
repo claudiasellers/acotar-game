@@ -9,7 +9,10 @@ checkpoints, in one sitting. Debug builds only; none of it ships.
 |---|---|---|
 | hook | `core/dev_hook.gd` (autoload `DevHook`, registered with the director's OK under R14) | starts `res://dev/dev_mode.gd` when `OS.is_debug_build()` and the file exists; never preloads, holds nothing |
 | `DevMode` | `dev/dev_mode.gd` | F1 (read as a raw key here: the input map is untouched), relaunching, the run's own `--dev-*` argument |
-| `DevBook` | `dev/book/dev_book.gd` | the screen: a `ScreenStack` screen in the journal theme's variations and button ranks |
+| `DevBook` | `dev/book/dev_book.gd` | the screen: a `ScreenStack` screen in the journal theme's variations and button ranks; pages Story, Places, Checkpoints, Flags, Feyre, World |
+| `DevFlagsPage` | `dev/book/dev_flags_page.gd` | every flag, searchable; set (a deed by `raise_deed`, a fact by `set_flag`) or clear one: a dev edit, never used by jumps |
+| `DevFeyrePage` | `dev/book/dev_feyre_page.gd` | refill (vitals `rest`, stamina, nerve), fill the quiver, give any item or ingredient, wear any piece (`Gameplay.wardrobe`), whistle the mare (`MountDirector.whistle`) |
+| `DevWorldPage` | `dev/book/dev_world_page.gd` | time forward only (`Clock.advance`) to an hour or the next morning; stop or run the clock |
 | `StoryJump`, `StoryJumpTable` | `dev/story/story_jump*.gd`, `dev/story/story_jumps.tres` | one row per key scene, in story order |
 | `StoryJumper` | `dev/story/story_jumper.gd` | writes a jump's story, opens the game, places her |
 | `DevPlaces` | `dev/dev_places.gd` | travel to a region, story spot or whorl stone; the story is untouched |
@@ -34,7 +37,8 @@ the hook loads nothing. The test fails if the preset stops excluding `dev/*`.
    earlier row's `leaves` in order, deeds by `WorldState.raise_deed` (the
    ladder climbs on its own exit conditions; **the phase is never set**), facts
    and heard lines by `set_flag`; `gains` and `sells` on the bag; the row's
-   `kit` (just before only); `Clock` to the row's hour.
+   `kit` (just before only). The row's hour is set once the game is built
+   (Act1Game opens a new game at dawn).
 3. The game scene is built after that, as a load builds it, with
    `Act1Game.start_region` / `start_anchor`. Act1Game finds a start anchor
    whenever its region makes it (the house and woods build theirs late).
@@ -51,3 +55,10 @@ test checks it, nothing sets it. New chapters (p7, p8) add rows at the end.
 `SaveSystem.snapshot()` as JSON. Loading one relaunches with
 `--dev-checkpoint=<name>`, copies it into the `dev_checkpoint` slot and opens
 the game through the title's Continue path (`GameSettings.pending_load_slot`).
+
+## Idle until opened
+
+Tests run as debug builds, so dev mode is present in every GUT run. Until F1
+it only reads its command line in `_ready` and waits in `_input`: no
+`_process`, no WorldState or EventBus listeners. The pages are built when the
+book opens and freed when it closes.

@@ -56,27 +56,28 @@ func _build() -> void:
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
-	var page := PanelContainer.new()
-	page.theme_type_variation = &"LoosePage"
-	page.custom_minimum_size = SIZE
-	center.add_child(page)
+	var paper := PanelContainer.new()
+	paper.theme_type_variation = &"LoosePage"
+	paper.custom_minimum_size = SIZE
+	center.add_child(paper)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override(&"separation", 14)
-	page.add_child(col)
+	paper.add_child(col)
 
 	var head := HBoxContainer.new()
 	col.add_child(head)
-	head.add_child(_label("Dev book", &"MenuTitle"))
-	var now := _label(dev.describe_current() if dev else "", &"SatchelSmall")
+	head.add_child(label("Dev book", &"MenuTitle"))
+	var now := label(dev.describe_current() if dev else "", &"SatchelSmall")
 	now.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	now.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(now)
-	var restart := _button("Restart this scene", &"ActPrimary", func() -> void: dev.restart())
+	var restart := button("Restart this scene", &"ActPrimary", func() -> void: dev.restart())
 	restart.disabled = dev == null or dev.current == ""
 	restart.tooltip_text = "Opens what this run was started as again, from a fresh program."
 	head.add_child(restart)
-	head.add_child(_button("Close  (F1)", &"ActQuiet", close))
+	head.add_child(button("Close  (F1)", &"ActQuiet", close))
 
+	status = label("", &"SatchelSmall")   # pages write to it while they build
 	var strip := HBoxContainer.new()
 	strip.add_theme_constant_override(&"separation", 6)
 	col.add_child(strip)
@@ -84,72 +85,72 @@ func _build() -> void:
 	holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(holder)
 	var group := ButtonGroup.new()
-	for tab_page: Control in [_story_page(), _places_page(), _checkpoints_page()]:
+	for tab_page: Control in [_story_page(), _places_page(), _checkpoints_page(),
+			DevFlagsPage.make(self), DevFeyrePage.make(self), DevWorldPage.make(self)]:
 		var i := pages.size()
 		pages.append(tab_page)
 		holder.add_child(tab_page)
-		var tab := _button(tab_page.name, &"BookTab", func() -> void: show_page(i))
+		var tab := button(tab_page.name, &"BookTab", func() -> void: show_page(i))
 		tab.toggle_mode = true
 		tab.button_group = group
 		tab_buttons.append(tab)
 		strip.add_child(tab)
 	show_page(0)
 
-	status = _label("", &"SatchelSmall")
 	col.add_child(status)
 
 
 func _story_page() -> Control:
-	var list := _page("Story")
-	list.add_child(_label("Opens the real game at the scene, with every deed before it done the way play does it. "
+	var list := page("Story")
+	list.add_child(label("Opens the real game at the scene, with every deed before it done the way play does it. "
 		+ "Each jump starts a fresh program, so nothing from the last scene carries over.", &"SatchelSmall", true))
 	var chapter := ""
 	for row in StoryJumper.table().jumps:
 		if row.chapter != chapter:
 			chapter = row.chapter
-			list.add_child(_label(chapter, &"SatchelHeading"))
+			list.add_child(label(chapter, &"SatchelHeading"))
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 12)
-		var title := _label(row.title, &"SatchelBody")
+		var title := label(row.title, &"SatchelBody")
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(title)
-		line.add_child(_label(String(row.phase), &"SatchelSmall"))
+		line.add_child(label(String(row.phase), &"SatchelSmall"))
 		var id := row.id
-		line.add_child(_button("Just before", &"ActSecondary", func() -> void: _jump(id, false)))
-		line.add_child(_button("Just after", &"ActQuiet", func() -> void: _jump(id, true)))
+		line.add_child(button("Just before", &"ActSecondary", func() -> void: _jump(id, false)))
+		line.add_child(button("Just after", &"ActQuiet", func() -> void: _jump(id, true)))
 		list.add_child(line)
 	return list.get_parent().get_parent()
 
 
 func _places_page() -> Control:
-	var list := _page("Places")
+	var list := page("Places")
 	if DevPlaces.feyre_in(get_tree()) == null:
-		list.add_child(_label("Start a game, or jump to a scene, to travel. Travelling never changes the story.", &"SatchelBody", true))
+		list.add_child(label("Start a game, or jump to a scene, to travel. Travelling never changes the story.", &"SatchelBody", true))
 		return list.get_parent().get_parent()
-	list.add_child(_label("Moves Feyre there and leaves the story exactly as it is.", &"SatchelSmall", true))
-	list.add_child(_label("Story spots", &"SatchelHeading"))
-	var grid := _grid(list)
+	list.add_child(label("Moves Feyre there and leaves the story exactly as it is.", &"SatchelSmall", true))
+	list.add_child(label("Story spots", &"SatchelHeading"))
+	var cells := grid(list)
 	for spot in DevPlaces.spots():
 		var region: StringName = spot.region
 		var anchor: StringName = spot.anchor
-		grid.add_child(_button(_pretty(anchor), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_anchor(region, anchor))))
-	list.add_child(_label("Regions", &"SatchelHeading"))
-	grid = _grid(list)
+		cells.add_child(button(pretty(anchor), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_anchor(region, anchor))))
+	list.add_child(label("Regions", &"SatchelHeading"))
+	cells = grid(list)
 	for r in DevPlaces.regions():
 		var def := r
-		grid.add_child(_button(_pretty(r.id), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_region(def))))
-	list.add_child(_label("Whorl stones", &"SatchelHeading"))
-	grid = _grid(list)
+		cells.add_child(button(pretty(r.id), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_region(def))))
+	list.add_child(label("Whorl stones", &"SatchelHeading"))
+	cells = grid(list)
 	for s in DevPlaces.stones():
 		var def := s
-		grid.add_child(_button(_pretty(s.id), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_stone(def))))
+		cells.add_child(button(pretty(s.id), &"ActSecondary", func() -> void: _travel(func(p: DevPlaces) -> bool: return p.go_to_stone(def))))
 	return list.get_parent().get_parent()
 
 
 func _checkpoints_page() -> Control:
-	var list := _page("Checkpoints")
+	var list := page("Checkpoints")
 	var in_game := DevPlaces.feyre_in(get_tree()) != null
-	list.add_child(_label("Saves the whole game as it stands, in a folder of its own: never in your three save slots. "
+	list.add_child(label("Saves the whole game as it stands, in a folder of its own: never in your three save slots. "
 		+ "Best taken in free play, not mid-scene.", &"SatchelSmall", true))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 12)
@@ -158,7 +159,7 @@ func _checkpoints_page() -> Control:
 	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_name_edit.editable = in_game
 	row.add_child(_name_edit)
-	var save := _button("Save checkpoint", &"ActPrimary", _save_checkpoint)
+	var save := button("Save checkpoint", &"ActPrimary", _save_checkpoint)
 	save.disabled = not in_game
 	row.add_child(save)
 	list.add_child(row)
@@ -174,18 +175,18 @@ func _fill_checkpoints() -> void:
 		child.queue_free()
 	var all := DevCheckpoints.list()
 	if all.is_empty():
-		_checkpoint_list.add_child(_label("No checkpoints yet.", &"SatchelSmall"))
+		_checkpoint_list.add_child(label("No checkpoints yet.", &"SatchelSmall"))
 	for c in all:
 		var line := HBoxContainer.new()
 		line.add_theme_constant_override(&"separation", 12)
-		var name_label := _label(c.name, &"SatchelBody")
+		var name_label := label(c.name, &"SatchelBody")
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		line.add_child(name_label)
-		line.add_child(_label("%s · %s" % [c.phase, Time.get_datetime_string_from_unix_time(c.saved_at, true)], &"SatchelSmall"))
+		line.add_child(label("%s · %s" % [c.phase, Time.get_datetime_string_from_unix_time(c.saved_at, true)], &"SatchelSmall"))
 		var checkpoint: String = c.name
-		line.add_child(_button("Load", &"ActSecondary", func() -> void: dev.load_checkpoint(checkpoint)))
+		line.add_child(button("Load", &"ActSecondary", func() -> void: dev.load_checkpoint(checkpoint)))
 		var sure := _sure_delete == checkpoint
-		line.add_child(_button("Delete it" if sure else "Delete", &"ActDangerSure" if sure else &"ActDanger",
+		line.add_child(button("Delete it" if sure else "Delete", &"ActDangerSure" if sure else &"ActDanger",
 			func() -> void: _delete(checkpoint)))
 		_checkpoint_list.add_child(line)
 
@@ -231,7 +232,7 @@ func _delete(checkpoint: String) -> void:
 # --- parts ------------------------------------------------------------------------
 
 ## A scrolling page for a tab; returns the list to fill.
-func _page(title: String) -> VBoxContainer:
+static func page(title: String) -> VBoxContainer:
 	var scroll := ScrollContainer.new()
 	scroll.name = title
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -245,16 +246,16 @@ func _page(title: String) -> VBoxContainer:
 	return list
 
 
-func _grid(list: VBoxContainer) -> GridContainer:
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override(&"h_separation", 10)
-	grid.add_theme_constant_override(&"v_separation", 8)
-	list.add_child(grid)
-	return grid
+static func grid(list: VBoxContainer, columns: int = 3) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override(&"h_separation", 10)
+	g.add_theme_constant_override(&"v_separation", 8)
+	list.add_child(g)
+	return g
 
 
-func _label(text: String, variation: StringName, wrap: bool = false) -> Label:
+static func label(text: String, variation: StringName, wrap: bool = false) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.theme_type_variation = variation
@@ -263,7 +264,7 @@ func _label(text: String, variation: StringName, wrap: bool = false) -> Label:
 	return l
 
 
-func _button(text: String, variation: StringName, pressed: Callable) -> Button:
+static func button(text: String, variation: StringName, pressed: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.theme_type_variation = variation
@@ -271,5 +272,5 @@ func _button(text: String, variation: StringName, pressed: Callable) -> Button:
 	return b
 
 
-static func _pretty(id: StringName) -> String:
+static func pretty(id: StringName) -> String:
 	return String(id).replace("_", " ").capitalize()

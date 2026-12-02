@@ -1,6 +1,6 @@
 ## Three pictures of the dev book at work (hand-in evidence, needs a window):
 ##   godot --path . res://dev/tools/dev_book_shot.tscn -- --out=<dir> [--jump=<id>]
-## 1 a jump landing, 2 the book's Story page over it, 3 after travelling to a
+## 1 a jump landing, 2 the book's pages over it, 3 after travelling to a
 ## whorl stone from the Places page. Prints DEV_SHOT <file> for each.
 extends Node
 
@@ -38,6 +38,10 @@ func _run() -> void:
 	dev.book.show_page(1)
 	await get_tree().create_timer(0.5, true).timeout
 	await _shot("2b_dev_book_places")
+	for i in [3, 4, 5]:
+		dev.book.show_page(i)
+		await get_tree().create_timer(0.5, true).timeout
+		await _shot("2%s_dev_book_%s" % [["", "", "", "c", "d", "e"][i], String(dev.book.pages[i].name).to_lower()])
 	var stone := DevPlaces.stones()[0]
 	for s in DevPlaces.stones():
 		if s.id == &"heron_stones":
