@@ -1,0 +1,8 @@
+from wider-court-world
+quality look
+shot vale_a res://tools/court/court_terrain_shots.tscn {out} vale_01_climb vale_02_rim vale_03_growing vale_04_door vale_05_nave vale_06_turning vale_07_walk_in vale_08_walk vale_09_ford regions ingame
+shot vale_b res://tools/court/court_terrain_shots.tscn {out} vale_10_pool vale_11_pool_close vale_12_walk_out vale_13_glade vale_14_wood_west vale_15_wood_heart vale_16_wood_east vale_17_over vale_05_nave_dusk vale_08_walk_dusk vale_10_pool_dusk regions ingame
+shot perf_nave res://tools/perf/frame_probe.tscn {out} vale_05_nave regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_nave --perf-csv={out}/perf.csv
+shot perf_walk res://tools/perf/frame_probe.tscn {out} vale_08_walk regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_walk --perf-csv={out}/perf.csv
+shot perf_pool res://tools/perf/frame_probe.tscn {out} vale_10_pool regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_pool --perf-csv={out}/perf.csv
+shot perf_rim res://tools/perf/frame_probe.tscn {out} vale_02_rim regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_rim --perf-csv={out}/perf.csv
