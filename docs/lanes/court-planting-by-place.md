@@ -1006,3 +1006,156 @@ brae 23.1.
 
 Next: the next place (the Western Woods has its oak and elm), on the same
 method: a plan per place and per transition, then the walk.
+
+## Blossom Vale (plan, 2026-12-06; not yet planted)
+
+Owner, 2026-12-01 and 12-06: "the general floral color scheme to be pastel
+with obviously a lot of shades of pinks ... when I say pastel, I don't mean
+that I don't want any darkness or depth ... the color scheme of a cherry
+blossom forest. Even though I don't necessarily want the exact fauna of a
+real-life cherry blossom forest ... add in some light blues. Same with the
+florals. So like a pastel pink and pastel blue theme, but with the added
+color hues and range and tones". Four pictures followed:
+
+1. a wisteria tunnel in evening light over borders of pink and powder-blue
+   spires and cushions of small pink daisies ("yes so like this image");
+2. a blue carpet under dark trunks in dappled light ("a little of this image
+   in some areas, like secret groves of color ground cover");
+3. a blue wash with red, orange, yellow and pink flowers standing out of it
+   ("in some of the groves i want there to be multicolor wildflowers popping
+   out ALONG the wash of ground cover");
+4. a clear jade rock pool with a small cascade, mossy boulders and a pink
+   bough over it ("little water areas that look like this").
+
+Then: "before you start buiding please do research on where to find the
+textures and plugins that you will need to make this beatuiful. we dont need
+to stick to the ones we already have if its incomplete", and, on the findings,
+"ok cool go for it".
+
+### The colour, as rules
+
+The pictures share one structure, and it is what makes pastel read as a
+forest and not as fog:
+
+- **Pink above, blue below.** The canopy is the pinks; the ground in shade is
+  the blues. Blue recedes and reads as cool shadow, pink comes forward in the
+  light, so the two colours make depth by themselves.
+- **Warm light, cool shade.** Sunlit leaf is a warm yellow-green (picture 1's
+  foliage), shaded ground a blue-green. Lilac is the bridge between pink and
+  blue (the wisteria) and is used where one hands over to the other.
+- **Dark anchors.** Trunks and boughs near-black plum, pool rocks dark and
+  mossed, the floor under closed canopy a deep blue-green. At least a sixth of
+  any view is dark. The pale blossom is only ever seen against one of these
+  or against sky.
+- **Shares.** About 60% greens and darks, 25% pinks, 10% blues, 5% accents
+  (cream grass-heads, butter flower hearts). Hot colours (coral, poppy red,
+  marigold) exist in one grove only.
+- **The pinks run a range**, never one pink: blush (near white), sakura,
+  rose, and a little raspberry in the deepest blossom on the south bank. The
+  blues: powder, forget-me-not, periwinkle.
+
+### The land it is drawn on (measured, `CourtHeight`)
+
+A shelf 16 to 29 m up on the north side, the Thornwater in a trench across
+the middle at about 0 m, a low south bank at 4 to 7 m. `vale_lane` climbs the
+bare west rim from 5 m to 29 m and comes over it between two knolls (the gate,
+715, 694), runs east-south-east 200 m through the Blossom Cathedral (900, 750)
+and down to the cider mill (1000, 880). `glade_track` leaves it at (900, 780)
+and runs 280 m north-east to the glamour glade (1150, 660), the story's.
+`vale_stream` runs south from the shelf's top to the river, 29 m of fall, 12
+of them in the last 50 m at the bluff. Knolls: the bee tower's (758, 810),
+one east of the pond (1254, 830), a 51 m one in the north-east (1478, 670), a
+bluff knoll in the south-west (602, 978); small ones on the south bank,
+orchard knoll (1310, 1294) among them. Nothing leads to the south bank but
+the weir's stepping stones (1350, 1140). The Vale carries 3153 trees now, 37
+a hectare, planted by rule as an orchard, and draws 540 of its 1500 batches.
+
+**A fault found while measuring:** the stream's first 90 m hangs in the air.
+Its head (1010, 590) is on ground at 13.5 m that falls north out of the vale,
+and its water is held at 28.9 m: up to 15 m over its own bed. The plan moves
+the head to where the land tops (about 1006, 682) and makes it the Spring
+Pool.
+
+### The places
+
+| # | Place | Feeling | First sight | Planted with | Its own thing |
+|---|---|---|---|---|---|
+| 1 | The Rim (715, 694) | the gasp | the whole vale at once, a pink sea, the bee tower, the Mother Tree far off | almost nothing: bare turf, two slim blush saplings on the knolls' shoulders | the one place you see it all |
+| 2 | The Blossom Cathedral (lane, 760 to 912) | awe, hush | a dark colonnade under a pink ceiling | giant cherries in two rows 9 m off the lane, trunks near-black, crowns meeting 20 m up; petals falling and lying; blue at the trunks' feet | the only vaulted ceiling |
+| 3 | The Wisteria Walk (glade track, 280 m) | delight, being wrapped | lilac hanging over the track, lit from behind | boughs arched over the track with hanging lilac-blue flower; either side a border of pink and powder-blue spires, cushions of pink daisies, cream grass-heads (picture 1) | the tunnel |
+| 4 | The Glamour Glade (1150, 660) | brightness after the tunnel | a round lawn in sun | the borders fan out round the lawn; the lawn itself stays open (the story's) | the walk's end |
+| 5 | The Spring Pool (about 1006, 682) | discovery, stillness | water seen through a gap, jade | a rock pool with a small cascade, mossed boulders, a pink bough over it, fern and rose-pink shrubs (picture 4) | the clearest water in the court |
+| 6 | The Stream Steps (to the mill) | being led by sound | the next little fall | three step pools where the stream drops (it has the fall for them), each its own: one under a bough, one in ferns, one open | water beside you all the way down |
+| 7 | The Cider Mill and its pond (1000, 880) | home, drowsiness | straight rows | the old orchard in rows, apple blossom white touched pink, mown under; the pond with lilies | the only straight lines in the Vale |
+| 8 | The Mill Fall (bluff, 990, 930) | a small thunder | white water from below | the stream's last 8 m over the bluff into the river; ferns, dark wet rock | the Vale's one real waterfall |
+| 9 | The Bee Meadow (758, 810) | warmth, hum | the tower on its knoll in open sun | no trees: a pastel wildflower meadow, pink and blue and white, the ruined tower | the only big sky on the shelf; it is what makes the wood feel deep |
+| 10 | The Blue Hollow (east, by 1254, 830) | secrecy, cool | blue between dark trunks | the tallest, darkest trunks, far apart; one unbroken blue carpet; shafts of light (picture 2) | pure blue, nothing else |
+| 11 | The Painted Grove (north-east, about 1390, 720) | surprise, joy | red in the blue | the blue wash with coral, poppy red, gold and pink standing out of it (picture 3) | the only hot colours in the Vale |
+| 12 | The Rose Hollow (west shelf, about 630, 860) | tenderness | pink underfoot, blue overhead | the scheme turned over: a pink cushion carpet under pale-blue blossom trees | the one place the canopy is blue |
+| 13 | The Thornwater and the Weir (1350, 1140) | brightness, movement | petals riding the river | blossom boughs over the water, blue flags at the edge, petal rafts on the current; stepping stones and the footbridge, a clear pebbled pool below | the petals on the water |
+| 14 | The Old Orchard, south bank | age, forgetting | deeper colour, longer grass | older, lower, wilder trees in rose and raspberry; a long-grass meadow at its heart (south meadow) | the deepest pinks |
+| 15 | The Mother Tree (orchard knoll, 1310, 1294) | arrival | seen from the Rim, 850 m off | one giant weeping blossom tree, pink at the crown shading to blue at its hanging tips; every flower of the Vale in a ring beneath | the tree the whole Vale points to (a new landmark: the owner's to grant) |
+
+### The hand-overs
+
+| | From, to | How it hands over |
+|---|---|---|
+| A | The court to the Rim | a bare climb; petals blow over the rim and lie on the lane before a single tree shows |
+| B | Rim to Cathedral | going down, the blossom trees grow: saplings, then full trees, then the giants; the light dims as the ceiling closes |
+| C | Cathedral to Wisteria Walk | at the fork one white tree; the ceiling turns from pink to lilac to blue-lilac; the lane to the mill stays pink |
+| D | Walk to Spring Pool | where the track crosses the stream, a gap in the border on the upstream side and blue along the water; you hear it first |
+| E | Walk to Glamour Glade | the tunnel opens into sun and the borders part round the lawn |
+| F | Cathedral to Mill | giants give way to orchard rows: wild to tended, petals to mown grass |
+| G | Mill to Stream Steps to Mill Fall | the stream beside you, each step louder, then the edge |
+| H | Mill to Bee Meadow | the rows end at a rail fence; open sun |
+| I | Shelf to Blue Hollow | east of the pond the trunks darken and stand further apart; the ground goes pink, lilac, blue |
+| J | Glade to Painted Grove | one red poppy every twenty steps along a line you only notice the second time |
+| K | Lane to Rose Hollow | blue petals on the lane under the rim, where nothing blue grows overhead |
+| L | River to Weir to south bank | stepping stones; on the far side the blossom deepens |
+| M | South bank to Mother Tree | the long-grass meadow opens and she stands alone on her knoll |
+| N | The rims | blossom thins and pales into the neighbours' green over 100 m; the high east rim keeps dark trees, the backdrop the pink is seen against |
+
+### What was found to build it with (research, 2026-12-06)
+
+Fetched to a scratch folder, none of it in the repo yet:
+
+- **Water:** binbun3d's Godot water shader (itch.io, CC0, 4.9 kB). It finds
+  the bed's world position from the depth buffer and lays moving ripples of
+  light on it. That idea goes into `court_water.gdshader` as a pool look (our
+  shader keeps night, blight and the Starlight Pool); it ships no ripple
+  image, so ours is made.
+- **Surfaces:** Poly Haven (CC0), 1k: `mossy_rock` (boulders), `moss_wood`
+  (moss), `river_small_rocks` (pool beds), `sakura_bark` (trunks, darkened),
+  `lichen_rock`; and models `rock_moss_set_01`, `rock_moss_set_02`,
+  `periwinkle_plant`. Its forest floors are pine needle and autumn leaf: no
+  use here. ambientCG was not reachable.
+- **Models:** Quaternius Stylized Nature MegaKit, free tier (CC0, 68 of 116
+  models): three mossed rocks, pebbles, path stones, a flowering bush, ferns,
+  petals, painted flower, bark and leaf sheets. A close match in style. The
+  $9.99 tier adds the other 48 models (not seen).
+- **Not used:** scatter add-ons (hand-painting tools, several reported broken
+  on Godot 4.6 and later; the court plants by code), flat low-poly kits,
+  paid wisteria models. Dappled light and shafts are the engine's own.
+
+To make ourselves, in the palette: the cathedral cherry, vale cherries in
+three pinks, a white tree, a blue-blossom tree, a dark-leaved tree for depth,
+wisteria arches, apple and plum, the Mother Tree, blossom shrubs
+(`tools/blender/estate_tree.py`); a forget-me-not carpet, pink daisy cushions,
+blue and pink spires, cream grass-heads, poppies and the other pops
+(`tools/grove`); the pool look, boulders, cascades; a darker woodland floor
+with fallen petals; blue butterflies.
+
+Land changes it needs (the owner cleared land changes, 2026-11-16; each means
+the 14 minute terrain bake): the stream's head moved and the Spring Pool, the
+three step pools, the pool below the weir, a basin for the Blue Hollow if it
+wants water.
+
+### Order, and how it is shown
+
+1. The main walk: 1 to 5 with A to E (the Rim, the Cathedral, the Wisteria
+   Walk, the Glade, the Spring Pool).
+2. The mill side: 6 to 9 with F to H.
+3. The groves: 10 to 12 with I to K.
+4. The river and the south bank: 13 to 15 with L to N.
+
+Each is shown as a walk of finished, layered places, as the glen was.
