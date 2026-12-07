@@ -1,0 +1,14 @@
+status fail
+request VALE-1
+commit ebc5d09acfa5eacb809b260e56694f7bbecf4e86
+machine Claudias-Mac-mini
+godot 4.7.2.stable.official.ed1daf0bf
+quality look
+size 1920x1080
+renderer project default
+prep ok 881s: import 14s, generated content 867s (levels.sh)
+note focus guard: handed focus back 5x, render held it 2624 ms
+shot vale_a timeout exit=124 308s files=3
+note focus guard: handed focus back 4x, render held it 2216 ms
+shot vale_b timeout exit=124 307s files=4
+answered 2026-12-07T20:05:57Z after 1502s

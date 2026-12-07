@@ -1,0 +1,4 @@
+from wider-court-world
+quality look
+shot vale_a res://tools/court/court_terrain_shots.tscn {out} vale_01_climb vale_02_rim vale_03_growing vale_04_door vale_05_nave vale_06_turning vale_07_walk_in vale_08_walk vale_09_ford regions ingame
+shot vale_b res://tools/court/court_terrain_shots.tscn {out} vale_10_pool vale_11_pool_close vale_12_walk_out vale_13_glade vale_14_wood_west vale_15_wood_heart vale_16_wood_east vale_17_over regions ingame
