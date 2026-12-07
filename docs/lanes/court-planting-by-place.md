@@ -1332,11 +1332,12 @@ down a border. What changed, and the rule each now follows:
   level, thick in the heart and thin at the edge, in four patch sizes. Blue
   pools and runs out in tongues between the trunks; the next stretch is bare.
 - **Borders are beds** (`CourtValeWalk.beds`): spires, cushion, mixed, green,
-  breath, each its own length and depth.
+  breath, each its own length and depth. *(Replaced the same day: see
+  Rhythm, below.)*
 - **Only the Cathedral's columns are set out.** Its aisles and walls are the
   wood's again; the Growing Wood is thrown down, not ranked; the wisteria
   stand on and back, one in ten missing; the pool's boulders are three heaps
-  with bank between.
+  with bank between. *(The Cathedral and the walk were re-set: see Rhythm.)*
 
 What it cost: 2,775 trees (32.7 a hectare, densest hectare 73) and 1,371
 estimated draws against the 1,500 bar, after stepping the wood's trees at the
@@ -1344,6 +1345,85 @@ court's usual 80 m and its floor flowers at 40 and 64 m. The mill side will
 need draws found for it (the estimate is taken from the Cathedral, which sees
 the mill and the meadow). Laying the vale takes about six seconds on a worker
 thread, twice what it did: the swathes ask the fields at every patch.
+
+### Rhythm (2026-12-07, after the variety pass)
+
+The owner, of the Wisteria Walk as the variety pass left it: "this looks
+messy". And of setting it out evenly instead: "no even rhythm is bad! its
+not 'nature' think of it more like fractal rhythm".
+
+The variety pass had been right for the wild wood and wrong for the composed
+places: in the walk every tree was moved, leant, shaped and sized by its own
+throw of the dice, the two sides were out of step on purpose, and each
+border was a string of random beds, a quarter of them empty. That is noise at
+one scale. A beat is order at one scale. What grows has order at every scale,
+and its changes have causes. So the composed places are now set out by three
+rules, and dice are left only the last few centimetres:
+
+1. **Marks come as a branch divides** (`CourtValePlanting.rhythm`). A stretch
+   is cut near its golden section, each part again, and again, until no part
+   is longer than a grain. The gaps come as a family (0.38 to 1 of the
+   grain), a long one beside a short one, and the same figure is there at
+   every scale. Every mark knows its depth: the first cut is the great beat.
+2. **What stands at a mark goes by its depth and by its neighbours**, not by
+   a throw: the great marks are the great trees; a tree by a window is
+   bigger and leans to the light; a border is deep where the sun reaches it.
+3. **Colour is drifts within drifts**: a field with three octaves, so a great
+   drift has lesser ones along its border and clumps of the other colour
+   inside it, and it lies across both sides of a way.
+
+**The Wisteria Walk.** Two tunnels with the ford's light between them. Each
+is cut into phrases (30 m or less). At a phrase's first cut the roof opens on
+both sides, a window 10 m between trunks; at its second cuts it opens on one
+side, turn about, and one tree stands alone across from the opening; at the
+cuts below, a pair stands face to face. Between those marks each side keeps
+its own time (trees 2.9 to 7.5 m apart), so the sides answer each other at
+the great beats and not at the small ones. A tree's size and lean follow the
+light: 1.24 at a window's edge and leaning into it, 0.84 and straight sixteen
+metres in. Its shape follows what it is (a pair's is the arch, a window's the
+low reaching one, the rest tall and now and then twin). Colour runs pink at
+the fork, lilac, blue at the water, lilac to the glade, each taking over the
+way a drift ends. Toward the glade the walk loses its smallest marks first.
+
+**Its borders** (`CourtValeWalk.drifts`) are one thing the whole length, with
+an order front to back: a ribbon of pink daisy cushions that never breaks,
+then spires short to tall, then long grass. Depth follows the roof: 2.8 m
+under closed boughs (with fern among fewer, lower spires), 6.2 m in a
+window's light, a lesser swell wherever two trees stand wide. Colour is the
+drift field, leaning pink at the fork and blue at the water as overhead; the
+drifts cross the track, so both sides are one border. Behind a window, in
+its light: a family of blue mounds (one great, the rest lesser the further
+from it, one of rose at a whole window) and, through a whole window, a
+weeping lilac cherry set back.
+
+**The Cathedral.** A pair of columns faces across the lane at every mark of
+the nave's rhythm (bays 6.7 to 17.5 m): a wide bay, then piers standing
+close. A column's size, its build and how far back it stands go by its
+depth. The aisles are the same figure an octave down: every bay is cut again
+and what stands there goes by the bay (a nave tree of the second size behind
+a wide bay, a wide old cherry or a weeper behind a middling one, nothing
+behind close piers). The walls are an octave down again: blossom behind the
+wide bays, so they glow, and the dark tree behind the close piers, so the
+dark comes in twos and threes where the columns crowd. Blue pools in the
+wide bays, where the light comes down.
+
+**The Glamour Glade's ring** uses the same border and the same rhythm round
+the lawn: a wide old cherry at the ring's first mark, weepers at the next
+two, leaners and young ones below, the border narrow in their shade and deep
+between them, mound families at its back.
+
+**Two things found on the way.**
+
+- *Every composed place has its own dice now* (`CourtValePlanting.dice`):
+  they shared one stream, so changing one place rearranged every place after
+  it and the whole wood. This change does that once more, for the last time.
+- *The land counted 60 m of the glade track as water.* Ground under a lake's
+  level was water wherever it lay within 43 m of the lake; the Spring Pool
+  sits on a slope, so the dry track below it counted, and no tree could stand
+  there (`CourtLandHabitats._water_form`). For a pool on a slope
+  (`ON_A_SLOPE`: the Spring Pool) it is water now only inside the pool's own
+  bowl, 1.6 of its radius, where its level was measured. No other lake is
+  touched, so no other region's planting moves.
 
 ### Built: the mill side (2026-12-07; `CourtValeMill`)
 

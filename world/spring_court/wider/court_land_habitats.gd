@@ -32,6 +32,8 @@ const VALLEY_DROP := 7.0
 const VALLEY_SLOPE := 9.0
 ## Bands from the water's or the path's edge (m).
 const SHORE_BAND := 14.0
+## Lakes that stand on a slope, with dry ground lower than their water close by (see _water_form).
+const ON_A_SLOPE: Array[StringName] = [&"spring_pool"]
 const RIVER_BAND := 18.0
 const BROOK_BAND := 8.0
 const VERGE_BAND := 6.0
@@ -254,7 +256,11 @@ static func _water_form(x: float, z: float, h: float) -> int:
 		var r: float = l["radius"]
 		if d > r + SHORE_BAND + 20.0:
 			continue
-		if h < float(l["level"]) + 0.15:
+		# (under a lake's level is under the lake. But a pool on a slope has dry ground below its
+		# level downhill of it, and that is not water: Blossom Vale's Spring Pool had 60 m of the
+		# glade track counted as water, so nothing could stand on it. For such a pool only its own
+		# bowl counts: 1.6 of its radius, where CourtHeight._lake_level measured its level.)
+		if h < float(l["level"]) + 0.15 and (d < r * 1.6 + 2.0 or not ON_A_SLOPE.has(l["id"])):
 			return Form.WATER
 		shore = shore or d < r + SHORE_BAND
 	var river := MacroHeight.distance_to_river(x, z) - MacroHeight.RIVER_HALF_WIDTH

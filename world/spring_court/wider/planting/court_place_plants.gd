@@ -15,9 +15,10 @@ extends RefCounted
 const GLADE := "res://world/spring_court/wider/assets/flora/glade/%s.glb"
 const FAR := "res://world/spring_court/wider/assets/trees/far/tree_%s_%s_far.glb"
 const LETTERS := "abcdefgh"
-## Flowers take a little of the woods' rim light; grass and the far cushions
+## Flowers take a little of the woods' rim light; grass, ferns and the far cushions
 ## none (a blade seen along the ground is all rim, and the rim is warm cream:
-## a floor of straw). Nothing here twinkles: the twinkle lights a whole 14 cm
+## a floor of straw; and a fern's fronds are held flat to the sky, so from a
+## standing eye they were all rim too: on the Mac the Mill Fall's ferns were khaki). Nothing here twinkles: the twinkle lights a whole 14 cm
 ## cell, a white shard on a blade or a bell at your feet.
 const FLOWER_RIM := 0.12
 const GLADE_PLANTS := [
@@ -148,7 +149,7 @@ static func glade(plant: String) -> Mesh:
 	if not _meshes.has(plant):
 		var found := _first_mesh(GLADE % plant)
 		if found != null:
-			found.surface_set_material(0, _look(0.0 if plant.begins_with("grass") or plant.begins_with("petals") or plant.begins_with("boulder") or plant.ends_with("_far") else FLOWER_RIM))
+			found.surface_set_material(0, _look(0.0 if plant.begins_with("grass") or plant.begins_with("fern") or plant.begins_with("petals") or plant.begins_with("boulder") or plant.ends_with("_far") else FLOWER_RIM))
 			# (one material for all the grass and cushions, one for all the flowers: they batch)
 		_meshes[plant] = found
 	var m: Mesh = _meshes[plant]
