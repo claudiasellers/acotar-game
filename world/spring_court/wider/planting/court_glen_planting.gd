@@ -101,8 +101,8 @@ const FLOWER_FAR := 220.0
 ## above fall near where they say.
 const FINE_CHUNK := 24.0
 ## A wood's floor flowers (Plan.flower, floor): near, then the mid form, and nothing past it.
-const FLOOR_NEAR := 45.0
-const FLOOR_MID := 85.0
+const FLOOR_NEAR := 40.0
+const FLOOR_MID := 64.0
 ## Flower patches tried per m2 of a trunk's shade.
 const SHADE_TRIES := 2.1
 
@@ -198,10 +198,11 @@ class Plan:
 				l.impostor_distance = TREE_FAR
 		l.add(at, yaw, size)
 		if near > 0.0:
-			# its far form, one layer for all the species' builds, by the big chunk
-			var f := _layer(StringName("place_far_%s" % species))
+			# its far form: one layer for all the builds that share an outline, by the big chunk
+			var fb := CourtGreatTrees.far_build(species, b)
+			var f := _layer(StringName("place_far_%s_%s" % [species, CourtPlacePlants.LETTERS[fb]]))
 			if f.mesh == null:
-				f.mesh = CourtPlacePlants.tree_far(species, 0)
+				f.mesh = CourtPlacePlants.tree_far(species, fb)
 				f.draw_distance = CourtGreatTrees.far_of(species)
 				f.cast_shadow = false
 				f.tags = PackedStringArray(["tree", "mid", "place"] if counted else ["mid", "place"])

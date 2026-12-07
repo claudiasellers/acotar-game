@@ -1307,3 +1307,41 @@ game (the stones and flowers here are our own builds, in the game's own
 shading); the floor under closed canopy is still the turf's green (the
 terrain's own colour is a bake). The mill side, the groves, the river and the
 south bank are the fabric's until their own turn.
+
+### Variety (2026-12-07, the same day)
+
+The owner, on the first pictures: "Could we vary tree shapes and flower
+patches so it doesn't looks like we just dumped a bunch of assets in an area".
+The wood had one cherry in three near-identical builds at one spacing, and its
+flowers were the same patch in a ring round trunk after trunk, or one even mix
+down a border. What changed, and the rule each now follows:
+
+- **Trees are families of shapes.** `estate_tree.py` recipes may carry
+  `forms`: build a wears the first, b the second. The vale cherry has eight
+  (umbrella, tall, wide, twin, leaning, weeping, old, young), the nave cherry
+  four, the holm three, the wisteria four; every pink wears all eight, because
+  a colour is a species that names the cherry as its model.
+- **A drift is a stand with a history** (`CourtValePlanting.STANDS`): the
+  common wood, an old grove with its young coming up, a young stand all of an
+  age, a weeping stand, open-grown parasols. The stand sets which shapes grow,
+  how close and how big; a clump field loosens the spacing; a tree at a
+  glade's edge leans toward it or spreads; old trees have seedlings; glade
+  edges have bushes.
+- **Flowers lie in swathes, not rings** (`Fields`, `_spread`): each flower
+  has a smooth field over the ground and grows where the field stands over a
+  level, thick in the heart and thin at the edge, in four patch sizes. Blue
+  pools and runs out in tongues between the trunks; the next stretch is bare.
+- **Borders are beds** (`CourtValeWalk.beds`): spires, cushion, mixed, green,
+  breath, each its own length and depth.
+- **Only the Cathedral's columns are set out.** Its aisles and walls are the
+  wood's again; the Growing Wood is thrown down, not ranked; the wisteria
+  stand on and back, one in ten missing; the pool's boulders are three heaps
+  with bank between.
+
+What it cost: 2,775 trees (32.7 a hectare, densest hectare 73) and 1,371
+estimated draws against the 1,500 bar, after stepping the wood's trees at the
+court's usual 80 m and its floor flowers at 40 and 64 m. The mill side will
+need draws found for it (the estimate is taken from the Cathedral, which sees
+the mill and the meadow). Laying the vale takes about six seconds on a worker
+thread, twice what it did: the swathes ask the fields at every patch.
+

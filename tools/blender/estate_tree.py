@@ -65,7 +65,9 @@ UP = Vector((0, 0, 1))
 #   top (the leader's last reach, 0.13), top_cloud (x cloud, 1.15),
 #   weep (the willow: fronds instead of leaf clouds, see its recipe), fruit (pears per cloud),
 #   far_thin (a wood's tree: a lighter far form, see far_form), hang (a weeping tree whose
-#   strands are racemes of a length, not a curtain to the ground: see curtain)
+#   strands are racemes of a length, not a curtain to the ground: see curtain),
+#   forms (a family of shapes under one species: a list of recipes laid over this one, build a
+#   the first, b the second ...; the planting picks a build for where the tree stands)
 #   The court's trees also differ in how they are built, not only in their numbers
 #   (owner, 2026-11-16: "vary the tree design a little more they are looking very
 #   derivative of each other"):
@@ -221,7 +223,31 @@ RECIPES = {
         trunk=0.021, clear=0.36, lean=0.035, flare=1.9, limb=0.6,
         whorls=[(0.36, 4, 0.44, 36, 6, 1), (0.52, 3, 0.3, 52, 24, 0)],
         leader=0.64, top=0.1, top_cloud=1.2, kink=20, cloud=0.2, flat=0.56, card=0.17, cover=1.5, rim=0.18,
-        along=0.82, wood=0.13, budget=3600, far_thin=True, sink=0.02,
+        along=0.82, wood=0.13, budget=4200, far_thin=True, sink=0.02,
+        # A wood of one shape is an orchard (owner, 2026-12-07: "vary tree shapes ... so it doesn't look
+        # like we just dumped a bunch of assets"). Eight shapes, a to h, and CourtValePlanting gives each
+        # where it would grow: (a) the umbrella above; (b) upright, a tall narrow vase, grown in a crowd;
+        # (c) wide and low, long level boughs, grown in the open; (d) twin: two great limbs from near the
+        # ground; (e) leaning, its crown thrown to one side (it leans along +X: the planting turns it
+        # toward the light); (f) weeping, boughs that arch over and hang; (g) old: a thick short bole, a
+        # broken crown in a few separate masses; (h) young: slim, its boughs still going up.
+        forms=[
+            {},
+            dict(trunk=0.019, clear=0.44, whorls=[(0.44, 4, 0.27, 60, 34, 1), (0.6, 3, 0.2, 66, 46, 0)], leader=0.8, top_cloud=1.0,
+                 cloud=0.165, flat=0.8, card=0.15, lean=0.02, kink=14),
+            dict(trunk=0.026, clear=0.3, whorls=[(0.3, 4, 0.6, 22, 0, 1), (0.42, 3, 0.42, 38, 10, 1)], leader=0.52, top_cloud=1.3,
+                 cloud=0.2, flat=0.46, card=0.18, cover=1.35, limb=0.66, kink=24, wood=0.1),
+            dict(trunk=0.024, clear=0.13, whorls=[(0.13, 2, 0.52, 74, 52, 2), (0.36, 2, 0.34, 40, 16, 1)], leader=0.5, top_cloud=1.1,
+                 cloud=0.2, flat=0.6, limb=0.8, kink=24, lean=0.05),
+            dict(trunk=0.022, clear=0.34, lean=0.2, lean_az=0.0, sweep=0.7, whorls=[(0.34, 3, 0.46, 34, 4, 1), (0.5, 3, 0.34, 48, 18, 1)],
+                 leader=0.62, kink=28, cloud=0.19),
+            dict(trunk=0.023, clear=0.46, whorls=[(0.46, 4, 0.46, 46, -34, 1), (0.62, 3, 0.36, 54, -28, 0)], leader=0.74, top_cloud=1.0,
+                 cloud=0.165, flat=0.75, card=0.15, cover=1.45, limb=0.5, limb_tip=0.22, limb_segs=5, along=0.75, kink=16, wood=0.085),
+            dict(trunk=0.036, clear=0.27, lean=0.09, whorls=[(0.27, 3, 0.52, 30, 12, 2), (0.47, 2, 0.36, 50, 22, 1)], leader=0.6,
+                 top_cloud=0.9, cloud=0.17, flat=0.6, cover=1.5, rim=0.22, kink=34, limb=0.75, wood=0.15, flare=2.4),
+            dict(trunk=0.015, clear=0.3, whorls=[(0.3, 3, 0.24, 56, 40, 0), (0.48, 3, 0.19, 60, 50, 0), (0.64, 2, 0.13, 64, 56, 0)],
+                 leader=0.84, top_cloud=0.9, cloud=0.15, flat=0.85, card=0.14, cover=1.3, lean=0.05, kink=12),
+        ],
     ),
     # The nave cherry: the Blossom Cathedral's. A pillar: a tall clean dark bole,
     # and at ten metres it divides into ribs that climb and lean out over the
@@ -232,6 +258,15 @@ RECIPES = {
         whorls=[(0.5, 5, 0.44, 64, 26, 1), (0.63, 3, 0.3, 70, 40, 1)],
         leader=0.74, top=0.1, top_cloud=1.1, kink=12, cloud=0.14, flat=0.55, card=0.1, cover=1.8, rim=0.24,
         along=0.85, wood=0.2, budget=7500, sink=0.015,
+        # four columns that are not one column four times: it divides higher or lower, into more ribs
+        # or fewer, one with a great low limb, one a little bowed
+        forms=[
+            {},
+            dict(clear=0.56, whorls=[(0.56, 4, 0.42, 60, 22, 1), (0.68, 3, 0.26, 70, 44, 1)], leader=0.78, trunk=0.027),
+            dict(clear=0.43, whorls=[(0.43, 2, 0.5, 58, 30, 2), (0.56, 4, 0.38, 62, 28, 1), (0.68, 2, 0.24, 72, 46, 0)], leader=0.76,
+                 trunk=0.034, kink=18),
+            dict(clear=0.5, lean=0.05, whorls=[(0.5, 4, 0.46, 56, 18, 1), (0.6, 3, 0.36, 66, 34, 1)], leader=0.7, top_cloud=1.3, kink=20),
+        ],
     ),
     # The holm: the vale's dark tree, one in eight, so the pinks have something
     # to be pale against. A tall close dome, leaved low, deep blue-green.
@@ -239,7 +274,15 @@ RECIPES = {
         trunk=0.026, clear=0.2, lean=0.015, flare=1.8,
         whorls=[(0.2, 4, 0.3, 28, 44, 1), (0.4, 3, 0.26, 44, 58, 0), (0.58, 3, 0.17, 56, 70, 0)],
         leader=0.78, top=0.1, top_cloud=1.1, kink=14, cloud=0.19, flat=0.9, card=0.16, cover=1.5, rim=0.18,
-        wood=0.13, budget=3600, far_thin=True, sink=0.02,
+        wood=0.13, budget=4200, far_thin=True, sink=0.02,
+        # the dome above; a taller, narrower one; and a broad low one, leaved to the ground
+        forms=[
+            {},
+            dict(clear=0.24, whorls=[(0.24, 4, 0.22, 36, 54, 1), (0.44, 3, 0.19, 50, 64, 0), (0.62, 3, 0.13, 60, 72, 0)], leader=0.84,
+                 cloud=0.16, card=0.14),
+            dict(trunk=0.032, clear=0.12, whorls=[(0.12, 4, 0.42, 18, 30, 0), (0.34, 4, 0.34, 34, 46, 1), (0.54, 3, 0.2, 52, 64, 0)],
+                 leader=0.7, cloud=0.21, flat=0.8, lean=0.04),
+        ],
     ),
     # The wisteria: half an arch. It leans along +X (the world turns each one in
     # over the walk, so a pair makes a vault), its boughs climbing over and
@@ -253,6 +296,15 @@ RECIPES = {
         # comes (2.3 m: over your head); hang: the shortest and longest raceme chains
         sweep=0.6, weep=(13, 0.046, 0.06, 0.24), hang=(0.06, 0.21), frond_tile=0.115, drape_from=0.5,
         wood=0.12, budget=7600, sink=0.02,
+        # the arch above; a lower one that reaches further over; a twin, two stems twisted apart; and a
+        # taller, straighter one whose crown is all overhead
+        forms=[
+            {},
+            dict(lean=0.4, clear=0.26, whorls=[(0.26, 3, 0.56, 44, -20, 1), (0.44, 3, 0.46, 56, -14, 1)], leader=0.58, kink=24),
+            dict(lean=0.22, clear=0.12, whorls=[(0.12, 2, 0.5, 70, 30, 1), (0.36, 3, 0.46, 52, -16, 1), (0.52, 2, 0.36, 62, -12, 1)],
+                 leader=0.64, kink=26, trunk=0.034),
+            dict(lean=0.16, clear=0.4, whorls=[(0.4, 4, 0.46, 56, -10, 1), (0.56, 3, 0.4, 64, -8, 1)], leader=0.72, trunk=0.027),
+        ],
     ),
     "willow": dict(
         trunk=0.046, clear=0.3, lean=0.07, flare=1.8, limb=0.5,
@@ -634,6 +686,19 @@ def pears(sid, clouds, rng):
 
 
 def build(sid, letter, seed, **opts):
+    # a species with "forms" is a family of shapes: build a wears the first form, b the second
+    # ... (each form is the recipe with its own keys laid over it)
+    base = RECIPES[sid]
+    forms = base.get("forms")
+    if forms:
+        RECIPES[sid] = {**base, **forms["abcdefgh".index(letter) % len(forms)]}
+    try:
+        return _build(sid, letter, seed, **opts)
+    finally:
+        RECIPES[sid] = base
+
+
+def _build(sid, letter, seed, **opts):
     h = COURT[sid] if sid in COURT else MF.species()[sid][1]
     name = f"tree_{sid}_{letter}"
     rng = random.Random(seed)
@@ -780,7 +845,7 @@ def main():
     far = "--far" in sys.argv   # the far forms of the same builds, and nothing else
     over = []
     for sid in only:
-        jobs = [("abcdef"[k], {}) for k in range(seeds)] + RECIPES[sid].get("variants", [])
+        jobs = [("abcdefgh"[k], {}) for k in range(seeds)] + RECIPES[sid].get("variants", [])
         for k, (letter, opts) in enumerate(jobs):
             total = build(sid, letter, sum(map(ord, sid)) * 7 + 101 * k, far=far, **opts)
             if total > RECIPES[sid].get("budget", BUDGET):

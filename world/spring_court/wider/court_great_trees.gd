@@ -88,26 +88,26 @@ const TREES := {
 	# full self to "near" metres and its far form from there to "far", switched tree by tree in the
 	# shader (three thousand of them: a chunk's worth at a time is too coarse, and too many draws).
 	# the vale cherry, the wood's fabric, in the vale's pinks from palest to deepest
-	&"vale_cherry": {"height": 11.0, "near": 110.0, "far": 520.0,
+	&"vale_cherry": {"height": 11.0, "near": 80.0, "far": 520.0, "far_builds": [0, 1, 2, 0, 0, 0, 2, 1],
 		"bands": [Color(0.57, 0.25, 0.41), Color(0.93, 0.55, 0.70), Color(1.0, 0.80, 0.87)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.21, 0.25), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_blush": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_blush": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.70, 0.40, 0.52), Color(0.97, 0.71, 0.79), Color(1.0, 0.88, 0.90)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.34, 0.25, 0.28), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_rose": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_rose": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.45, 0.15, 0.32), Color(0.84, 0.38, 0.58), Color(0.97, 0.66, 0.78)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.25, 0.17, 0.22), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_raspberry": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_raspberry": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.36, 0.09, 0.24), Color(0.74, 0.24, 0.47), Color(0.95, 0.56, 0.71)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.23, 0.15, 0.20), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_lilac": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_lilac": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.42, 0.32, 0.60), Color(0.78, 0.68, 0.93), Color(0.95, 0.90, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
 	# the white tree (a way divides here) and the blue tree (something is hidden near): the wood's two signs
-	&"vale_cherry_white": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_white": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.68, 0.63, 0.72), Color(0.97, 0.95, 0.96), Color(1.0, 1.0, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.21, 0.25), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_blue": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_blue": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.27, 0.40, 0.68), Color(0.60, 0.77, 0.95), Color(0.88, 0.95, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
 	# the Petal Climb's one bent sapling: the old thorn's wind-made shape, in blush
@@ -115,32 +115,32 @@ const TREES := {
 		"bands": [Color(0.70, 0.40, 0.52), Color(0.97, 0.71, 0.79), Color(1.0, 0.88, 0.90)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.22, 0.25), "bark_mean": 0.338, "trunk": 0.41},
 	# the Blossom Cathedral's: a tall dark column, ribs of blossom meeting over the lane
-	&"nave_cherry": {"height": 21.0, "near": 190.0, "far": 700.0,
+	&"nave_cherry": {"height": 21.0, "near": 150.0, "far": 700.0,
 		"bands": [Color(0.54, 0.23, 0.39), Color(0.92, 0.54, 0.69), Color(1.0, 0.79, 0.86)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.22, 0.15, 0.19), "bark_mean": 0.338, "trunk": 0.63},
 	# the holm: the vale's dark tree, one in eight, so the pinks have something to be pale against
-	&"vale_holm": {"height": 14.0, "near": 110.0, "far": 520.0,
+	&"vale_holm": {"height": 14.0, "near": 80.0, "far": 520.0, "far_builds": [0, 1, 2],
 		"bands": [Color(0.07, 0.19, 0.20), Color(0.15, 0.34, 0.30), Color(0.33, 0.53, 0.40)],
 		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_oak.png",
 		"bark": VALE_BARK, "bark_col": Color(0.24, 0.19, 0.20), "bark_mean": 0.338, "trunk": 0.36},
 	# the wisteria: half an arch (it leans along +X: the planting turns each in over the walk), all hanging
 	# racemes, lilac at the shoulder closing to violet buds, and its powder-blue sister
-	&"wisteria": {"height": 9.5, "near": 120.0, "far": 420.0,
+	&"wisteria": {"height": 9.5, "near": 100.0, "far": 420.0,
 		"bands": [Color(0.30, 0.20, 0.57), Color(0.57, 0.47, 0.87), Color(0.82, 0.76, 0.98)],
 		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
-	&"wisteria_blue": {"height": 9.5, "near": 120.0, "far": 420.0, "model": &"wisteria",
+	&"wisteria_blue": {"height": 9.5, "near": 100.0, "far": 420.0, "model": &"wisteria",
 		"bands": [Color(0.24, 0.32, 0.64), Color(0.50, 0.64, 0.92), Color(0.78, 0.88, 1.0)],
 		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
-	&"wisteria_pink": {"height": 9.5, "near": 120.0, "far": 420.0, "model": &"wisteria",
+	&"wisteria_pink": {"height": 9.5, "near": 100.0, "far": 420.0, "model": &"wisteria",
 		"bands": [Color(0.56, 0.24, 0.47), Color(0.90, 0.56, 0.76), Color(1.0, 0.82, 0.91)],
 		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
 	# the vale's mounds, head high, between the flowers and the crowns: the thorn bush's model in rose and in
 	# hydrangea blue (the blue the wood keeps below the pink)
-	&"mound_rose": {"height": 3.2, "near": 70.0, "far": 240.0, "model": &"thorn_bush",
+	&"mound_rose": {"height": 3.2, "near": 60.0, "far": 150.0, "model": &"thorn_bush",
 		"bands": [Color(0.62, 0.27, 0.44), Color(0.94, 0.58, 0.73), Color(1.0, 0.85, 0.91)],
 		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_crab_apple.png",
 		"bark": VALE_BARK, "bark_col": Color(0.30, 0.24, 0.24), "bark_mean": 0.338, "trunk": 0.17},
-	&"mound_blue": {"height": 3.2, "near": 70.0, "far": 240.0, "model": &"thorn_bush",
+	&"mound_blue": {"height": 3.2, "near": 60.0, "far": 150.0, "model": &"thorn_bush",
 		"bands": [Color(0.36, 0.48, 0.76), Color(0.65, 0.79, 0.97), Color(0.90, 0.96, 1.0)],
 		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_crab_apple.png",
 		"bark": VALE_BARK, "bark_col": Color(0.30, 0.24, 0.24), "bark_mean": 0.338, "trunk": 0.17},
@@ -196,6 +196,14 @@ static func near_of(species: StringName) -> float:
 
 static func far_of(species: StringName) -> float:
 	return float((TREES.get(species, {}) as Dictionary).get("far", 0.0))
+
+
+## Which build's far form stands for `build` far off. A wood tree's far forms are one layer for many
+## builds (a draw a species a chunk, not a build): its model's "far_builds" names, build by build,
+## the far form nearest its outline (a tall one's, a wide one's, a round one's); else the first.
+static func far_build(species: StringName, build: int) -> int:
+	var map: Array = (TREES.get(model_of(species), {}) as Dictionary).get("far_builds", [])
+	return int(map[build]) if build < map.size() else 0
 
 
 ## The species' build (wrapped into range), standing on y = 0 at its height.
