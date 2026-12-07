@@ -1,0 +1,8 @@
+from wider-court-world
+quality look
+shot vale_mill_a res://tools/court/court_terrain_shots.tscn {out} vale_20_tending vale_21_orchard vale_22_pond vale_23_step_bough vale_24_step_ferns vale_25_step_open regions ingame
+shot vale_mill_b res://tools/court/court_terrain_shots.tscn {out} vale_26_mill_fall vale_30_fall_dell vale_27_fence vale_28_meadow vale_29_meadow_tower regions ingame
+shot perf_steps res://tools/perf/frame_probe.tscn {out} vale_23_step_bough regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_steps --perf-csv={out}/perf.csv
+shot perf_meadow res://tools/perf/frame_probe.tscn {out} vale_28_meadow regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_meadow --perf-csv={out}/perf.csv
+shot perf_fall res://tools/perf/frame_probe.tscn {out} vale_30_fall_dell regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_fall --perf-csv={out}/perf.csv
+shot perf_pond res://tools/perf/frame_probe.tscn {out} vale_22_pond regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_pond --perf-csv={out}/perf.csv
