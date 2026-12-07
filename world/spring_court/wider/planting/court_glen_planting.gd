@@ -100,6 +100,9 @@ const FLOWER_FAR := 220.0
 ## The chunk a place's flowers are drawn by (tag "fine"): small, so the steps
 ## above fall near where they say.
 const FINE_CHUNK := 24.0
+## A wood's floor flowers (Plan.flower, floor): near, then the mid form, and nothing past it.
+const FLOOR_NEAR := 45.0
+const FLOOR_MID := 85.0
 ## Flower patches tried per m2 of a trunk's shade.
 const SHADE_TRIES := 2.1
 
@@ -164,53 +167,100 @@ class Plan:
 		var tall := (CourtGreatTrees.height_of(species) if CourtPlacePlants.is_great(species) else FloraLib.height_of(species)) * size
 		if closes_a_sightline(p, tall):
 			return false
-		var b := posmod(build, CourtPlacePlants.builds(species))
-		var id := StringName("place_tree_%s_%s" % [species, CourtPlacePlants.LETTERS[b]])
-		var l := _layer(id)
-		if l.mesh == null:
-			l.mesh = CourtPlacePlants.tree(species, b)
-			l.impostor_mesh = CourtPlacePlants.tree_far(species, b)
-			l.draw_distance = TREE_NEAR
-			l.impostor_distance = TREE_FAR
-			l.tags = PackedStringArray(["tree", "near", "place"])
-			l.wind = 0.5
-		l.add(ground(p) - Vector3(0.0, sink, 0.0), yaw, size)
+		_stand(species, build, ground(p) - Vector3(0.0, sink, 0.0), yaw, size, true)
 		trunks.append(p)
 		return true
 
+	## A mound or bush that stands as a tree's model does but is not one of the
+	## wood's trees: not counted, no trunk, and it may stand under a sightline.
+	func shrub(species: StringName, build: int, p: Vector2, yaw: float, size: float, sink: float = 0.0) -> bool:
+		if not content.owns(p) or CourtLandHabitats.keep_open(p.x, p.y):
+			return false
+		_stand(species, build, ground(p) - Vector3(0.0, sink, 0.0), yaw, size, false)
+		return true
+
+	func _stand(species: StringName, build: int, at: Vector3, yaw: float, size: float, counted: bool) -> void:
+		var b := posmod(build, CourtPlacePlants.builds(species))
+		var id := StringName("place_tree_%s_%s" % [species, CourtPlacePlants.LETTERS[b]])
+		var l := _layer(id)
+		var near := CourtGreatTrees.near_of(species) if CourtPlacePlants.is_great(species) else 0.0
+		if l.mesh == null:
+			l.mesh = CourtPlacePlants.tree(species, b)
+			l.tags = PackedStringArray(["tree", "near", "place"] if counted else ["near", "place"])
+			l.wind = 0.5
+			if near > 0.0:
+				# a wood tree: each switches to its far form at its own distance (the
+				# shader's), so the chunk is drawn while any tree in it could be near
+				l.draw_distance = near + CourtScatterGenerator.NEAR_CHUNK * 0.71 + 2.0
+			else:
+				l.impostor_mesh = CourtPlacePlants.tree_far(species, b)
+				l.draw_distance = TREE_NEAR
+				l.impostor_distance = TREE_FAR
+		l.add(at, yaw, size)
+		if near > 0.0:
+			# its far form, one layer for all the species' builds, by the big chunk
+			var f := _layer(StringName("place_far_%s" % species))
+			if f.mesh == null:
+				f.mesh = CourtPlacePlants.tree_far(species, 0)
+				f.draw_distance = CourtGreatTrees.far_of(species)
+				f.cast_shadow = false
+				f.tags = PackedStringArray(["tree", "mid", "place"] if counted else ["mid", "place"])
+				f.wind = 0.5
+			f.add(at, yaw, size)
+
 	## A flower patch (tools/grove): near, then its mid form (a second layer over
 	## the same patches, filled in by out()), then its far cushion.
-	func flower(patch: String, p: Vector2, yaw: float, size: float) -> void:
+	func flower(patch: String, p: Vector2, yaw: float, size: float, floor: bool = false) -> void:
 		if not content.owns(p):
 			return
-		var l := _layer(StringName("place_flower_" + patch))
+		# floor: a wood's floor, laid everywhere under its trees and seen only between
+		# the trunks: drawn nearer and without the far cushion (a far cushion is a draw
+		# for every small chunk to FLOWER_FAR, and a wood has thousands of patches)
+		var stem := "place_floor_" if floor else "place_flower_"
+		var l := _layer(StringName(stem + patch))
 		if l.mesh == null:
 			l.mesh = CourtPlacePlants.glade(patch)
-			l.draw_distance = FLOWER_NEAR
+			l.draw_distance = FLOOR_NEAR if floor else FLOWER_NEAR
 			l.cast_shadow = false
 			l.tags = PackedStringArray(["fine", "place"])
 			l.wind = 0.6
-			var mid := _layer(StringName("place_flower_%s_mid" % patch))
+			var mid := _layer(StringName("%s%s_mid" % [stem, patch]))
 			mid.mesh = CourtPlacePlants.glade(patch + "_mid")
-			mid.impostor_mesh = CourtPlacePlants.glade(patch + "_far")
-			mid.draw_from = FLOWER_NEAR
-			mid.draw_distance = FLOWER_MID
-			mid.impostor_distance = FLOWER_FAR
+			mid.draw_from = l.draw_distance
+			mid.draw_distance = FLOOR_MID if floor else FLOWER_MID
+			if not floor:
+				mid.impostor_mesh = CourtPlacePlants.glade(patch + "_far")
+				mid.impostor_distance = FLOWER_FAR
 			mid.cast_shadow = false
 			mid.tags = PackedStringArray(["fine", "place", "mid"])
 			mid.wind = 0.6
 		l.add(ground(p), yaw, size)
 
 	## Fallen petals (tools/grove): they lie where they fall, on a path too.
-	func litter(colour: String, p: Vector2, yaw: float, size: float) -> void:
+	func litter(colour: String, p: Vector2, yaw: float, size: float, far: float = 70.0) -> void:
 		if not content.owns(p):
 			return
-		var l := _layer(StringName("place_litter_" + colour))
+		# (a wood's petals, laid under every tree, are drawn less far: their own layer)
+		var l := _layer(StringName("place_litter_" + colour if far == 70.0 else "place_litter_%s_%d" % [colour, int(far)]))
 		if l.mesh == null:
 			l.mesh = CourtPlacePlants.glade("petals_" + colour)
-			l.draw_distance = 70.0
+			l.draw_distance = far
 			l.cast_shadow = false
 			l.tags = PackedStringArray(["fine", "place"])
+		l.add(ground(p), yaw, size)
+
+	## A boulder (tools/grove): one of three mossed ones, or (wet) one of the two bare
+	## ones that stand in water. It lies on the ground, or on a pool's bed.
+	func stone(which: int, p: Vector2, yaw: float, size: float, wet: bool = false) -> void:
+		if not content.owns(p):
+			return
+		var name := ("boulder_wet_" + "ab"[posmod(which, 2)]) if wet else ("boulder_" + "abc"[posmod(which, 3)])
+		var l := _layer(StringName("place_" + name))
+		if l.mesh == null:
+			l.mesh = CourtPlacePlants.glade(name)
+			l.draw_distance = 260.0
+			l.cast_shadow = true
+			l.tags = PackedStringArray(["place"])
 		l.add(ground(p), yaw, size)
 
 	## Long pale grass (tools/grove's tall tuft), for a place that wants it thick.
@@ -267,6 +317,13 @@ static func applies(content: CourtRegionContent) -> bool:
 
 static var _lock := Mutex.new()
 static var _trunks := {}
+
+
+## A place's planting keeps its trunks here as it lays them (CourtPlacePlanting.trunks).
+static func keep_trunks(region_id: StringName, trunks: PackedVector2Array) -> void:
+	_lock.lock()
+	_trunks[region_id] = trunks
+	_lock.unlock()
 
 
 ## The trunks of the region's planting as last laid (for its sward).

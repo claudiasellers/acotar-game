@@ -621,6 +621,123 @@ def anemone(sheet, rng):
     return soft
 
 
+def forgetmenot(sheet, rng):
+    """A forget-me-not: a low tuft of small leaves and, just over them, sprays of
+    tiny five-petalled flowers, sky blue with a pale eye. One is nothing; a mat
+    of them is the blue the vale keeps under its pink."""
+    soft = Soft()
+    for k in range(sheet.get("leaves", 5)):
+        d = heading(rng.uniform(0, math.tau), 0.0)
+        leaf(soft, OUTLINES["ovate"], d * rng.uniform(0.0, 0.03), (d + UP * rng.uniform(0.25, 0.7)).normalized(), UP,
+             sheet["leaf_size"] * rng.uniform(0.8, 1.2), sheet["leaf_deep"], sheet["leaf"], 0.3, (UP + d * 0.2).normalized(), 0.12)
+    for k in range(sheet.get("stems", 3)):
+        az = rng.uniform(0, math.tau)
+        foot = heading(az, 0.0) * rng.uniform(0.0, 0.04)
+        hgt = sheet["height"] * rng.uniform(0.75, 1.15)
+        head = foot + UP * hgt + heading(az, 0.0) * hgt * rng.uniform(0.15, 0.5)
+        stalk(soft, [foot, foot.lerp(head, 0.5) + UP * hgt * 0.12, head], 0.003, sheet["leaf_deep"], sheet["leaf"], 0.1, 0.6)
+        for f in range(sheet.get("flowers", 4)):
+            at = head + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.25, 0.25))) * sheet["spray"]
+            face = (UP + heading(rng.uniform(0, math.tau), 0.0) * rng.uniform(0.0, 0.7)).normalized()
+            a, b = frame(face)
+            col = mix(sheet["deep"], sheet["light"], rng.random())
+            if rng.random() < sheet.get("odd", 0.0):
+                col = sheet["odd_col"]
+            r = sheet["flower"] * rng.uniform(0.85, 1.15)
+            eye = soft.vert(at + face * r * 0.12, face)
+            rot = rng.uniform(0, math.tau)
+            rim = [soft.vert(at + (a * math.cos(rot + j * math.tau / 5) + b * math.sin(rot + j * math.tau / 5)) * r, face) for j in range(5)]
+            for j in range(5):
+                soft.face((eye, rim[j], rim[(j + 1) % 5]), (sheet["eye"], col, col), 0.6, 0.08)
+    return soft
+
+
+def spire(sheet, rng):
+    """A spire (a lupin, a larkspur): a rosette of leaves at the foot and one
+    straight stem closely set with florets from its middle to its tip, the
+    lowest open and pale, the top still in bud and deep. It stands; a border
+    of them is a row of candles."""
+    soft = Soft()
+    for k in range(sheet.get("leaves", 6)):
+        d = heading(rng.uniform(0, math.tau), 0.0)
+        leaf(soft, OUTLINES["hazel"], d * 0.02, (d + UP * rng.uniform(0.35, 0.9)).normalized(), UP, sheet["leaf_size"] * rng.uniform(0.8, 1.2),
+             sheet["leaf_deep"], sheet["leaf"], 0.35, (UP + d * 0.25).normalized(), 0.14)
+    hgt = sheet["height"] * rng.uniform(0.75, 1.2)
+    lean = heading(rng.uniform(0, math.tau), 0.0) * hgt * rng.uniform(0.0, 0.08)
+    pts = [Vector((0, 0, 0)), lean * 0.3 + UP * hgt * 0.45, lean + UP * hgt]
+    stalk(soft, pts, 0.008, sheet["leaf_deep"], sheet["stem"], 0.1, 0.8)
+    rows = sheet.get("rows", 11)
+    turn = rng.uniform(0, math.tau)
+    for k in range(rows):
+        t = k / (rows - 1)                       # 0 the lowest floret, 1 the tip
+        z = 0.4 + 0.6 * t
+        at = pts[1].lerp(pts[2], (z - 0.45) / 0.55) if z > 0.45 else pts[0].lerp(pts[1], z / 0.45)
+        r = sheet["floret"] * (1.0 - 0.72 * t)
+        col = mix(sheet["light"], sheet["deep"], t ** 0.8)
+        for j in range(3):
+            d = heading(turn + k * 1.1 + j * math.tau / 3, 0.0)
+            face = (d + UP * 0.25).normalized()
+            leaf(soft, OUTLINES["petal"], at + d * 0.006, (d * 0.8 + UP * (0.5 - 0.3 * t)).normalized(), face, r * 2.1,
+                 mix(col, sheet["deep"], 0.5), mix(col, sheet["tip"], 0.5 * (1.0 - t)), 0.3 + 0.5 * z, (d + UP * 0.5).normalized(), 0.3, 0.06)
+    return soft
+
+
+def boulder(sheet, rng):
+    """A boulder: a water-worn stone, wider than tall, set into the ground. Grey
+    with a lilac shade, paler where the light catches its shoulders, dark at its
+    foot and in its hollows, moss lying over the top and running down the side
+    away from the sun, a few pale lichen spots. Built as one soft body (a sphere
+    pulled about by noise, flattened under), so a heap of them reads as stone
+    and not as a bush."""
+    soft = Soft()
+    base, faces = _ico(sheet.get("level", 3))
+    off = Vector((rng.uniform(0, 50), rng.uniform(0, 50), rng.uniform(0, 50)))
+    wide = Vector((rng.uniform(0.85, 1.25), rng.uniform(0.75, 1.1), sheet["squash"] * rng.uniform(0.85, 1.15)))
+    lean = Vector((rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), 0.0))
+    north = heading(rng.uniform(0, math.tau), 0.0)
+    pts = []
+    for v in base:
+        # big lumps, then facets: planes cut across it so it has faces and edges, not a blob's skin
+        k = 1.0 + 0.3 * noise.noise(v * 0.9 + off) + 0.1 * noise.noise(v * 2.6 + off)
+        p = Vector((v.x * wide.x, v.y * wide.y, v.z * wide.z)) * (sheet["radius"] * k)
+        for c in range(sheet.get("cuts", 5)):
+            n = heading(off.x + c * 2.4, math.radians(18 + 22 * ((c * 7) % 3)))
+            d = sheet["radius"] * (0.62 + 0.12 * math.sin(off.y + c))
+            over = p.dot(n) - d
+            if over > 0.0:
+                p -= n * over * 0.82
+        p += lean * max(p.z, 0.0)
+        p.z = p.z + sheet["radius"] * wide.z * 0.42          # sunk to well under its middle
+        pts.append(p)
+    # normals from the shape itself (smooth over the faces, as the game's stones are)
+    nrm = [Vector((0, 0, 0)) for _ in pts]
+    for f in faces:
+        a, b, c = (pts[i] for i in f)
+        fn = (b - a).cross(c - a)
+        for i in f:
+            nrm[i] += fn
+    idx, cols = [], []
+    for p, n, v in zip(pts, nrm, base):
+        n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
+        idx.append(soft.vert(p, n))
+        grain = 0.5 + 0.5 * noise.noise(p * 2.2 + off)
+        col = mix(sheet["stone_deep"], sheet["stone"], grain)
+        col = mix(col, sheet["stone_light"], max(0.0, n.z) ** 2 * 0.6)
+        # dark at the foot and in the hollows
+        col = mix(col, sheet["foot"], max(0.0, 1.0 - p.z / (sheet["radius"] * 0.5)) ** 1.5 * 0.85)
+        # moss: on what faces up, further down the shaded side, in patches
+        up = n.z + 0.35 * max(0.0, n.dot(north))
+        patch = 0.5 + 0.5 * noise.noise(p * 1.1 + off * 1.7)
+        moss = max(0.0, min(1.0, (up - sheet["moss_from"] + 0.5 * (patch - 0.5)) * 4.0))
+        col = mix(col, mix(sheet["moss_deep"], sheet["moss"], grain), moss * sheet["moss_cover"])
+        if moss < 0.2 and noise.noise(p * 5.0 + off) > 0.42:
+            col = mix(col, sheet["lichen"], 0.55)
+        cols.append(col)
+    for f in faces:
+        soft.face(tuple(idx[k] for k in f), tuple(cols[k] for k in f), 0.0)
+    return soft
+
+
 def fern(sheet, rng):
     soft = Soft()
     n = sheet["fronds"]

@@ -57,6 +57,12 @@ instance uniform vec4 mirror_wood = vec4(0.0, 0.0, 0.0, 0.0);
 instance uniform vec2 mirror_arc = vec2(0.0, 0.0);
 instance uniform vec4 mirror_colour : source_color = vec4(0.07, 0.25, 0.2, 0.0);
 
+// The rock pool's look (Blossom Vale's Spring Pool; owner's picture, 2026-12-06: a clear jade pool, its
+// stones seen through it): light rippling on the bed, a web of bright lines that drifts. Drawn where
+// the bed is seen (shallow and clear). After binbun3d's CC0 water shader's
+// idea (the bed's world position from the depth texture), with our own pattern and no texture.
+uniform float caustics : hint_range(0.0, 2.0) = 0.0;
+uniform float caustics_scale = 0.9;
 uniform bool starlight_mode = false;
 uniform float glitter_density = 6.0;
 uniform float glitter_threshold : hint_range(0.5, 0.999) = 0.9;
@@ -108,6 +114,17 @@ void fragment() {
 		refr_uv = SCREEN_UV; // refracted sample is in front of the water: avoid leaks
 	}
 	vec3 behind = texture(screen_tex, refr_uv).rgb;
+	if (caustics > 0.0) {
+		// the bed under this pixel, in the world
+		vec4 bed_view = INV_PROJECTION_MATRIX * vec4(refr_uv * 2.0 - 1.0, texture(depth_tex, refr_uv).r, 1.0);
+		vec2 bed = (INV_VIEW_MATRIX * vec4(bed_view.xyz / bed_view.w, 1.0)).xz * caustics_scale;
+		vec2 warp = vec2(court_vnoise(bed * 0.7 + vec2(t * 0.11, 0.0)), court_vnoise(bed * 0.7 + vec2(3.1, t * 0.09))) - 0.5;
+		float a = 1.0 - abs(2.0 * court_vnoise(bed * 1.6 + warp * 1.4 + vec2(t * 0.07, -t * 0.05)) - 1.0);
+		float c = 1.0 - abs(2.0 * court_vnoise(bed * 2.3 - warp * 1.1 + vec2(-t * 0.06, t * 0.08) + 7.7) - 1.0);
+		float web = pow(a * c, 3.0) * 2.2 + pow(a, 9.0) * 0.6;
+		// (it brightens what the bed already shows, so it goes with the day's light and is gone by night)
+		behind += behind * web * caustics * exp(-water_depth * 0.35) * smoothstep(0.02, 0.3, water_depth);
+	}
 
 	float night = starlight_mode ? night_amount : 0.0;
 	vec3 shallow_c = mix(shallow_color.rgb, night_shallow.rgb, night);

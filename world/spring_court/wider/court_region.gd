@@ -181,7 +181,7 @@ func build() -> void:
 ## always in view ahead (experience bar 1.3): the region's signature blossom
 ## tree, alternating with ancient oaks. Deterministic from the content.
 func _build_magnets() -> void:
-	if content.blight:
+	if content.blight or CourtPlacePlanting.own_weenies(content):
 		return
 	var blossom: StringName = &"woods_ancient_oak"
 	for d in content.decor:
@@ -366,7 +366,7 @@ func _build_sward() -> void:
 	sward = CourtSward.new()
 	sward.name = "Sward"
 	sward.content = content
-	sward.trunks = CourtGlenPlanting.trunks(content.region_id)
+	sward.trunks = CourtPlacePlanting.trunks(content.region_id)
 	add_child(sward)
 	CourtMotes.build(self, content)
 
@@ -685,7 +685,8 @@ func _build_water() -> void:
 		mi.mesh = disk
 		mi.position = Vector3(c.x, float(lake["level"]), c.y)
 		var pool := float(lake["radius"]) < 30.0
-		mi.material_override = _water_material(POOL_MATERIAL if pool else WATER_MATERIAL, pool)
+		var own := CourtPlacePlanting.water_material(content, lake)
+		mi.material_override = _water_material(own if own != "" else (POOL_MATERIAL if pool else WATER_MATERIAL), pool)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		# a wood across the water lies on it (CourtGlenPlaces: Looking Lake's mirror)
 		var mirror := CourtGlenPlaces.mirror(content, lake)
@@ -712,6 +713,9 @@ func _build_water() -> void:
 		mi.material_override = _water_material(RIVER_MATERIAL, false)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		holder.add_child(mi)
+	# a place's own small falls (CourtValeWalk: the Spring Pool's)
+	for fall: Dictionary in CourtPlacePlanting.cascades(content):
+		holder.add_child(_cascade(fall["top"], fall["foot"], fall["width"]))
 
 
 ## The clear brooks (CourtHeight.brooks): a ribbon at each brook's own water
@@ -773,6 +777,40 @@ func _river_mesh() -> Mesh:
 	return st.commit()
 
 
+## A little fall: a ribbon that leaves its lip nearly level, then drops to its foot.
+func _cascade(top: Vector3, foot: Vector3, width: float) -> MeshInstance3D:
+	var run := Vector2(foot.x - top.x, foot.z - top.z)
+	var across := run.normalized().orthogonal()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const ROWS := 10
+	var verts: Array[Vector3] = []
+	var uvs: Array[Vector2] = []
+	for r in ROWS + 1:
+		var t := float(r) / ROWS
+		var out := run * (1.0 - pow(1.0 - t, 1.8))
+		var y := lerpf(top.y, foot.y, t * t)
+		var w := width * (1.0 + 0.5 * t)
+		for side: float in [-1.0, 1.0]:
+			var p: Vector2 = Vector2(top.x, top.z) + out + across * w * 0.5 * side
+			verts.append(Vector3(p.x, y, p.y))
+			uvs.append(Vector2(0.0 if side < 0.0 else 1.0, t))
+	for r in ROWS:
+		var i := r * 2
+		for idx: int in [i, i + 2, i + 1, i + 1, i + 2, i + 3]:
+			st.set_uv(uvs[idx])
+			st.add_vertex(verts[idx])
+	st.generate_normals()
+	var mi := MeshInstance3D.new()
+	mi.name = "Cascade"
+	mi.mesh = st.commit()
+	var mat := ShaderMaterial.new()
+	mat.shader = load("res://world/spring_court/wider/court_cascade.gdshader")
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return mi
+
+
 func _water_material(path: String, pool: bool) -> Material:
 	if ResourceLoader.exists(path):
 		return load(path) as Material
@@ -816,8 +854,9 @@ func _build_fx() -> void:
 		fx.position = Vector3(spot.x, WorldHeight.height_at(spot.x, spot.y) + 1.5, spot.y)
 		holder.add_child(fx)
 		placed += 1
-	# a composed place's own (CourtGlenPlaces: petals falling at the Thorn Gate and the Blossom Knoll)
-	for e: Array in CourtGlenPlaces.effects(content):
+	# a composed place's own (CourtGlenPlaces: petals falling at the Thorn Gate and the Blossom Knoll;
+	# CourtValeWalk: over the vale's rim, down the Cathedral's nave, over the Spring Pool)
+	for e: Array in CourtPlacePlanting.effects(content):
 		var path := "%s%s.tscn" % [FX_DIR, e[0]]
 		if not ResourceLoader.exists(path):
 			continue

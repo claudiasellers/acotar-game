@@ -46,7 +46,9 @@ COURT_OUT = os.path.join(K.ROOT, "world/spring_court/wider/assets/trees/great")
 # estate's species' far forms live with the court's too: the estate draws its own way.
 FAR_OUT = os.path.join(K.ROOT, "world/spring_court/wider/assets/trees/far")
 COURT = {"pillar_birch": 18.0, "great_oak": 22.0, "great_sycamore": 28.0, "great_elm": 25.0, "aspen_spire": 27.0, "old_thorn": 7.0,
-         "thorn_bush": 3.2, "weeping_lady": 36.0, "great_cherry": 15.0}
+         "thorn_bush": 3.2, "weeping_lady": 36.0, "great_cherry": 15.0,
+         # Blossom Vale's (docs/lanes/court-planting-by-place.md, "Blossom Vale")
+         "vale_cherry": 11.0, "nave_cherry": 21.0, "vale_holm": 14.0, "wisteria": 9.5}
 # the tree limit the game holds models to (tests/unit/manor_estate/test_manor_flora.gd)
 BUDGET = 6000
 UP = Vector((0, 0, 1))
@@ -61,7 +63,9 @@ UP = Vector((0, 0, 1))
 #   sink (the whole tree set this far into the ground, 0), wood (share of the skinned wood's
 #   triangles kept, 0.33), budget (the tree's triangle limit, BUDGET),
 #   top (the leader's last reach, 0.13), top_cloud (x cloud, 1.15),
-#   weep (the willow: fronds instead of leaf clouds, see its recipe), fruit (pears per cloud)
+#   weep (the willow: fronds instead of leaf clouds, see its recipe), fruit (pears per cloud),
+#   far_thin (a wood's tree: a lighter far form, see far_form), hang (a weeping tree whose
+#   strands are racemes of a length, not a curtain to the ground: see curtain)
 #   The court's trees also differ in how they are built, not only in their numbers
 #   (owner, 2026-11-16: "vary the tree design a little more they are looking very
 #   derivative of each other"):
@@ -204,6 +208,51 @@ RECIPES = {
         tears=(3, 0.12, 0.32, 0.013),
         tear_colours=((0.99, 0.86, 0.93), (0.95, 0.46, 0.72), (0.66, 0.18, 0.60), (1.0, 0.80, 0.38)),
         wood=0.3, budget=60000, sink=0.012,
+    ),
+    # Blossom Vale's trees (owner, 2026-12-06: "the color scheme of a cherry blossom
+    # forest", pink above and blue below, "I don't mean that I don't want any
+    # darkness or depth"). A wood, not a glade: three thousand trees, so the
+    # vale's own are built light (a third of a knoll tree's triangles) and the
+    # game tints one model into every pink (CourtGreatTrees, "model").
+    # The vale cherry: the wood's fabric. An umbrella on a slim dark stem, clear
+    # to well over your head, its boughs running out nearly level so neighbours'
+    # crowns meet and you walk under one roof of blossom.
+    "vale_cherry": dict(
+        trunk=0.021, clear=0.36, lean=0.035, flare=1.9, limb=0.6,
+        whorls=[(0.36, 4, 0.44, 36, 6, 1), (0.52, 3, 0.3, 52, 24, 0)],
+        leader=0.64, top=0.1, top_cloud=1.2, kink=20, cloud=0.2, flat=0.56, card=0.17, cover=1.5, rim=0.18,
+        along=0.82, wood=0.13, budget=3600, far_thin=True, sink=0.02,
+    ),
+    # The nave cherry: the Blossom Cathedral's. A pillar: a tall clean dark bole,
+    # and at ten metres it divides into ribs that climb and lean out over the
+    # lane to meet the tree across it, blossom in plates along them, so the
+    # rows make a vault and the trunks its columns.
+    "nave_cherry": dict(
+        trunk=0.03, clear=0.5, lean=0.01, flare=2.0, limb=0.66,
+        whorls=[(0.5, 5, 0.44, 64, 26, 1), (0.63, 3, 0.3, 70, 40, 1)],
+        leader=0.74, top=0.1, top_cloud=1.1, kink=12, cloud=0.14, flat=0.55, card=0.1, cover=1.8, rim=0.24,
+        along=0.85, wood=0.2, budget=7500, sink=0.015,
+    ),
+    # The holm: the vale's dark tree, one in eight, so the pinks have something
+    # to be pale against. A tall close dome, leaved low, deep blue-green.
+    "vale_holm": dict(
+        trunk=0.026, clear=0.2, lean=0.015, flare=1.8,
+        whorls=[(0.2, 4, 0.3, 28, 44, 1), (0.4, 3, 0.26, 44, 58, 0), (0.58, 3, 0.17, 56, 70, 0)],
+        leader=0.78, top=0.1, top_cloud=1.1, kink=14, cloud=0.19, flat=0.9, card=0.16, cover=1.5, rim=0.18,
+        wood=0.13, budget=3600, far_thin=True, sink=0.02,
+    ),
+    # The wisteria: half an arch. It leans along +X (the world turns each one in
+    # over the walk, so a pair makes a vault), its boughs climbing over and
+    # coming down, and everything it has hangs: racemes one below another,
+    # stopping over your head.
+    "wisteria": dict(
+        trunk=0.03, clear=0.3, lean=0.3, lean_az=0.0, flare=2.0, limb=0.5, limb_tip=0.2, limb_segs=5,
+        whorls=[(0.3, 4, 0.52, 50, -16, 1), (0.5, 3, 0.42, 60, -12, 1)],
+        leader=0.66, top=0.08, kink=18, cloud=0.1, flat=0.7, card=0.1, cover=1.7, rim=0.2,
+        # strands per limb, a strand's width, how far it rolls out from the bough, and the lowest it
+        # comes (2.3 m: over your head); hang: the shortest and longest raceme chains
+        sweep=0.6, weep=(13, 0.046, 0.06, 0.24), hang=(0.06, 0.21), frond_tile=0.115, drape_from=0.5,
+        wood=0.12, budget=7600, sink=0.02,
     ),
     "willow": dict(
         trunk=0.046, clear=0.3, lean=0.07, flare=1.8, limb=0.5,
@@ -430,6 +479,7 @@ def curtain(sid, sk, rng, trail=0.0):
     n, width, reach, foot = RECIPES[sid]["weep"]
     tile = RECIPES[sid].get("frond_tile")
     dip, dip_az = RECIPES[sid].get("dip", 0.0), RECIPES[sid].get("lean_az", 0.0)
+    chains = RECIPES[sid].get("hang")
     fronds = bmesh.new()
     uv = fronds.loops.layers.uv.new("UVMap")
     col = fronds.loops.layers.float_color.new("Col")
@@ -457,6 +507,10 @@ def curtain(sid, sk, rng, trail=0.0):
             w = width * rng.uniform(0.85, 1.2) * 0.5
             r = reach * rng.uniform(0.7, 1.3)
             low = foot * rng.uniform(0.7, 3.0) + (0.0 if t > 0.7 else at.z * rng.uniform(0.2, 0.5))
+            if chains:
+                # racemes: every strand hangs its own length from where it leaves the bough, and none
+                # comes lower than the foot (a wisteria over a path)
+                low = max(at.z - r * 0.35 - rng.uniform(*chains), foot * rng.uniform(1.0, 1.55))
             if trail > 0.0 and rng.random() < trail:
                 low = rng.uniform(0.0, 0.012)    # to the grass
                 if dip and at.x * math.cos(dip_az) + at.y * math.sin(dip_az) > 0.1:
@@ -621,7 +675,10 @@ def far_form(sid, name, sk, clouds, rng, m, fronds):
     tree's), and a weeping tree's fronds thinned to every fourth, widened to
     keep the veil. Two surfaces: tree_bark and tree_core (or tree_fronds)."""
     rc = RECIPES[sid]
-    bark = wood(sk, name + "_far", rc.get("wood", 0.33) * 0.12)
+    # a wood's tree (far_thin: thousands are drawn at once) is lighter still: half the far wood, and
+    # two clouds in three, each a little bigger, so the crown's outline holds
+    thin = rc.get("far_thin", False)
+    bark = wood(sk, name + "_far", rc.get("wood", 0.33) * (0.06 if thin else 0.12))
     bmesh.ops.transform(bark, matrix=m, verts=bark.verts)
     parts = [("bark", bark, None)]
     if fronds is not None:
@@ -665,8 +722,10 @@ def far_form(sid, name, sk, clouds, rng, m, fronds):
         parts.append(("fronds", thin, normals))
     else:
         core = K.Prop("core")
-        for cc, r in clouds:
-            MF.blob(core, cc.x, cc.y, cc.z, r * 0.97, (1, 1, 1), rng, 1, rc["flat"])
+        for ci, (cc, r) in enumerate(clouds):
+            if thin and ci % 3 == 1 and ci < len(clouds) - 1:
+                continue   # (never the leader's: it is the crown's top)
+            MF.blob(core, cc.x, cc.y, cc.z, r * (1.1 if thin else 0.97), (1, 1, 1), rng, 1, rc["flat"])
         bmesh.ops.transform(core.bm, matrix=m, verts=core.bm.verts)
         parts.append(("core", core.bm, None))
     ob, tris = assemble(name + "_far", parts)

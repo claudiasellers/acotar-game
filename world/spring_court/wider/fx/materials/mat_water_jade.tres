@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/spring_court/wider/fx/shaders/court_water.gdshader" id="1_7t785"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7t785")
+shader_parameter/blight = 0.0
+shader_parameter/shallow_color = Color(0.42, 0.8, 0.68, 1)
+shader_parameter/deep_color = Color(0.07, 0.36, 0.34, 1)
+shader_parameter/fresnel_color = Color(0.62, 0.84, 0.82, 1)
+shader_parameter/sheen = 0.28
+shader_parameter/mirror = 0.12
+shader_parameter/foam_color = null
+shader_parameter/depth_scale = 2.2
+shader_parameter/clarity = 0.9
+shader_parameter/refraction_strength = null
+shader_parameter/ripple_scale = null
+shader_parameter/ripple_strength = 0.3
+shader_parameter/flow_dir = null
+shader_parameter/flow_speed = null
+shader_parameter/ripple_speed = null
+shader_parameter/foam_width = 0.1
+shader_parameter/foam_strength = 0.35
+shader_parameter/fresnel_power = null
+shader_parameter/roughness_value = null
+shader_parameter/blight_affect = 1.0
+shader_parameter/caustics = 0.9
+shader_parameter/caustics_scale = null
+shader_parameter/starlight_mode = null
+shader_parameter/glitter_density = null
+shader_parameter/glitter_threshold = null
+shader_parameter/glitter_strength = null
+shader_parameter/glitter_color = null
+shader_parameter/sun_dir_hint = null
+shader_parameter/night_amount = null
+shader_parameter/night_deep = null
+shader_parameter/night_shallow = null
+shader_parameter/star_color = null

@@ -256,7 +256,9 @@ const BROOKS := [
 	# lake's outflow the brook was held up at the river's level, a causeway across the lake's east rim)
 	[&"lake_run", 1.8, [[-1042.0, -122.0], [-1070.0, -126.0], [-1120.0, -132.0], [-1172.0, -140.0]]],
 	[&"briar_brook", 1.2, [[-180.0, -880.0], [-140.0, -790.0], [-80.0, -710.0], [0.0, -660.0], [80.0, -628.0], [133.0, -616.0]]],
-	[&"vale_stream", 2.2, [[1010.0, 590.0], [1005.0, 700.0], [995.0, 800.0], [990.0, 900.0], [992.0, 990.0]]],
+	# (it rises in the Spring Pool on the shelf's top. It used to be drawn from 100 m further north, off the
+	# shelf's edge, where its water stood at the shelf's level up to 15 m over ground that falls to the estate)
+	[&"vale_stream", 2.2, [[1006.0, 692.0], [1005.0, 700.0], [995.0, 800.0], [990.0, 900.0], [992.0, 990.0]]],
 	[&"mill_brook", 1.4, [[-1150.0, -1236.0], [-1172.0, -1150.0], [-1192.0, -1060.0], [-1203.0, -1012.0]]],
 	[&"watchers_run", 1.2, [[-1474.0, -398.0], [-1420.0, -380.0], [-1330.0, -372.0], [-1230.0, -350.0], [-1130.0, -352.0], [-1097.0, -360.0]]],
 ]
@@ -271,6 +273,8 @@ const LAKES := [
 	[&"willow_mere", -1150.0, 430.0, 32.0, 12.0, 0.0, 0.0, 0.0],
 	[&"hollow_pool", 150.0, -615.0, 20.0, 6.0, 0.0, 0.0, 0.0],
 	[&"mill_pond", 1040.0, 875.0, 18.0, 5.0, 0.0, 0.0, 0.0],
+	# Blossom Vale's Spring Pool: the vale stream's head, a clear rock pool just up from the glade track's ford
+	[&"spring_pool", 1006.0, 680.0, 9.0, 4.6, 0.0, 0.0, 0.0],
 ]
 ## Lakes whose banks are eased down to the water (owner, 2026-11-16: Looking
 ## Lake lay in a pit, its water 25 m under a sheer west bank, so no wood could
@@ -429,7 +433,8 @@ const SITES := {
 	&"mill_pond": [1040.0, 875.0, &"blossom_vale", &"water"],
 	&"blossom_cathedral": [900.0, 750.0, &"blossom_vale", &"landmark"],
 	&"vale_weir": [1350.0, 1140.0, &"blossom_vale", &"landmark"],
-	&"vale_head_spring": [1010.0, 578.0, &"blossom_vale", &"nook"],
+	&"spring_pool": [1006.0, 680.0, &"blossom_vale", &"water"],
+	&"vale_head_spring": [1017.0, 697.0, &"blossom_vale", &"nook"],   # the bank you reach the Spring Pool by
 	&"orchard_knoll": [1300.0, 1300.0, &"blossom_vale", &"nook"],
 	&"south_meadow": [1100.0, 1300.0, &"blossom_vale", &"nook"],
 }

@@ -48,7 +48,7 @@ extends Resource
 ## The place's own planting, by name (docs/lanes/court-planting-by-place.md):
 ## its trees and small plants come from that planting's rules, read from the
 ## land, in place of decor recipes; its grass is a CourtSward. Empty: the
-## decor recipes plant the region. &"glen": CourtGlenPlanting.
+## decor recipes plant the region (CourtPlacePlanting). &"glen": CourtGlenPlanting; &"vale": CourtValePlanting.
 @export var place_planting: StringName = &""
 @export var form_per_ha: Dictionary = {}
 @export_multiline var notes: String

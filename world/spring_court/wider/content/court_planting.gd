@@ -251,11 +251,12 @@ static func report(content: CourtRegionContent, layers: Array[ScatterLayer] = []
 
 ## The region's tree layers, one per tree entry, before they are split over builds.
 static func tree_layers(content: CourtRegionContent) -> Array[ScatterLayer]:
-	if CourtGlenPlanting.applies(content):
-		# a place with its own planting: its trees as it lays them
+	if CourtPlacePlanting.applies(content):
+		# a place with its own planting: its trees as it lays them (a wood tree's far
+		# form is a second layer over the same trees, "mid": counted once)
 		var place: Array[ScatterLayer] = []
-		for layer in CourtGlenPlanting.layers(content):
-			if layer.tags.has("tree"):
+		for layer in CourtPlacePlanting.layers(content):
+			if layer.tags.has("tree") and not layer.tags.has("mid"):
 				place.append(layer)
 		return place
 	var trees := {}

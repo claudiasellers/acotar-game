@@ -654,7 +654,11 @@ static func regions() -> Dictionary:
 			"seed": 4909,
 			"anchors": [["glamour_lift_glade", 1150.0, 660.0, 0.0, 12.0]],
 			"default": &"orchard",
-			# Blossom Vale (terrain table): blossom rows on the south slope.
+			# Blossom Vale is planted by place (CourtValePlanting; docs/lanes/
+			# court-planting-by-place.md, "Blossom Vale"): a blossom wood in drifts
+			# of pink over a blue floor, its main walk composed (CourtValeWalk). The
+			# decor below is only what is not a plant of the place.
+			"planting": &"vale",
 			"trees_per_ha": [25.0, 50.0],
 			"grade": &"grade_blossom_vale",
 			"fx": ["fx_cherry_petals", "fx_butterflies", "fx_pollen_motes", "fx_dandelion_seeds"],
@@ -701,26 +705,11 @@ static func regions() -> Dictionary:
 				"col_carved_bird|cider_mill|0.4|1-1|c",
 			],
 			"decor": [
-				"woods_crab_apple|orchard,cider_mill|0.4|t s",
-				"woods_wild_cherry|blossom_cathedral|0.7|t s",
-				"woods_wild_cherry|orchard,plum_rows|0.08|t s",
-				"woods_lilac_tree|quince_walk|0.1|t s",
-				"woods_willow|riverbank|0.05|t s",
-				"woods_yew|quince_walk,riverbank|0.04|t s",
-				"woods_silver_birch|riverbank,bee_meadow|0.03|t s",
-				"woods_ancient_oak|bee_meadow|0.004|t s",
 				"woods_fallen_log|riverbank|0.02|s w0",
-				"flora_carpet_blush|orchard,blossom_cathedral|10|",
-				"flora_carpet_butter|bee_meadow|1.2|",
-				"flora_carpet_pearl|lift_glade|1.6|",
-				"flora_carpet_lilac|lift_glade|1|",
-				"flora_carpet_pearl|orchard,quince_walk|1|",
-				"flora_carpet_rose|plum_rows|1.2|",
 				"flora_reeds_bulrush|riverbank|2|",
-				"fence_rail|orchard|0.008|s w0",
 			],
 			"landmarks": [
-				["blossom_cathedral", "The Blossom Cathedral", 900.0, 750.0, 14.0, "landmark", "woods_wild_cherry,woods_wild_cherry,woods_wild_cherry,woods_wild_cherry", "X", "An avenue of huge cherries whose pink canopies meet overhead."],
+				["blossom_cathedral", "The Blossom Cathedral", 900.0, 750.0, 14.0, "landmark", "", "X", "An avenue of huge cherries whose pink canopies meet overhead (its trees are the planting's: CourtValeWalk)."],
 				["cider_mill", "The Old Cider Mill", 1050.0, 1060.0, 12.0, "landmark", "fae_mill,fae_market_stall_b", "X", "A tenants' mill on the river, wheel still turning."],
 				["bee_tower", "The Bee Tower", 1250.0, 900.0, 10.0, "landmark", "watchtower_ruined", "X", "A ruined tower gone to the bees; honeycomb in its walls."],
 				["vale_weir", "The Weir", 1350.0, 1150.0, 4.0, "landmark", "stepping_stones,fae_footbridge", "X", "Stepping stones and a little bridge over the Thornwater's weir."],
