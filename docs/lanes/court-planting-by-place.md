@@ -1159,3 +1159,75 @@ wants water.
 4. The river and the south bank: 13 to 15 with L to N.
 
 Each is shown as a walk of finished, layered places, as the glen was.
+
+### The in-between: an aesthetic plan for the ground that is not a place
+
+Owner, 2026-12-06: "lets also have a plan for the transition spaces not JUST
+the arrival spaces. like an aesthetic plan". Nine-tenths of the Vale is not
+one of the fifteen places. It is the wood you walk through to reach them, and
+it is designed too: the same grammar everywhere, a different dialect in each
+part of the Vale, and every stretch between two places a space of its own.
+
+#### The grammar (true of every metre)
+
+| Layer | Rule |
+|---|---|
+| Canopy | Blossom in **drifts of one pink**, 40 to 80 m across, never salt-and-pepper: you walk out of a blush wood into a rose wood. One tree in eight is a dark-leaved tree, set behind and between, so every pale crown has a dark one beside it. |
+| Marker trees | A **white** tree means a way divides here. A **blue** tree means something is hidden near. Nowhere else do they grow, so they can be read. |
+| Understory | Blossom shrubs, fern and saplings stand only where light gets in: path sides, glade edges, the bluff. Under closed canopy the trunks stand clear, and you see a long way between them. |
+| Floor | Three states and no others. **Shade:** deep blue-green, petals lying in drifts, blue gathered at the trunks' feet. **Dapple:** sward with pink cushions and threads of blue. **Sun:** long grass and pastel flowers. The floor changes when the light does, not at random. |
+| Light | Closed (dim, with shafts), dappled, open. Named for every stretch below. |
+| Air | Petals fall in the colour of the trees overhead, so the air changes colour as the canopy does. Blue butterflies only in sun. Motes only in shafts. |
+| Rhythm | Squeeze and release: no more than 80 m of walking without the canopy opening or closing. Every stretch has one small incident near its middle, so no ground is dead. |
+| Threads | A line of one flower along the ground is a way to somewhere. Each hidden place has its own thread flower, and it grows nowhere but on its thread and at its place. |
+
+#### The dialects (how the wood itself changes across the Vale)
+
+| Part | Canopy | Spacing and light | Floor | Mood |
+|---|---|---|---|---|
+| West shelf (the Rim to the Cathedral, round the Bee Meadow) | blush, near white; the youngest trees | open, 14 to 18 m; the brightest wood | dapple: pink cushions | morning |
+| Heart (the Cathedral, the fork, down to the mill) | sakura, the truest pink; the tallest | closed, 8 to 10 m; dim with shafts | shade: petals, blue at the feet | noon in a nave |
+| North-east shelf (the Walk, the Glade, toward the Painted Grove) | lilac drifting to blue-lilac | half open; warm, lit from the side | the borders spill into the wood: spires stand in every gap | late afternoon |
+| East shelf (the pond to the Blue Hollow and the east rim) | deep rose, high up, among the most dark trees | widest apart, tallest; the dimmest | blue, more of it with every step east | dusk |
+| The bluff (the shelf's lip over the river) | trees leaning out over the drop | gaps like windows | fern, moss, dark rock breaking through | a balcony |
+| The river | pale, long-boughed trees over the water; few | open sky, bright | pebbles, blue flags, short turf | brightness |
+| South bank | rose to raspberry; lower, wider, older | wide apart, warm | long grass under the trees | an old afternoon |
+
+Walking west to east across the shelf, the wood goes from morning to dusk:
+paler to deeper, nearer to wider apart, pink floor to blue floor. That drift
+is how you know which way you are facing without a path.
+
+#### The stretches
+
+Each has a name, a length, its one device, and three beats: leaving, the
+middle (with its incident), arriving.
+
+| | Stretch | Length | Device | Leaving | Middle | Arriving |
+|---|---|---|---|---|---|---|
+| A | **The Petal Climb** (the court to the Rim, on the lane) | 220 m, up 24 m | petals before trees | bare turf, wind | the first petals on the lane, then more: they have blown over the rim; one bent thorn-like blossom sapling, alone | the lane goes between the two knolls and the ground falls away |
+| B | **The Growing Wood** (the Rim to the Cathedral) | 70 m, down 4 m | the trees grow as you walk | saplings at your shoulder, blush, wide sky | trees twice your height, then four times; a fallen bough in full flower across the verge | trunks a metre through, the ceiling closed, the light gone green-pink |
+| C | **The Turning** (the Cathedral's end, the fork) | 40 m | the white tree | the nave's last pair | the white tree in the fork, petals of two colours on the ground | left: lilac overhead. Right: the lane, still pink |
+| D | **The Blue Thread** (the Walk's stream crossing to the Spring Pool) | 30 m | a thread, and sound | a gap in the border, upstream side | forget-me-nots in a line along the water; you hear the cascade | boulders, and jade between them |
+| F | **The Tending** (the fork to the mill, on the lane) | 140 m, down 7 m | wild becomes kept | giants, petals underfoot | the trees get smaller and stand in lines before you notice they do; the first rail of fence; a ladder left against a trunk | mown grass, apple rows, the mill's roof |
+| G | **The Listening** (the mill down the stream to the Mill Fall) | 60 m, down 12 m | each step louder | the pond's stillness | ferns thicken, the ground goes to wet dark rock; the stream quickens | the edge, spray, the river below |
+| H | **The Fence Line** (the mill to the Bee Meadow) | 230 m | the fence leads | the last apple row | the rail fence runs on through the blush wood with long grass along it; a stile; bees begin | the fence stops; open sun, the tower |
+| I | **The Darkening** (the pond to the Blue Hollow) | 200 m | the floor changes colour | pink cushions by the pond | the trunks stand further apart and go darker; the cushions go lilac, then the first blue; a blue tree, alone | no pink left on the ground; shafts of light on blue |
+| J | **The Poppy Trail** (the Glade to the Painted Grove) | 250 m | breadcrumbs | one red flower at the lawn's edge, easy to miss | another every twenty steps through lilac wood; a mossed boulder with three round it | red, coral and gold standing out of blue |
+| K | **Under the Rim** (the Rim to the Rose Hollow) | 170 m | petals of the wrong colour | off the lane on the inside of the rim, blush wood | blue petals on the ground where nothing blue grows overhead; the rim's slope close on your right, ferny | pale-blue crowns, pink underfoot |
+| L | **The River Balcony** (the Mill Fall to the Weir, along the bluff) | 400 m | windows | the fall's spray | three windows in the bluff's trees, each on a different reach of the river; between them leaning trunks, fern, rock; at the second a way slants down to the water-meadow | pebbles, the stepping stones, petals going by on the current |
+| M | **The Deepening** (the Weir to the Mother Tree) | 160 m | the pinks deepen | the far landing, rose | each drift of trees deeper than the last, the grass longer; an old split trunk still flowering | the trees stop short of her knoll; raspberry behind you, and her |
+| N | **The Long Grass** (the Mother Tree to the Old Orchard's meadow) | 200 m | the trees let go | her hanging boughs | old, low, wide trees far apart in seeded grass; a hive in a hollow trunk | the meadow |
+| O | **The Paling** (every rim) | 100 m | colour drains outward | full blossom | paler, smaller, further apart; the neighbour's green coming between | the last tree is white |
+
+(E, the Walk into the Glade, is the Walk itself and needs no stretch.)
+
+The thread flowers, each used nowhere else: forget-me-not (the Spring Pool),
+red poppy (the Painted Grove), blue petals on the ground (the Rose Hollow).
+The Blue Hollow has no thread: the floor's own drift to blue is its way in.
+
+#### What this adds to the list of things to make
+
+A sapling and a half-grown form of the vale cherry (the Growing Wood), a
+leaning form (the bluff), an old low wide form (the south bank), fallen
+flowering boughs, petal litter in pink, lilac and blue, the dark-leaved tree
+in number, a stile and a ladder with the rail fence, long seeded grass.
