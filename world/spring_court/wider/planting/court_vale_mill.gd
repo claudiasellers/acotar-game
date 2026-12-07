@@ -232,8 +232,8 @@ func _pond(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 			if p.distance_to(POND) < POND_RADIUS - 1.4:
 				plan.afloat("lily_a" if rng.randf() < 0.6 else "lily_b", p, level, rng.randf() * TAU, rng.randf_range(1.0, 1.8))
 	# The mill's shore (west) is mown to the water. The far shore is the pond's own: a weeping
-	# cherry over the water and a young one beside it, and the bank grown up in three stands
-	# (fern, then long grass, then fern again) with turf between them, so it is a bank and not a
+	# cherry over the water and a young one beside it, and the bank grown up in four stands
+	# (fern, long grass, fern, long grass) with turf between them, so it is a bank and not a
 	# collar; pink cushions come down to the water on the east, where the way goes on to the
 	# Blue Hollow (the Darkening's first beat).
 	var over := POND + Vector2.from_angle(-0.35) * (POND_RADIUS + 4.0)
