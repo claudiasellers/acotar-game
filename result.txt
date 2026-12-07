@@ -1,0 +1,20 @@
+status partial
+request VALE-5
+commit 5b164697b4c56094626486ae1b7918cdef0fdbac
+machine Claudias-Mac-mini
+godot 4.7.2.stable.official.ed1daf0bf
+quality look
+size 1920x1080
+renderer project default
+prep ok 14s: import 5s, generated content 9s (levels.sh)
+note focus guard: handed focus back 1x, render held it 167 ms
+shot rhythm_a timeout exit=124 308s files=2
+note focus guard: handed focus back 1x, render held it 180 ms
+shot rhythm_b ok exit=0 109s files=7
+note focus guard: handed focus back 1x, render held it 172 ms
+shot perf_nave ok exit=0 84s files=2
+note focus guard: handed focus back 1x, render held it 175 ms
+shot perf_walk ok exit=0 22s files=2
+note focus guard: handed focus back 1x, render held it 168 ms
+shot perf_meadow ok exit=0 21s files=2
+answered 2026-12-07T21:19:41Z after 560s

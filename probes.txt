@@ -1,0 +1,7 @@
+from wider-court-world
+quality look
+shot rhythm_a res://tools/court/court_terrain_shots.tscn {out} vale_04_door vale_05_nave vale_06_turning vale_07_walk_in vale_08_walk vale_09_ford regions ingame
+shot rhythm_b res://tools/court/court_terrain_shots.tscn {out} vale_10_pool vale_12_walk_out vale_13_glade vale_24_step_ferns vale_30_fall_dell vale_28_meadow vale_29_meadow_tower regions ingame
+shot perf_nave res://tools/perf/frame_probe.tscn {out} vale_05_nave regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_nave --perf-csv={out}/perf.csv
+shot perf_walk res://tools/perf/frame_probe.tscn {out} vale_08_walk regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_walk --perf-csv={out}/perf.csv
+shot perf_meadow res://tools/perf/frame_probe.tscn {out} vale_28_meadow regions ingame --perf-scene=res://tools/court/court_terrain_shots.tscn --perf-name=vale_meadow --perf-csv={out}/perf.csv
