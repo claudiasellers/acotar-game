@@ -30,6 +30,7 @@ const GLADE_PLANTS := [
 	"forgetmenot_patch_a", "forgetmenot_patch_b", "forgetmenot_patch_c",
 	"daisy_pink_patch_a", "daisy_pink_patch_b", "daisy_pink_patch_c",
 	"spire_pink_patch_a", "spire_pink_patch_b", "spire_pink_patch_c", "spire_blue_patch_a", "spire_blue_patch_b", "spire_blue_patch_c",
+	"meadow_pink_patch_a", "meadow_blue_patch_a", "meadow_white_patch_a", "meadow_mix_patch_b", "lily_a", "lily_b", "fern_tall_a", "fern_tall_b",
 	"petals_lilac", "petals_blush", "petals_rose", "boulder_a", "boulder_b", "boulder_c", "boulder_wet_a", "boulder_wet_b",
 ]
 ## The trees a place may plant: the court's own and the estate's that have a far form.

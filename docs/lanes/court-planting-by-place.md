@@ -1007,7 +1007,7 @@ brae 23.1.
 Next: the next place (the Western Woods has its oak and elm), on the same
 method: a plan per place and per transition, then the walk.
 
-## Blossom Vale (plan, 2026-12-06; the wood and its main walk planted 2026-12-07)
+## Blossom Vale (plan, 2026-12-06; the wood, its main walk and the mill side planted 2026-12-07)
 
 Owner, 2026-12-01 and 12-06: "the general floral color scheme to be pastel
 with obviously a lot of shades of pinks ... when I say pastel, I don't mean
@@ -1344,4 +1344,95 @@ court's usual 80 m and its floor flowers at 40 and 64 m. The mill side will
 need draws found for it (the estimate is taken from the Cathedral, which sees
 the mill and the meadow). Laying the vale takes about six seconds on a worker
 thread, twice what it did: the swathes ask the fields at every patch.
+
+### Built: the mill side (2026-12-07; `CourtValeMill`)
+
+Places 6 to 9 and the stretches F, G and H, on top of the wood and the walk.
+Variety is the rule here too: the rows are straight, and nothing else is.
+
+**The land changed in three places** (the owner cleared land changes), all
+cut-only:
+
+- **The Stream Steps** (`CourtHeight.BROOK_STEPS`, first run). The stream fell
+  evenly from the ford to the mill. It now steps down three times, about
+  2.4 m each, at 78, 110 and 142 m along it, with a level reach under each.
+- **The Mill Fall** (second run). The stream came down the bluff as a chute
+  60 m long, which the first picture showed as a ribbon between stones on a
+  grass slope: not a waterfall. It now goes over in one fall of 8.2 m at
+  229 m, into a level reach cut 21 m back into the bluff: a dell 50 m across
+  at its head, a pale rock wall with the fall in the middle of it.
+- **The mill pond's banks** (`LAKE_SHORES`). The pond lay 3 m down a sheer
+  pale wall on every side but the south. Its banks are eased as Looking
+  Lake's and Willow Mere's were: turf to the water all round.
+
+**What each place is now.**
+
+- **F, the Tending.** Trees are set on the orchard's grid from 150 m out, but
+  a tree at the fork stands up to 7 m off its place and is a wild cherry; by
+  the mill it stands 0.35 m off and is an apple. So the wood falls into line
+  before you notice. A rail fence begins beside the lane 104 m from the mill,
+  with a gap where a gate was.
+- **7, the Cider Mill.** Apples (`vale_apple`: white touched pink over young
+  green, four shapes) in rows 9.5 m apart on the lane's own line, to 84 m
+  from the mill; a place in ten empty, an apple in ten a young replant; mown
+  under, with only its own thin white petals. **The pond**: lilies in three
+  rafts against three shores; the mill's shore mown to the water with blue
+  flags in two clumps; a bay of reeds and cattails; the far bank grown up in
+  four stands (fern, long grass, fern, long grass) with turf between, pink
+  cushions down the east bank, a weeping cherry over the water.
+- **6, the Stream Steps.** Every fall comes between two great stones with
+  lesser ones down both banks and bare ones in the reach. The first is under
+  a leaning cherry on the far bank, skybells under it. The second is green
+  and wet: ferns (the tall shuttlecock, `fern_tall`, five in six) and moss
+  down both banks, two holms across the water and one you walk under, and
+  the apple rows kept 15 m back from it. The third has no tree near it:
+  daisies in a drift down the near bank, long grass, blue mounds across. The
+  steps' own trees stand on the west bank: you walk the east.
+- **G, the Listening, and 8, the Mill Fall.** From the mill the ferns thicken
+  and go tall and the stones go bare and dark. At the fall: a bare stone
+  either side of the lip, a heap at the foot that the water breaks on, great
+  bare stones and lesser mossed ones against the wall's foot, fern over the wall
+  from above and deep under it, holms on the bluff and on the dell's flanks
+  so the water is white against them from below, one rose cherry weeping at
+  the edge, and mist where it lands.
+- **H, the Fence Line.** Rails from the orchard's last row west through the
+  blush wood to the meadow, long grass along it and seeding into the wood on
+  the far side, a gap where the stile is.
+- **9, the Bee Meadow.** No tree within 55 m of the tower's knoll. Three
+  noise fields, one a colour: the highest names the drift (pink, blue or
+  white) and how thick it stands, so the colours lie in drifts 20 to 30 m
+  across with ragged borders and grass where all three are low. Every patch
+  is a mix with its own colour leading, so no drift is one stamp. Butterflies
+  and pollen over it.
+
+**What the first pictures corrected.** The meadow's daisies were 0.3 m tall
+and the sward hid them: they are 0.56 to 0.68 m with heads 0.17 m across.
+The fern is a rosette that lies in the grass, seen from above as flat blades:
+where fern is the point (the second step, the Listening, the dell, the pond)
+five in six are the new tall one. The steps' trees were on the bank you
+walk: they are across the water now. The great mossed boulders under the
+fall were green domes: the great ones are bare dark stone, the lesser mossed.
+
+**Not made yet**: the ladder against a trunk (F) and the stile (H) are gaps
+in the fence and no more, because the court has no ladder or stile model; a
+hive for the meadow likewise. The mill itself is the landmark as it was.
+
+**Cost.** 2,804 trees (33.1 a hectare, densest hectare 79). The draw estimate
+is 1,374 against 1,500, and finding room for the mill side took: one far
+cushion a flower whatever its build (`Plan.far_as_one`), petals at 54 m and
+ferns at 100 m, the wood's floor patches in two builds and the borders in
+three, and a reach of river willows one shape. The meadow is 3,200 patches
+in the open; its flowers are drawn stem by stem to 32 m (1,128 triangles a
+patch, 470 beyond). Laying the vale takes about eight seconds on the cloud's
+two cores. **Frame time is not measured**: the Mac's shot and build lanes
+have been down since 2026-12-03, so these places have only been seen in the
+cloud's software renderer (water white, pale blossom burnt out). What the
+cloud does count is draws in a frame: about 1,700 looking up the stream
+through the wood's heart (the three step views), 1,500 along the fence, 900
+to 1,150 at the pond, the fall, the orchard and the meadow; the Starlit
+Pool's side view counts 700 the same way. The heart was this heavy before
+the mill side (it is the wood's shapes and colours, each a layer). `VALE 4`
+asks the Mac for the pictures and for frame probes at the steps, the meadow
+and the fall; if the steps cost frames, the lever is the number of near tree
+layers (shapes times colours), not the mill side's plants.
 

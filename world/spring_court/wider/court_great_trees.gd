@@ -110,6 +110,13 @@ const TREES := {
 	&"vale_cherry_blue": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.27, 0.40, 0.68), Color(0.60, 0.77, 0.95), Color(0.88, 0.95, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
+	# the Cider Mill's orchard apple: blossom white touched pink over young green leaf (its shadow band is
+	# the leaf: an apple in flower is green and white together, which is how it differs from the white
+	# sign tree and from every cherry). Low, in four shapes.
+	&"vale_apple": {"height": 6.5, "near": 80.0, "far": 420.0,
+		"bands": [Color(0.36, 0.52, 0.36), Color(0.96, 0.80, 0.84), Color(1.0, 0.96, 0.96)],
+		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_crab_apple.png",
+		"bark": VALE_BARK, "bark_col": Color(0.33, 0.27, 0.26), "bark_mean": 0.338, "trunk": 0.27},
 	# the Petal Climb's one bent sapling: the old thorn's wind-made shape, in blush
 	&"vale_thorn": {"height": 7.0, "model": &"old_thorn",
 		"bands": [Color(0.70, 0.40, 0.52), Color(0.97, 0.71, 0.79), Color(1.0, 0.88, 0.90)],

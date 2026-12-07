@@ -18,8 +18,10 @@ extends RefCounted
 ##   the places  composed, and they claim their ground first. CourtValeWalk
 ##               holds the main walk (the Petal Climb, the Rim, the Growing
 ##               Wood, the Blossom Cathedral, the Turning, the Wisteria Walk,
-##               the Blue Thread, the Spring Pool, the Glamour Glade). The mill
-##               side, the groves and the river are still the fabric's.
+##               the Blue Thread, the Spring Pool, the Glamour Glade) and
+##               CourtValeMill the mill side (the Tending, the orchard and its
+##               pond, the Stream Steps, the Mill Fall, the Fence Line, the Bee
+##               Meadow). The groves and the river are still the fabric's.
 ## Pink is kept overhead and blue on the ground; white and blue trees are
 ## signs (a way divides; something is hidden near) and the fabric never plants one.
 
@@ -31,9 +33,6 @@ const WATER := {
 	&"spring_pool": "res://world/spring_court/wider/fx/materials/mat_water_jade.tres",
 	&"mill_pond": "res://world/spring_court/wider/fx/materials/mat_water_jade.tres",
 }
-## The Bee Meadow (a place to come): the fabric leaves it to the grass.
-const BEE_MEADOW := Vector2(758.0, 812.0)
-const BEE_MEADOW_RADIUS := 50.0
 
 ## The wood's dialects.
 enum Part { RIM, WEST, HEART, NORTH_EAST, EAST, RIVER, SOUTH }
@@ -83,6 +82,10 @@ const PATCHES := {
 	"daisy_pink": ["daisy_pink_patch_b", "daisy_pink_patch_a", "daisy_pink_patch_c", "daisy_pink_patch_c"],
 	"spire_pink": ["spire_pink_patch_b", "spire_pink_patch_a", "spire_pink_patch_c", "spire_pink_patch_c"],
 	"spire_blue": ["spire_blue_patch_b", "spire_blue_patch_a", "spire_blue_patch_c", "spire_blue_patch_c"],
+	# the Bee Meadow's: every patch a mix, one colour leading; the thin scatter is all three
+	"meadow_pink": ["meadow_pink_patch_a", "meadow_pink_patch_a", "meadow_mix_patch_b", "meadow_mix_patch_b"],
+	"meadow_blue": ["meadow_blue_patch_a", "meadow_blue_patch_a", "meadow_mix_patch_b", "meadow_mix_patch_b"],
+	"meadow_white": ["meadow_white_patch_a", "meadow_white_patch_a", "meadow_mix_patch_b", "meadow_mix_patch_b"],
 }
 ## How thick a swathe's flowers stand in its heart (patches a square metre), by floor.
 const SWATHE := 0.085
@@ -97,7 +100,9 @@ const PETALS := {
 	&"vale_cherry_lilac": "lilac", &"vale_cherry_white": "white", &"nave_cherry": "pink",
 }
 ## How far a wood's fallen petals are drawn (a petal is a pixel by then).
-const PETALS_FAR := 46.0
+const PETALS_FAR := 54.0
+## And its ferns (the stream is ferns from the Listening down to the Mill Fall).
+const FERN_FAR := 100.0
 
 
 ## A way through the vale (a CourtHeight path), measured along itself.
@@ -161,6 +166,9 @@ static func lean_yaw(v: Vector2) -> float:
 static func layers(content: CourtRegionContent) -> Array[ScatterLayer]:
 	var plan := CourtGlenPlanting.Plan.new()
 	plan.content = content
+	plan.litter_far = PETALS_FAR   # (the composed places' petals and the wood's: one layer a colour)
+	plan.fern_far = FERN_FAR
+	plan.far_as_one = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([content.seed, "vale planting"])
 	var walk := CourtValeWalk.new()
@@ -297,8 +305,6 @@ static func _fabric(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, wa
 	for p in cands:
 		if not content.owns(p) or walk.claims(p):
 			continue
-		if p.distance_to(BEE_MEADOW) < BEE_MEADOW_RADIUS:
-			continue
 		var part := part_at(p, wob)
 		var spec: Dictionary = PARTS[part]
 		var drift := _drift(p, content.seed)
@@ -343,7 +349,9 @@ static func _fabric(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, wa
 		var yaw := rng.randf() * TAU
 		if part == Part.RIVER:
 			size = rng.randf_range(sizes[0], sizes[1])
-			form = rng.randi()
+			# a reach of the river is one family of willow, with now and then its sibling
+			# (and a far willow is a draw for every shape in every chunk)
+			form = int(drift.x * 4095.0) + (1 if rng.randi() % 4 == 0 else 0)
 		elif species == DARK:
 			size = rng.randf_range(0.7, 1.3)
 			form = rng.randi() % 3
@@ -436,14 +444,14 @@ class Fields:
 
 
 ## One of a flower's patches for a place in a swathe (depth 1 in its heart, 0 at its edge).
-## (A wood's floor uses three of the four: every patch is a layer, and a layer is a draw for every
-## small chunk in sight.)
+## (A wood's floor uses two of the four, its wide drift and its full patch at every size, and a
+## border three: every patch is a layer, and a layer is a draw for every small chunk in sight.)
 static func patch(kind: String, depth: float, rng: RandomNumberGenerator, floor: bool = false) -> String:
 	var roll := depth + rng.randf_range(-0.3, 0.3)
 	var builds: Array = PATCHES[kind]
 	if floor:
-		return builds[0 if roll > 0.78 else (1 if roll > 0.3 else 3)]
-	return builds[0 if roll > 0.78 else (1 if roll > 0.42 else (2 if roll > 0.16 else 3))]
+		return builds[0 if roll > 0.7 else 1]
+	return builds[0 if roll > 0.72 else (1 if roll > 0.3 else 3)]
 
 
 static func lay(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, kind: String, p: Vector2, depth: float, floor: bool = false) -> void:
@@ -488,7 +496,7 @@ static func _floor(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at:
 		for k in 1 + rng.randi() % 5:
 			var p := at + Vector2.from_angle(rng.randf() * TAU) * crown * sqrt(rng.randf())
 			if not CourtGlenPlanting.water(p):
-				plan.litter(colour, p, rng.randf() * TAU, rng.randf_range(0.8, 1.7), PETALS_FAR)
+				plan.litter(colour, p, rng.randf() * TAU, rng.randf_range(0.8, 1.7))
 	match floor:
 		&"shade":
 			# blue pooled under the closed roof

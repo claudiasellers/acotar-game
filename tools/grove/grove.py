@@ -82,6 +82,7 @@ class Soft:
 # Leaf outlines in leaf space: (along 0..1, half-width as a share of length),
 # one side only, base to tip; the builder mirrors them.
 OUTLINES = {
+    "pad": [(0.12, 0.34), (0.4, 0.5), (0.72, 0.46), (0.94, 0.26)],
     "oak": [(0.22, 0.17), (0.4, 0.1), (0.62, 0.21), (0.8, 0.11)],
     "birch": [(0.3, 0.3), (0.66, 0.17)],
     "hazel": [(0.25, 0.36), (0.6, 0.4), (0.85, 0.22)],
@@ -603,7 +604,7 @@ def anemone(sheet, rng):
         collar = off + UP * hgt * 0.55 + lean * 0.5
         stalk(soft, [off, collar, off + UP * hgt + lean], 0.004, sheet["leaf_deep"], sheet["stem"], 0.1, 0.5)
         turn = rng.uniform(0, math.tau)
-        for j in range(3):   # the collar: three leaves held out level
+        for j in range(sheet.get("collar", 3)):   # the collar: three leaves held out level
             d = heading(turn + j * math.tau / 3, 0.0)
             leaf(soft, OUTLINES["oak"], collar, (d + UP * 0.12).normalized(), UP, sheet["leaf_size"] * rng.uniform(0.85, 1.15),
                  sheet["leaf_deep"], sheet["leaf"], 0.3, (UP + d * 0.2).normalized(), 0.1)
@@ -682,6 +683,36 @@ def spire(sheet, rng):
     return soft
 
 
+def lily(sheet, rng):
+    """A water lily: round pads lying on the water, each with its notch, a few
+    turned up at an edge, and among them one or two cups of pointed petals,
+    pale pink at the tips and deeper in the heart, standing just clear of the
+    water. Its origin is the water's surface."""
+    soft = Soft()
+    for k in range(sheet.get("pads", 5)):
+        a = rng.uniform(0, math.tau)
+        at = heading(a, 0.0) * sheet["spread"] * rng.random() ** 0.6
+        d = heading(rng.uniform(0, math.tau), 0.0)
+        size = sheet["pad"] * rng.uniform(0.7, 1.25)
+        col = mix(sheet["pad_deep"], sheet["pad_light"], rng.random())
+        tip = (d + UP * (0.1 if rng.random() < 0.25 else 0.0)).normalized()
+        leaf(soft, OUTLINES["pad"], at - d * size * 0.5 + UP * (0.012 + 0.004 * k), tip, UP, size, sheet["pad_deep"], col, 0.0, UP, 0.03)
+    for k in range(sheet.get("flowers", 1) + (1 if rng.random() < 0.4 else 0)):
+        at = heading(rng.uniform(0, math.tau), 0.0) * sheet["spread"] * rng.uniform(0.1, 0.6) + UP * 0.03
+        turn = rng.uniform(0, math.tau)
+        r = sheet["flower"] * rng.uniform(0.85, 1.15)
+        for ring, (n, rise, reach, colour) in enumerate(((9, 0.35, 1.0, sheet["petal"]), (7, 0.9, 0.78, sheet["petal_mid"]), (5, 1.8, 0.5, sheet["petal_heart"]))):
+            for j in range(n):
+                d = heading(turn + ring * 0.4 + j * math.tau / n, 0.0)
+                along = (d + UP * rise).normalized()
+                leaf(soft, OUTLINES["petal"], at, along, (UP - d * 0.3).normalized(), r * reach, sheet["petal_heart"], colour, 0.0, (UP + d * 0.6).normalized(), 0.3, 0.05)
+        eye = soft.vert(at + UP * r * 0.2, UP)
+        rim = [soft.vert(at + UP * r * 0.14 + heading(j * math.tau / 5, 0.0) * r * 0.16, UP) for j in range(5)]
+        for j in range(5):
+            soft.face((eye, rim[j], rim[(j + 1) % 5]), (sheet["gold"],) * 3, 0.0, 0.1)
+    return soft
+
+
 def boulder(sheet, rng):
     """A boulder: a water-worn stone, wider than tall, set into the ground. Grey
     with a lilac shade, paler where the light catches its shoulders, dark at its
@@ -746,12 +777,12 @@ def fern(sheet, rng):
         length = sheet["height"] * rng.uniform(0.8, 1.2)
         d = heading(az, 0.0)
         side = Vector((-d.y, d.x, 0.0))
-        at, el = Vector((0, 0, 0)), math.radians(rng.uniform(62, 78))
+        at, el = Vector((0, 0, 0)), math.radians(rng.uniform(*sheet.get("rise", (62, 78))))
         segs = 7
         spine = []
         for s in range(segs + 1):
             spine.append(at.copy())
-            el -= math.radians(rng.uniform(13, 19))
+            el -= math.radians(rng.uniform(*sheet.get("droop", (13, 19))))
             at = at + heading(az, el) * (length / segs)
         for s in range(segs):
             t = (s + 0.5) / segs

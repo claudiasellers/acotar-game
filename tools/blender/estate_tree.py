@@ -48,7 +48,8 @@ FAR_OUT = os.path.join(K.ROOT, "world/spring_court/wider/assets/trees/far")
 COURT = {"pillar_birch": 18.0, "great_oak": 22.0, "great_sycamore": 28.0, "great_elm": 25.0, "aspen_spire": 27.0, "old_thorn": 7.0,
          "thorn_bush": 3.2, "weeping_lady": 36.0, "great_cherry": 15.0,
          # Blossom Vale's (docs/lanes/court-planting-by-place.md, "Blossom Vale")
-         "vale_cherry": 11.0, "nave_cherry": 21.0, "vale_holm": 14.0, "wisteria": 9.5}
+         "vale_cherry": 11.0, "nave_cherry": 21.0, "vale_holm": 14.0, "wisteria": 9.5,
+         "vale_apple": 6.5}
 # the tree limit the game holds models to (tests/unit/manor_estate/test_manor_flora.gd)
 BUDGET = 6000
 UP = Vector((0, 0, 1))
@@ -304,6 +305,22 @@ RECIPES = {
             dict(lean=0.22, clear=0.12, whorls=[(0.12, 2, 0.5, 70, 30, 1), (0.36, 3, 0.46, 52, -16, 1), (0.52, 2, 0.36, 62, -12, 1)],
                  leader=0.64, kink=26, trunk=0.034),
             dict(lean=0.16, clear=0.4, whorls=[(0.4, 4, 0.46, 56, -10, 1), (0.56, 3, 0.4, 64, -8, 1)], leader=0.72, trunk=0.027),
+        ],
+    ),
+    # The orchard apple (the Cider Mill's rows: "the only straight lines in the Vale"). Low and broad
+    # on a short thick bole, kept: you could pick from the ground. Four shapes, because an old orchard
+    # is the same tree grown four ways: the round head; a leaner (along +X) on its propped limb; the
+    # goblet a pruner makes, open in the middle; and an old one, thick and stag-headed.
+    "vale_apple": dict(
+        trunk=0.042, clear=0.22, lean=0.03, flare=2.2, limb=0.7,
+        whorls=[(0.22, 4, 0.5, 40, 14, 1), (0.4, 3, 0.36, 54, 30, 1)],
+        leader=0.56, top=0.1, top_cloud=1.1, kink=30, cloud=0.22, flat=0.6, card=0.19, cover=1.5, rim=0.2,
+        wood=0.14, budget=3400, far_thin=True, sink=0.02,
+        forms=[
+            {},
+            dict(lean=0.2, lean_az=0.0, sweep=0.5, whorls=[(0.2, 3, 0.54, 36, 8, 1), (0.38, 3, 0.36, 50, 24, 1)], kink=38),
+            dict(clear=0.18, whorls=[(0.18, 5, 0.52, 60, 42, 1)], leader=0.34, top_cloud=0.7, kink=22),
+            dict(trunk=0.052, whorls=[(0.24, 3, 0.52, 30, 8, 2), (0.42, 2, 0.3, 48, 24, 0)], leader=0.5, kink=42, flare=2.6),
         ],
     ),
     "willow": dict(

@@ -109,7 +109,32 @@ BOULDER = {"radius": 0.62, "squash": 0.72, "level": 4, "cuts": 6, "stone_deep": 
            "moss_from": 0.52, "moss_cover": 0.92, "lichen": (0.86, 0.87, 0.74)}
 # and the bare ones that stand in the water: no moss, wet-dark
 BOULDER_WET = dict(BOULDER, moss_cover=0.25, stone=(0.62, 0.62, 0.67), stone_light=(0.80, 0.80, 0.80), squash=0.6, level=3)
+# the mill pond's lilies: pads on the water, pink cups among them
+LILY = {"pads": 6, "spread": 0.75, "pad": 0.34, "pad_deep": (0.14, 0.38, 0.30), "pad_light": (0.36, 0.60, 0.40), "flowers": 1, "flower": 0.15,
+        "petal": (1.0, 0.86, 0.91), "petal_mid": (0.98, 0.70, 0.82), "petal_heart": (0.90, 0.50, 0.68), "gold": (0.99, 0.84, 0.36)}
+# the Bee Meadow's flowers (docs/lanes/court-planting-by-place.md, Blossom Vale, 9: "a pastel wildflower
+# meadow, pink and blue and white"): tall daisies that stand in the grass, and every patch a mix with
+# one colour leading, so a drift of pink has blue and white through it and no patch is one stamp
+# (they stand over the sward, which is knee-high: at 0.3 m the meadow was grass with specks in it)
+# (and a stem has one leaf, not a collar of three: in the grass a collar is triangles nobody sees,
+# and a meadow is three thousand patches)
+MEADOW_PINK = dict(DAISY_PINK, height=0.56, petal=0.085, stems=2, collar=1)
+MEADOW_BLUE = dict(MEADOW_PINK, height=0.62, white_deep=(0.42, 0.56, 0.92), white=(0.74, 0.86, 1.0), gold=(0.98, 0.95, 0.80))
+MEADOW_WHITE = dict(MEADOW_PINK, height=0.68, white_deep=(0.86, 0.86, 0.82), white=(1.0, 1.0, 0.97), gold=(0.99, 0.82, 0.30))
+
+
+def meadow_sheet(first, share):
+    """A meadow patch's sheet: `first` leads (0 pink, 1 blue, 2 white) with `share` of the plants."""
+    kinds = [MEADOW_PINK, MEADOW_BLUE, MEADOW_WHITE]
+    weights = [(1.0 - share) / 2.0] * 3
+    weights[first] = share
+    return dict(kinds[first], mix=kinds, weights=weights)
+
+
 FERN = {"fronds": 9, "height": 0.75, "deep": (0.18, 0.44, 0.33), "mid": (0.34, 0.64, 0.42), "light": (0.60, 0.83, 0.50)}
+# a shuttlecock fern, for wet shade (Blossom Vale's Mill Fall and its stream): the fronds go up and
+# arch out at waist height, where the low fern lies in the grass like a rosette
+FERN_TALL = dict(FERN, fronds=11, height=1.3, rise=(72, 84), droop=(7, 11.5))
 
 # plant -> (kind, sheet, form or None). The trees here are studies, built only
 # by name; the glade's floor is what the court uses today.
@@ -162,6 +187,12 @@ PLANTS = {
     "spire_blue_patch_a": ("patch", SPIRE_BLUE, ("spire", 5, 0.34)),
     "spire_blue_patch_b": ("patch", SPIRE_BLUE, ("spire", 9, 0.62)),
     "spire_blue_patch_c": ("patch", SPIRE_BLUE, ("spire", 2, 0.16)),
+    "meadow_pink_patch_a": ("patch", meadow_sheet(0, 0.7), ("meadow", 12, 0.8)),
+    "meadow_blue_patch_a": ("patch", meadow_sheet(1, 0.7), ("meadow", 12, 0.8)),
+    "meadow_white_patch_a": ("patch", meadow_sheet(2, 0.7), ("meadow", 12, 0.8)),
+    "meadow_mix_patch_b": ("patch", meadow_sheet(0, 0.34), ("meadow", 6, 0.62)),
+    "lily_a": ("lily", LILY, None),
+    "lily_b": ("lily", dict(LILY, pads=4, flowers=0, spread=0.55), None),
     "boulder_a": ("boulder", BOULDER, None),
     "boulder_b": ("boulder", BOULDER, None),
     "boulder_c": ("boulder", BOULDER, None),
@@ -170,6 +201,8 @@ PLANTS = {
     "fern_a": ("fern", FERN, None),
     "fern_b": ("fern", FERN, None),
     "fern_c": ("fern", FERN, None),
+    "fern_tall_a": ("fern", FERN_TALL, None),
+    "fern_tall_b": ("fern", FERN_TALL, None),
 }
 STUDIES = {
     "oak_open_a": ("tree", OAK, "open"),
@@ -192,7 +225,8 @@ FAR = {
 FAR["forgetmenot"] = lambda sh: ([sh["deep"], sh["light"], G.mix(sh["leaf"], sh["light"], 0.6), G.mix(sh["leaf"], sh["deep"], 0.55)],
                                  sh["height"] * 0.9)
 FAR["spire"] = lambda sh: ([sh["light"], G.mix(sh["deep"], sh["light"], 0.5), G.mix(sh["leaf"], sh["light"], 0.5), sh["leaf"]], sh["height"] * 0.7)
-SMALL = {"boulder": G.boulder, "forgetmenot": G.forgetmenot, "spire": G.spire, "grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
+FAR["meadow"] = lambda sh: ([sh["white"], G.mix(sh["white_deep"], sh["white"], 0.5), G.mix(sh["leaf"], sh["white"], 0.5), sh["leaf"]], sh["height"] * 0.85)
+SMALL = {"lily": G.lily, "meadow": lambda sheet, rng: G.anemone(rng.choices(sheet["mix"], weights=sheet["weights"])[0], rng), "boulder": G.boulder, "forgetmenot": G.forgetmenot, "spire": G.spire, "grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
 
 
 def build(name, out_dir):

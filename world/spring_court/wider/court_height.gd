@@ -266,6 +266,14 @@ const BROOK_DEPTH := 0.25  # water over the brook bed
 
 ## Lakes: [id, cx, cz, radius, depth (clear, bottomless: a shelf then a steep
 ## drop-off), islet dx, dz, radius]. Levels are found from the shore.
+## Step pools on a brook, in runs: metres along its line at which it steps down; a run's last
+## number ends its last pool. Blossom Vale's Stream Steps: three falls of about 2.4 m between the
+## glade track's ford and the lane's, each with a level reach under it. And its Mill Fall: where the
+## stream came down the bluff as a 60 m chute it now goes over in one fall of 8 m into a level
+## reach cut back into the bluff, a dell with the fall at its head (CourtValeMill dresses them).
+const BROOK_STEPS := {
+	&"vale_stream": [[78.0, 110.0, 142.0, 172.0], [229.0, 250.0]],
+}
 const LAKES := [
 	[&"looking_lake", -1250.0, -140.0, 85.0, 28.0, -20.0, -15.0, 14.0],
 	[&"pond_of_watchers", -1520.0, -400.0, 46.0, 22.0, 0.0, 0.0, 0.0],
@@ -285,6 +293,9 @@ const LAKES := [
 const LAKE_SHORES := {
 	&"looking_lake": [26.0, 0.1, 0.42],
 	&"willow_mere": [12.0, 0.12, 0.35],
+	# (the mill pond lay 3 m down a sheer pale wall on every side but the south: a mill pond is a
+	# brimming thing, its banks turf to the water)
+	&"mill_pond": [8.0, 0.09, 0.34],
 }
 
 # --- ways ---------------------------------------------------------------------
@@ -1384,6 +1395,23 @@ static func _build() -> void:
 					lv[k] = minf(lv[k], _lake_level[li] - 0.05)
 		for k in range(1, line.size()):
 			lv[k] = minf(lv[k], lv[k - 1])
+		# Step pools (BROOK_STEPS): between two steps the water lies level, at the level it would
+		# have run down to by the lower one (so the reach is cut into the ground, never held over
+		# it), and at each step it falls in one stride what the whole reach would have fallen.
+		if BROOK_STEPS.has(BROOKS[bi][0]):
+			var along := PackedFloat32Array()
+			along.resize(line.size())
+			for k in range(1, line.size()):
+				along[k] = along[k - 1] + line[k].distance_to(line[k - 1])
+			for steps: Array in BROOK_STEPS[BROOKS[bi][0]]:
+				for si in steps.size() - 1:
+					var foot := -1
+					for k in line.size():
+						if along[k] <= float(steps[si + 1]):
+							foot = k
+					for k in line.size():
+						if foot >= 0 and along[k] > float(steps[si]) and k < foot:
+							lv[k] = lv[foot]
 		# Where it meets the Thornwater it stands at least at the river's level.
 		var end := line[line.size() - 1]
 		var near := _river_nearest(end.x, end.y)

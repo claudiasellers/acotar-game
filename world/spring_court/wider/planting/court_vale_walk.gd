@@ -87,6 +87,8 @@ var _bounds := Rect2()
 var fork := 0.0
 var ford := 0.0
 var walk_end := 0.0
+## The mill side (CourtValeMill): laid with the walk, because it goes on from the walk's lane.
+var mill: CourtValeMill
 
 
 func lay(c: CourtRegionContent) -> void:
@@ -114,6 +116,8 @@ func lay(c: CourtRegionContent) -> void:
 	for p in track.pts:
 		_bounds = _bounds.expand(p)
 	_bounds = _bounds.expand(GLADE).expand(POOL).grow(CLIMB_BARE + 45.0)
+	mill = CourtValeMill.new()
+	mill.lay(self)
 
 
 static func _thin(w: Way) -> Way:
@@ -132,7 +136,11 @@ func ready() -> bool:
 
 ## Whether a composed place holds p: the fabric plants nothing there.
 func claims(p: Vector2) -> bool:
-	if not ready() or not _bounds.has_point(p):
+	if not ready():
+		return false
+	if mill != null and mill.claims(p):
+		return true
+	if not _bounds.has_point(p):
 		return false
 	if p.distance_to(POOL) < 31.0 or p.distance_to(GLADE) < GLADE_RADIUS + 12.0:
 		return true
@@ -158,6 +166,8 @@ func plant(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 	_thread(plan, rng)
 	_pool(plan, rng)
 	_glade(plan, rng)
+	if mill != null:
+		mill.plant(plan, rng)
 
 
 # --- A: the Petal Climb, and 1: the Rim ----------------------------------------------
@@ -313,7 +323,7 @@ func _cathedral(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> voi
 					for k in 1 + rng.randi() % 5:
 						var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.4, 4.0)
 						if CourtGlenPlanting.growable(q, 1.5):
-							plan.fern(rng.randi(), q, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
+							plan.fern(rng.randi() % 2, q, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
 			else:
 				var form: int = [Form.UMBRELLA, Form.WIDE, Form.OLD, Form.WEEPING, Form.TWIN, Form.TALL][rng.randi() % 6]
 				plan.tree(&"vale_cherry", form, p, rng.randf() * TAU, rng.randf_range(1.0, 1.42))
@@ -514,7 +524,7 @@ static func beds(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, edge:
 						plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.8, 1.4))
 				"green":
 					if rng.randf() < 0.45 and CourtGlenPlanting.growable(p, 1.0):
-						plan.fern(rng.randi(), p, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
+						plan.fern(rng.randi() % 2, p, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
 					else:
 						plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.9, 1.6))
 		# long grass at the back of most beds, where the border gives way to the wood
@@ -615,7 +625,7 @@ func _pool(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 			# between the heaps the bank is fern and moss
 			var q := _round_pool(a + rng.randf_range(-0.08, 0.08), POOL_RADIUS + rng.randf_range(1.2, 3.4))
 			if CourtGlenPlanting.growable(q, 0.6):
-				plan.fern(rng.randi(), q, rng.randf() * TAU, rng.randf_range(1.0, 1.9))
+				plan.fern(rng.randi() % 2, q, rng.randf() * TAU, rng.randf_range(1.0, 1.9))
 		a += rng.randf_range(0.13, 0.24)
 	# the fall: a great stone either side of the notch, a low sill between them that the water
 	# slides over (CourtValeWalk.cascades), and one behind, so it comes out of the heap and not off a bank
@@ -638,9 +648,9 @@ func _pool(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 			continue
 		var p := _round_pool(a, POOL_RADIUS + rng.randf_range(1.6, 7.0))
 		if k % 3 == 0:
-			plan.plant(&"moss_mound", p, rng.randf() * TAU, rng.randf_range(1.0, 1.9), 220.0, false)
+			plan.plant(&"moss_mound", p, rng.randf() * TAU, rng.randf_range(1.0, 1.9), 140.0, false)
 		elif CourtGlenPlanting.growable(p, 1.0):
-			plan.fern(rng.randi(), p, rng.randf() * TAU, rng.randf_range(1.0, 1.8))
+			plan.fern(rng.randi() % 2, p, rng.randf() * TAU, rng.randf_range(1.0, 1.8))
 	# a pink bough over the water from either side of the fall
 	# (one leaning out over it, one wide and low on the other bank)
 	var east := _round_pool(-0.55, 14.5)
@@ -706,6 +716,7 @@ static func effects(content: CourtRegionContent) -> Array:
 	walk.lay(content)
 	if not walk.ready():
 		return out
+	out.append_array(CourtValeMill.effects(content))
 	var rim := walk.lane.at(RIM_FROM + 6.0)
 	out.append([&"fx_cherry_petals", Vector3(rim.x, 3.0, rim.y)])
 	var s := GROW_TO + 18.0
@@ -722,6 +733,12 @@ static func effects(content: CourtRegionContent) -> Array:
 
 ## The Spring Pool's little fall: over the boulders on its north side, into the water.
 static func cascades(content: CourtRegionContent) -> Array[Dictionary]:
+	var all := _pool_cascade(content)
+	all.append_array(CourtValeMill.cascades(content))
+	return all
+
+
+static func _pool_cascade(content: CourtRegionContent) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	if not content.owns(POOL):
 		return out
