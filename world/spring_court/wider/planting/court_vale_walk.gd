@@ -15,17 +15,24 @@ extends RefCounted
 ##                          your shoulder, then twice your height, then four
 ##                          times, blush deepening to pink. A window south to
 ##                          the Bee Tower; a low mass of blossom on the verge.
-##   2  the Blossom         giant cherries in two rows, a dark colonnade under
-##      Cathedral           one pink ceiling, an aisle row behind each and dark
-##                          trees behind those. Petals lie the length of the
-##                          nave and fall in it; blue at every column's foot.
+##   2  the Blossom         giant cherries in pairs across the lane, a dark
+##      Cathedral           colonnade under one pink ceiling: wide bays and
+##                          close piers, the great trees at the great beats
+##                          (CourtValePlanting.rhythm); the aisle and the wall
+##                          behind are the same figure an octave down each.
+##                          Petals lie the length of the nave and fall in it;
+##                          blue pools in the wide bays.
 ##   C  the Turning         the fork. One white tree (a way divides here),
 ##                          petals of three colours under it.
 ##   3  the Wisteria Walk   the glade track under arched boughs hung with
-##                          flower, pink at the fork turning lilac then blue-
-##                          lilac; either side a border of daisy cushions,
-##                          pink and powder-blue spires in runs, long grass
-##                          behind, and mounds of rose and blue at its back.
+##                          flower, pink at the fork turning lilac, blue at
+##                          the water, lilac again: a roof with light let in
+##                          at a family of intervals, the great trees by the
+##                          windows and leaning to them. Either side one
+##                          border the whole way: a ribbon of daisy cushions,
+##                          pink and powder-blue spires in drifts that cross
+##                          the track, deep where a window lights them, long
+##                          grass behind, mounds of blue at a window's back.
 ##   D  the Blue Thread     at the ford the border opens upstream, a blue tree
 ##                          stands by (something is hidden near), and
 ##                          forget-me-nots run up both banks.
@@ -54,17 +61,32 @@ const GROW_TO := 340.0
 const CLIMB_BARE := 78.0
 ## The Rim's two saplings, on the knolls' shoulders.
 const RIM_SAPLINGS := [Vector2(707.0, 710.0), Vector2(731.0, 684.0)]
-## The Cathedral: its columns stand this far off the lane's middle and this far
-## apart along it; the aisle rows and the dark trees behind them.
+## The Cathedral: its columns stand this far off the lane's middle, in bays no longer than
+## NAVE_BAY (CourtValePlanting.rhythm: 6.7 to 17.5 m, a long bay beside a short one); the aisle
+## trees and the wall behind them are the same figure an octave down, AISLE_OFF and WALL_OFF out.
 const NAVE_OFF := 7.0
-const NAVE_STEP := 12.0
+const NAVE_BAY := 17.5
 const AISLE_OFF := 17.5
 const WALL_OFF := 27.0
-## The Wisteria Walk: a pair every WALK_STEP metres, trunks WALK_OFF from the
-## track's middle, from WALK_FROM along it.
+const WALL_GRAIN := 10.5
+## The Wisteria Walk, from WALK_FROM along the track, trunks about WALK_OFF from its middle. It is
+## cut into phrases no longer than WALK_PHRASE and each phrase, on each side for itself, into
+## trees no further apart than WALK_GRAIN. At a phrase's first cut the roof opens (a window: no
+## tree within WINDOW of it on either side); at its second cuts it opens on one side
+## (HALF_WINDOW); at the cuts below those a pair stands face to face.
 const WALK_FROM := 16.0
-const WALK_STEP := 8.0
 const WALK_OFF := 3.7
+const WALK_PHRASE := 30.0
+const WALK_GRAIN := 7.5
+const WINDOW := 5.0
+const HALF_WINDOW := 4.0
+const FORD_WINDOW := 7.0
+## The borders: how deep under a closed roof and in a window's light, and how thick they stand
+## (patches a square metre; cushions a metre of the edge).
+const BORDER_SHADE := 2.8
+const BORDER_LIGHT := 6.2
+const BORDER_THICK := 1.9
+const RIBBON_THICK := 1.7
 ## The Spring Pool: the side you come by (bearing from the pool, +z is south)
 ## and the half-angle kept open there.
 const POOL_DOOR := PI * 0.5
@@ -89,6 +111,11 @@ var ford := 0.0
 var walk_end := 0.0
 ## The mill side (CourtValeMill): laid with the walk, because it goes on from the walk's lane.
 var mill: CourtValeMill
+## The walk's wisterias as planted, Vector3(along the track, side, size): the borders ask them for the light.
+var _hung: Array[Vector3] = []
+## Its windows, Vector3(along, half width, side: 0 both, or the one side it opens on).
+var _windows: Array[Vector3] = []
+var _tone: FastNoiseLite
 
 
 func lay(c: CourtRegionContent) -> void:
@@ -160,14 +187,15 @@ func plant(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 	_climb(plan, rng)
 	_rim(plan, rng)
 	_growing(plan, rng)
-	_cathedral(plan, rng)
-	_turning(plan, rng)
-	_wisteria(plan, rng)
-	_thread(plan, rng)
-	_pool(plan, rng)
-	_glade(plan, rng)
+	# (from here each place has its own dice: CourtValePlanting.dice)
+	_cathedral(plan, CourtValePlanting.dice(content, "cathedral"))
+	_turning(plan, CourtValePlanting.dice(content, "turning"))
+	_wisteria(plan, CourtValePlanting.dice(content, "wisteria"))
+	_thread(plan, CourtValePlanting.dice(content, "thread"))
+	_pool(plan, CourtValePlanting.dice(content, "pool"))
+	_glade(plan, CourtValePlanting.dice(content, "glade"))
 	if mill != null:
-		mill.plant(plan, rng)
+		mill.plant(plan, CourtValePlanting.dice(content, "mill"))
 
 
 # --- A: the Petal Climb, and 1: the Rim ----------------------------------------------
@@ -287,69 +315,95 @@ func nave_to() -> float:
 
 
 func _cathedral(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
-	var blue := FastNoiseLite.new()   # where the nave's blue pools (the floor is not striped with it)
-	blue.seed = plan.content.seed + 23
-	blue.frequency = 0.045
-	var build := rng.randi()
-	var s := GROW_TO + 5.0
-	while s < nave_to():
+	var from := GROW_TO + 5.0
+	var to := nave_to()
+	# The columns: a pair faces across the lane at every mark of the nave's rhythm, so the bays come
+	# long and short (a wide bay, then piers standing close) and no two bays in a row are one bay.
+	# What a column is goes by its depth in the rhythm, not by dice: the great beats are the great
+	# trees, standing a little further back, and every column of a depth is the same build of the
+	# four, its partner across the lane the next build (siblings, not twins).
+	var columns := CourtValePlanting.rhythm(from, to, NAVE_BAY, rng)
+	columns.push_front(Vector2(from, 1.0))
+	columns.append(Vector2(to, 1.0))
+	var sway := FastNoiseLite.new()   # a column stands a little on or back of its place, as its neighbours do
+	sway.seed = plan.content.seed + 29
+	sway.frequency = 1.0 / 40.0
+	for k in columns.size():
+		var s := columns[k].x
+		var depth := int(columns[k].y)
+		var size: float = [1.15, 1.08, 1.0, 0.94][mini(depth, 3)]
 		for side: float in [-1.0, 1.0]:
-			# the columns: this is the one place in the wood that is set out, a pair facing across
-			# the lane every twelve metres. But no two are one tree: four builds, each its own girth.
-			var p := lane.beside(s + rng.randf_range(-0.7, 0.7), side, NAVE_OFF + rng.randf_range(-0.45, 0.45))
-			build += 1 + rng.randi() % 2
-			plan.tree(&"nave_cherry", build, p, rng.randf() * TAU, rng.randf_range(0.92, 1.1))
-			# the aisle behind is the wood's again: a tall one most steps, sometimes none, and
-			# where there is none a weeper or a wide old cherry fills under the roof
-			var a := lane.beside(s + NAVE_STEP * 0.5 + rng.randf_range(-2.0, 2.0), side, AISLE_OFF + rng.randf_range(-2.4, 2.4))
-			var roll := rng.randf()
-			if roll < 0.62:
-				build += 1
-				plan.tree(&"nave_cherry", build, a, rng.randf() * TAU, rng.randf_range(0.72, 0.92))
-			elif roll < 0.86:
-				plan.tree(&"vale_cherry", Form.WEEPING if rng.randf() < 0.5 else Form.OLD, a, rng.randf() * TAU, rng.randf_range(1.15, 1.4))
-		s += NAVE_STEP
-	# the walls: behind the aisles the wood's own cherries, lower, in every shape, their crowns filling
-	# the height under the nave's ceiling, and dark trees among them in twos and threes: between the
-	# columns you see blossom and shade, not sky
-	s = GROW_TO + 2.0
-	var dark_run := 0
-	while s < nave_to() + 8.0:
+			var along := s + 1.1 * sway.get_noise_2d(s, 40.0 * side)
+			var p := lane.beside(along, side, NAVE_OFF + (size - 1.0) * 3.2 + 0.5 * sway.get_noise_2d(s * 2.0, 90.0 * side))
+			plan.tree(&"nave_cherry", depth + (1 if side > 0.0 else 0), p, rng.randf() * TAU, size * rng.randf_range(0.98, 1.03))
+	# The aisles are the nave's figure an octave down: every bay is cut again at its golden section,
+	# and what stands there behind the columns goes by the bay. A wide bay has room for a nave tree
+	# of the second size; a middling one is filled under the roof by a wide old cherry or a weeper;
+	# where the piers stand close there is nothing behind them, and it is dark.
+	for k in columns.size() - 1:
+		var lo := columns[k].x
+		var bay := columns[k + 1].x - lo
 		for side: float in [-1.0, 1.0]:
-			var p := lane.beside(s + rng.randf_range(-2.5, 2.5), side, WALL_OFF + rng.randf_range(-2.6, 4.0))
-			if dark_run > 0 or rng.randf() < 0.2:
-				dark_run = (dark_run - 1) if dark_run > 0 else rng.randi() % 3
-				if plan.tree(CourtValePlanting.DARK, rng.randi() % 3, p, rng.randf() * TAU, rng.randf_range(0.85, 1.3)):
-					for k in 1 + rng.randi() % 5:
+			var cut := 0.618 if (k % 2 == 0) == (side > 0.0) else 0.382
+			var a := lane.beside(lo + bay * cut, side, AISLE_OFF + (1.6 if bay > 13.0 else -0.8))
+			if bay > 13.0:
+				plan.tree(&"nave_cherry", k + (2 if side > 0.0 else 0), a, rng.randf() * TAU, lerpf(0.78, 0.92, clampf((bay - 13.0) / 4.5, 0.0, 1.0)))
+			elif bay > 9.0:
+				plan.tree(&"vale_cherry", Form.OLD if (k % 2 == 0) == (side > 0.0) else Form.WEEPING, a, rng.randf() * TAU, rng.randf_range(1.18, 1.36))
+	# The walls, an octave down again: the wood's own cherries, lower, their crowns filling the height
+	# under the nave's ceiling, greater at the great marks and further back at the small ones. Behind
+	# a wide bay they are blossom, and the bay glows; behind close piers they are the dark tree, so
+	# the dark comes in twos and threes where the columns crowd, and between the columns you see
+	# blossom and shade, not sky.
+	for side: float in [-1.0, 1.0]:
+		for mark in CourtValePlanting.rhythm(from - 3.0, to + 8.0, WALL_GRAIN, rng):
+			var depth := int(mark.y)
+			var p := lane.beside(mark.x, side, WALL_OFF + 1.1 * (depth - 2) + rng.randf_range(-0.6, 0.6))
+			if _bay(columns, mark.x) < 10.0:
+				if plan.tree(CourtValePlanting.DARK, depth, p, rng.randf() * TAU, lerpf(1.3, 0.85, clampf(depth / 4.0, 0.0, 1.0))):
+					for j in 2 + depth:
 						var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.4, 4.0)
 						if CourtGlenPlanting.growable(q, 1.5):
 							plan.fern(rng.randi() % 2, q, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
 			else:
-				var form: int = [Form.UMBRELLA, Form.WIDE, Form.OLD, Form.WEEPING, Form.TWIN, Form.TALL][rng.randi() % 6]
-				plan.tree(&"vale_cherry", form, p, rng.randf() * TAU, rng.randf_range(1.0, 1.42))
-		s += rng.randf_range(7.5, 11.5)
+				var form: int = [Form.WIDE, Form.OLD, Form.UMBRELLA, Form.TWIN, Form.WEEPING, Form.TALL][mini(depth, 5)]
+				plan.tree(&"vale_cherry", form, p, rng.randf() * TAU, lerpf(1.42, 1.0, clampf(depth / 4.0, 0.0, 1.0)) * rng.randf_range(0.96, 1.04))
 	# the nave's floor: petals the whole length of it, thickest down the middle, drifted to one side
 	# and the other as the wind left them
-	s = GROW_TO
-	while s < nave_to() + 4.0:
-		var drift := 2.4 * sin(s * 0.11)
+	var s := GROW_TO
+	while s < to + 4.0:
+		var drift := 5.0 * sway.get_noise_2d(s * 1.6, 200.0)
 		for k in 8 + rng.randi() % 8:
 			var p := lane.beside(s + rng.randf_range(-0.6, 0.6), 1.0, drift + rng.randfn(0.0, 6.5))
 			plan.litter("pink", p, rng.randf() * TAU, rng.randf_range(0.9, 2.0))
 		s += 1.2
-	# and blue: pooled in the aisles and round the columns' feet where the field has it, a long
-	# pool here, a column standing clear of it there
+	# and blue: it pools where the field has it, a great pool with lesser ones off it and specks off
+	# those, and it has it most in the wide bays, where the light comes down; close piers stand clear
+	var blue := FastNoiseLite.new()
+	blue.seed = plan.content.seed + 23
+	blue.frequency = 0.04
+	blue.fractal_type = FastNoiseLite.FRACTAL_FBM
+	blue.fractal_octaves = 3
 	s = GROW_TO - 2.0
-	while s < nave_to() + 6.0:
+	while s < to + 6.0:
+		var wide := clampf((_bay(columns, s) - 8.0) / 8.0, 0.0, 1.0)
 		for k in 16:
 			var off := rng.randf_range(NAVE_OFF - 2.6, WALL_OFF - 3.0) * (1.0 if rng.randf() < 0.5 else -1.0)
 			var p := lane.beside(s + rng.randf_range(-0.8, 0.8), 1.0, off)
-			var over := blue.get_noise_2d(p.x, p.y) + 0.12
+			var over := blue.get_noise_2d(p.x, p.y) + 0.02 + 0.2 * wide
 			if over < 0.0 or rng.randf() > 0.3 + 0.7 * clampf(over / 0.3, 0.0, 1.0):
 				continue
 			if CourtGlenPlanting.growable(p, 1.0) and CourtLandHabitats.path_distance(p.x, p.y) > 2.4:
 				CourtValePlanting.lay(plan, rng, "skybell", p, clampf(over / 0.3, 0.0, 1.0), true)
 		s += 1.6
+
+
+## How long the bay is that `s` along the lane lies in (between two columns).
+static func _bay(columns: Array[Vector2], s: float) -> float:
+	for k in columns.size() - 1:
+		if s <= columns[k + 1].x:
+			return columns[k + 1].x - columns[k].x
+	return NAVE_BAY
 
 
 ## Blue gathered at one tree's foot (a sign tree's: the wood's own blue lies in swathes): skybells,
@@ -390,75 +444,168 @@ func _turning(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 
 # --- 3: the Wisteria Walk, and D: the Blue Thread --------------------------------------
 
-## The wisteria that hangs at t along the track: pink at the fork, turning
-## lilac, then blue-lilac toward the ford and past it.
-static func _hanging(t: float, k: int) -> StringName:
-	if t < 38.0:
-		return &"wisteria_pink" if t < 26.0 or k % 2 == 0 else &"wisteria"
-	if t < 74.0:
-		return &"wisteria"
-	return &"wisteria_blue" if k % 3 == 1 else &"wisteria"
+## The wisteria that hangs at t along the track: pink at the fork, lilac between, blue-lilac
+## where the walk comes to the water, lilac again to the glade. The colours change the way a drift
+## ends, not at a line: a run of one, then an outlier or two of the next before it takes over.
+func _hanging(t: float) -> StringName:
+	var n := _tone.get_noise_1d(t)
+	if t + 34.0 * n < 44.0:
+		return &"wisteria_pink"
+	if absf(t - ford) + 30.0 * n < 34.0:
+		return &"wisteria_blue"
+	return &"wisteria"
 
 
 func _wisteria(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
-	var k := 0
-	var t := WALK_FROM
-	while t < walk_end:
-		k += 1
-		# toward the glade the pairs become single trees on alternate sides: the tunnel thins before it opens
-		var thinning := t > walk_end - 42.0
+	_tone = FastNoiseLite.new()
+	_tone.seed = plan.content.seed + 31
+	_tone.frequency = 1.0 / 45.0
+	_tone.fractal_type = FastNoiseLite.FRACTAL_FBM
+	_tone.fractal_octaves = 3
+	_hung.clear()
+	_windows.clear()
+	# The ford is the walk's great window, open to the sky and to the water: and it is as wide as the
+	# land keeps it, for the head spring's own ground lies across the track beyond the water and no
+	# tree may stand on it. So the walk is two tunnels with the ford's light between them, and its
+	# rhythm is cut to what can be planted. The glade the walk ends in is a window too.
+	var gap := Vector2(ford - FORD_WINDOW, ford + FORD_WINDOW)
+	while gap.x > WALK_FROM + 20.0 and _kept(gap.x - 3.0):
+		gap.x -= 3.0
+	while gap.y < walk_end - 20.0 and _kept(gap.y + 3.0):
+		gap.y += 3.0
+	gap += Vector2(-3.0, 3.0)   # (the first ground either way that a tree can stand on)
+	_windows.append(Vector3((gap.x + gap.y) * 0.5, (gap.y - gap.x) * 0.5, 0.0))
+	_windows.append(Vector3(walk_end + 12.0, 12.0, 0.0))
+	var thin_from := walk_end - 26.0
+	# marks: [along, side, role, depth]. Role 0 a pair's tree, 1 one that stands alone at a mark, 2 the rest.
+	var marks: Array = []
+	var halves := 0
+	for stretch: Vector2 in [Vector2(WALK_FROM, gap.x), Vector2(gap.y, walk_end)]:
+		var phrases := CourtValePlanting.rhythm(stretch.x, stretch.y, WALK_PHRASE, rng)
+		var cuts: Array[float] = [stretch.x]
+		for m in phrases:
+			cuts.append(m.x)
+			match int(m.y):
+				0:
+					_windows.append(Vector3(m.x, WINDOW, 0.0))
+				1:
+					# the roof opens on one side, turn about; on the other one tree stands at the mark
+					halves += 1
+					var open_side := 1.0 if halves % 2 == 0 else -1.0
+					_windows.append(Vector3(m.x, HALF_WINDOW, open_side))
+					marks.append([m.x, -open_side, 1, 0])
+				_:
+					for side: float in [-1.0, 1.0]:
+						marks.append([m.x, side, 0, 0])
+		cuts.append(stretch.y)
+		# a pair at the walk's mouth, and one either side of the ford
 		for side: float in [-1.0, 1.0]:
-			if thinning and (k % 2 == 0) == (side > 0.0):
+			marks.append([stretch.x if stretch.x < ford else stretch.x + 0.5, side, 0, 0])
+			if stretch.y < ford:
+				marks.append([stretch.y - 0.5, side, 0, 0])
+		# between the phrases' marks each side keeps its own time
+		for side: float in [-1.0, 1.0]:
+			for k in cuts.size() - 1:
+				for m in CourtValePlanting.rhythm(cuts[k], cuts[k + 1], WALK_GRAIN, rng):
+					marks.append([m.x, side, 2, int(m.y)])
+	for mark: Array in marks:
+		var t: float = mark[0]
+		var side: float = mark[1]
+		var role: int = mark[2]
+		var depth: int = mark[3]
+		# toward the glade the walk thins the way it was made: it loses its smallest marks first
+		if role == 2 and t > thin_from and depth > 1 - int((t - thin_from) / 13.0):
+			continue
+		# the nearest window that opens over this side: how far its edge is, and which way it lies
+		var light := INF
+		var toward := 0.0
+		var inside := false
+		for w in _windows:
+			if w.z != 0.0 and w.z != side:
 				continue
-			# not a row of posts: each stands a little on or back, nearer or further, in one of four
-			# shapes and its own size, and now and then one is missing and the light comes in
-			if not thinning and rng.randf() < 0.1:
-				continue
-			var p := track.beside(t + rng.randf_range(-1.8, 1.8) + (1.5 if side > 0.0 else 0.0), side, WALK_OFF + rng.randf_range(-0.3, 1.1))
-			if CourtHeight.distance_to_brook(p.x, p.y) < 7.0:
-				continue   # the ford stays open to the sky and to the water
-			# it leans in over the track, a little along it
-			var across := (track.at(t) - p).normalized().rotated(rng.randf_range(-0.45, 0.45))
-			# (the pink ones wear two of the four shapes and the blue the other two: a layer is a draw)
-			var species := _hanging(t, k)
-			var shape := rng.randi() % 4
-			if species == &"wisteria_pink":
-				shape = shape % 2
-			elif species == &"wisteria_blue":
-				shape = 2 + shape % 2
-			plan.tree(species, shape, p, CourtValePlanting.lean_yaw(across), rng.randf_range(0.82, 1.18))
-		t += WALK_STEP * rng.randf_range(0.8, 1.25) * (1.25 if thinning else 1.0)
+			var d := absf(t - w.x) - w.y
+			if d < 0.0 and role != 1:
+				inside = true
+			if d < light:
+				light = d
+				toward = signf(w.x - t)
+		if inside:
+			continue
+		light = maxf(light, 0.0)
+		# A tree by a window has had the light all its life: it is the greatest, and it leans to it.
+		# Deep in a phrase they are slighter and go straight up. So size and lean change along the
+		# walk as the light does, neighbour like neighbour, and not tree by tree.
+		var size := lerpf(1.24, 0.84, smoothstep(0.0, 16.0, light)) * (1.0 - 0.04 * depth) * rng.randf_range(0.97, 1.03)
+		if role == 0:
+			size = maxf(size, 1.02)
+		var p := track.beside(t, side, WALK_OFF + 0.15 + 1.6 * (size - 0.84))
+		if CourtHeight.distance_to_brook(p.x, p.y) < 7.0:
+			continue
+		var pull := toward * (1.0 - smoothstep(0.0, 12.0, light))
+		var lean := ((track.at(t) - p).normalized() + track.dir(t) * pull * 0.75).normalized()
+		# the shape goes by what the tree is: a pair's is the arch, a window's the low one that
+		# reaches furthest over, the rest the tall straight one and now and then the twin
+		# (the pink wear the first two shapes of the four and the blue the other two: a layer is a draw)
+		var species := _hanging(t)
+		var shape := 0 if role == 0 else (1 if light < 3.5 else (3 if depth % 2 == 0 else 2))
+		if species == &"wisteria_pink":
+			shape = shape % 2
+		elif species == &"wisteria_blue":
+			shape = 2 + shape % 2
+		if plan.tree(species, shape, p, CourtValePlanting.lean_yaw(lean), size):
+			_hung.append(Vector3(t, side, size))
 	_borders(plan, rng)
-	# behind the borders: mounds of rose and blue in ones, twos and threes, and between the groups a
-	# weeping cherry in the walk's own lilac or a young one coming up
-	t = WALK_FROM - 4.0
+	# Behind the borders, where a window lets the sun down: mounds of blue as a family, one great
+	# and the rest lesser the further from it, one of rose among them at a whole window; and through
+	# a whole window, set back, a weeping cherry in the walk's own lilac.
 	var n := 0
-	while t < walk_end - 6.0:
+	for w in _windows:
+		if w.y > WINDOW + 0.1:
+			continue   # (the ford's and the glade's are not the walk's to dress here)
+		n += 1
 		for side: float in [-1.0, 1.0]:
-			n += 1
-			var p := track.beside(t + rng.randf_range(-3.0, 3.0) + (5.5 if side > 0.0 else 0.0), side, rng.randf_range(8.0, 11.0))
-			if CourtHeight.distance_to_brook(p.x, p.y) < 6.0 or p.distance_to(POOL) < 22.0:
+			if w.z != 0.0 and w.z != side:
 				continue
-			var roll := rng.randf()
-			if roll < 0.14:
-				plan.tree(&"vale_cherry_lilac", Form.WEEPING if rng.randf() < 0.6 else Form.YOUNG, p, rng.randf() * TAU, rng.randf_range(0.5, 0.95))
-				continue
-			var species: StringName = &"mound_blue" if n % 3 != 0 else &"mound_rose"
-			for m in 1 + rng.randi() % 3:
-				var q := p + Vector2.from_angle(rng.randf() * TAU) * (2.2 * m)
-				if CourtLandHabitats.path_distance(q.x, q.y) > 6.5:
-					plan.shrub(species, n + m, q, rng.randf() * TAU, rng.randf_range(0.6, 1.35) * (1.0 - 0.18 * m))
-		t += rng.randf_range(9.0, 16.0)
+			var count := 4 if w.z == 0.0 else 2
+			var turn := 1.0 if (n % 2 == 0) == (side > 0.0) else -1.0
+			for m in count:
+				var step := (0.0 if m == 0 else (2.9 if m == 1 else (-2.6 if m == 2 else 5.4))) * turn
+				var q := track.beside(w.x + step + rng.randf_range(-0.5, 0.5), side, 10.6 + 0.7 * m + rng.randf_range(-0.4, 0.4))
+				if CourtHeight.distance_to_brook(q.x, q.y) < 6.0 or q.distance_to(POOL) < 22.0 or CourtLandHabitats.path_distance(q.x, q.y) < 6.5:
+					continue
+				plan.shrub(&"mound_rose" if (w.z == 0.0 and m == 1) else &"mound_blue", n + m, q, rng.randf() * TAU, [1.35, 1.0, 0.8, 0.62][m])
+			if w.z == 0.0 and (n % 2 == 0) == (side > 0.0):
+				var back := track.beside(w.x - 1.5 * turn, side, 15.5)
+				if CourtHeight.distance_to_brook(back.x, back.y) > 6.0 and back.distance_to(POOL) > 22.0:
+					plan.tree(&"vale_cherry_lilac", Form.WEEPING, back, rng.randf() * TAU, 0.95)
 
 
-## The borders (the owner's first picture), as a gardener would set them and a spring would loosen
-## them: bed after bed, each its own thing and its own length and depth, never the same mix for
-## two metres. A bed is one of:
-##   spires   a stand of one colour, short at the front and tall at the back, daisies at its feet
-##   cushion  daisies right across the bed, a few spires of the other colour standing out of them
-##   mixed    pink and blue in ones and twos with long grass through them
-##   green    a rest for the eye: fern and long grass, no flower
-##   breath   turf to the track's edge and one clump alone on it
+## Whether no tree may stand beside the track at t, on one side or the other (the land's kept
+## ground, or the water).
+func _kept(t: float) -> bool:
+	for side: float in [-1.0, 1.0]:
+		var p := track.beside(t, side, WALK_OFF + 0.5)
+		if CourtLandHabitats.keep_open(p.x, p.y) or CourtHeight.distance_to_brook(p.x, p.y) < 7.0:
+			return true
+	return false
+
+
+## How much sky the walk's roof lets down at t along the track on one side: 1 in a window, 0 under
+## trees standing close. (A wide gap between two trees is a small window of its own.)
+func _light(t: float, side: float) -> float:
+	var sum := 0.0
+	for at: float in [t - 2.0, t, t + 2.0]:
+		var cover := 0.0
+		for tree in _hung:
+			var reach := 5.2 * tree.z
+			var d := absf(tree.x - at)
+			if d < reach:
+				cover += (1.0 - d / reach) * (1.0 if tree.y == side else 0.45)
+		sum += 1.0 - clampf(cover / 1.3, 0.0, 1.0)
+	return sum / 3.0
+
+
+## The borders (the owner's first picture), both sides of the walk its whole length.
 func _borders(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 	for side: float in [-1.0, 1.0]:
 		var edge := func(t: float, off: float) -> Vector2: return track.beside(t, side, off)
@@ -467,81 +614,84 @@ func _borders(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 			# the border opens at the ford, and wider on the upstream side: the way to the pool
 			var upstream := track.beside(t, side, 4.0).distance_to(POOL) < mid.distance_to(POOL)
 			return CourtHeight.distance_to_brook(mid.x, mid.y) < (9.0 if upstream else 4.5)
-		beds(plan, rng, edge, 8.0, walk_end + 2.0, 2.1, open)
+		var light := func(t: float) -> float: return _light(t, side)
+		# pink leads at the fork and blue at the water, as overhead; between, whichever the field has
+		var lead := func(t: float) -> float:
+			return 0.14 - 0.36 * (1.0 - smoothstep(24.0, 64.0, t)) + 0.3 * (1.0 - smoothstep(0.0, 44.0, absf(t - ford)))
+		drifts(plan, rng, edge, 8.0, walk_end + 2.0, 2.1, open, light, lead)
 
 
-## Beds along an edge (see _borders). `edge.call(t, off)` is the point `off` metres back from the
-## edge at `t` metres along it; the beds begin `front` metres back; `open.call(t)` is true where
-## the edge is to stay bare.
-static func beds(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, edge: Callable, from: float, to: float, front: float, open: Callable) -> void:
+## A border along an edge, the way a gardener sets one and a spring loosens it. `edge.call(t, off)`
+## is the point `off` metres back from the edge at `t` metres along it; the border begins `front`
+## metres back; `open.call(t)` is true where the edge is to stay bare; `light.call(t)` is how much
+## sky reaches it there (0..1); `lead.call(t)` leans the colour there (+ blue, - pink).
+##
+## It is one thing its whole length, and it has an order from front to back: a ribbon of pink
+## daisy cushions at the edge, never broken; then spires, short at the front and tall at the back;
+## then long grass feathering into the wood. What changes along it changes for a reason and at
+## more than one scale (CourtValePlanting.rhythm's kind of order, in a field):
+##   depth   follows the light: a narrow band under a closed roof, a deep bay of flower where a
+##           window lets the sun down, and a lesser swell wherever two trees stand wide;
+##   colour  is drifts within drifts: blue against pink in great drifts that lie across both sides
+##           of the way, lesser ones along their borders, and inside a drift a clump of the other
+##           colour; where two drifts meet they run into each other and grass comes through;
+##   height  rises to a drift's heart as well as to the back;
+##   shade   rests the eye where the roof is closed: fern among fewer, lower spires.
+static func drifts(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, edge: Callable, from: float, to: float, front: float,
+		open: Callable, light: Callable, lead: Callable) -> void:
+	var colour := FastNoiseLite.new()
+	colour.seed = plan.content.seed + 41
+	colour.frequency = 1.0 / 30.0
+	colour.fractal_type = FastNoiseLite.FRACTAL_FBM
+	colour.fractal_octaves = 3
+	var clump := FastNoiseLite.new()
+	clump.seed = plan.content.seed + 43
+	clump.frequency = 1.0 / 4.5
+	var frill := FastNoiseLite.new()
+	frill.seed = plan.content.seed + 47
+	frill.frequency = 1.0 / 18.0
+	frill.fractal_type = FastNoiseLite.FRACTAL_FBM
+	frill.fractal_octaves = 3
 	var t := from
-	var blue := rng.randf() < 0.5
+	var cushions := 0.0
 	while t < to:
-		var length := rng.randf_range(2.6, 8.5)
-		var depth := rng.randf_range(2.2, 4.8)
-		var roll := rng.randf()
-		var kind := "spires" if roll < 0.4 else ("cushion" if roll < 0.6 else ("mixed" if roll < 0.76 else ("green" if roll < 0.9 else "breath")))
-		if kind == "spires" or kind == "cushion":
-			blue = not blue if rng.randf() < 0.75 else blue
-		var tall := "spire_blue" if blue else "spire_pink"
-		var other := "spire_pink" if blue else "spire_blue"
-		var count := int(length * depth * (0.3 if kind == "breath" else (1.0 if kind == "green" else 2.0)))
-		if kind == "breath":
-			count = 0
-			var at: Vector2 = edge.call(t + length * 0.5, front + depth * 0.5)
-			if not open.call(t + length * 0.5):
-				for k in 3:
-					sow(plan, rng, tall, at + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.0, 0.7), 1.0)
-		for k in count:
-			var u := rng.randf()
-			var at_t := t + u * length
-			if at_t > to or open.call(at_t):
+		if open.call(t):
+			t += 1.0
+			continue
+		var lit: float = light.call(t)
+		var at: Vector2 = edge.call(t, front)
+		var depth := lerpf(BORDER_SHADE, BORDER_LIGHT, smoothstep(0.15, 0.85, lit)) * (1.0 + 0.5 * frill.get_noise_2d(at.x, at.y))
+		var ribbon := 0.85 + 0.6 * frill.get_noise_2d(at.y * 2.3, at.x * 2.3)
+		cushions += RIBBON_THICK
+		while cushions >= 1.0:
+			cushions -= 1.0
+			CourtValePlanting.lay(plan, rng, "daisy_pink", edge.call(t + rng.randf(), front + rng.randf() * ribbon), 0.45 + 0.5 * lit)
+		for k in int(depth * BORDER_THICK + rng.randf()):
+			var back := rng.randf() ** 0.85
+			var p: Vector2 = edge.call(t + rng.randf(), front + ribbon + back * depth)
+			var f := colour.get_noise_2d(p.x, p.y) + float(lead.call(t))
+			var blue := f > 0.0
+			var heart := clampf((absf(f) - 0.03) / 0.22, 0.0, 1.0)
+			if absf(f) < 0.05:
+				if rng.randf() < 0.3:
+					plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.8, 1.3))
+					continue
+				blue = rng.randf() < 0.5
+			elif clump.get_noise_2d(p.x, p.y) > 0.46:
+				blue = not blue
+			if lit < 0.3 and rng.randf() < 0.3 * (1.0 - lit / 0.3):
+				if CourtGlenPlanting.growable(p, 1.0):
+					plan.fern(rng.randi() % 2, p, rng.randf() * TAU, rng.randf_range(0.9, 1.5))
 				continue
-			# (a bed is deepest in its middle and comes forward to nothing at its ends)
-			var room := depth * (0.35 + 0.65 * sin(u * PI))
-			var back := rng.randf() ** 0.8
-			var p: Vector2 = edge.call(at_t, front + back * room)
-			match kind:
-				"spires":
-					if back < 0.22:
-						sow(plan, rng, "daisy_pink", p, 0.3)
-					else:
-						plan.flower(patch(tall, back, rng), p, rng.randf() * TAU, rng.randf_range(0.85, 1.25) + 0.55 * back)
-				"cushion":
-					if rng.randf() < 0.88:
-						sow(plan, rng, "daisy_pink", p, 0.4 + 0.6 * sin(u * PI))
-					else:
-						plan.flower(patch(other, 0.1, rng), p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
-				"mixed":
-					var pick := rng.randf()
-					if pick < 0.3:
-						plan.flower(patch(tall, 0.1, rng), p, rng.randf() * TAU, rng.randf_range(0.8, 1.4))
-					elif pick < 0.55:
-						plan.flower(patch(other, 0.1, rng), p, rng.randf() * TAU, rng.randf_range(0.8, 1.4))
-					elif pick < 0.75:
-						sow(plan, rng, "daisy_pink", p, 0.1)
-					else:
-						plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.8, 1.4))
-				"green":
-					if rng.randf() < 0.45 and CourtGlenPlanting.growable(p, 1.0):
-						plan.fern(rng.randi() % 2, p, rng.randf() * TAU, rng.randf_range(0.9, 1.7))
-					else:
-						plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.9, 1.6))
-		# long grass at the back of most beds, where the border gives way to the wood
-		if kind != "breath":
-			for k in int(length * 0.7):
-				var at_t := t + rng.randf() * length
-				if at_t < to and not open.call(at_t):
-					plan.long_grass(edge.call(at_t, front + depth + rng.randf_range(0.0, 1.6)), rng.randf() * TAU, rng.randf_range(0.9, 1.5))
-		t += length + (rng.randf_range(0.4, 2.2) if rng.randf() < 0.3 else 0.0)
+			var size := (0.78 + 0.6 * back) * (0.88 + 0.26 * heart) * (0.86 + 0.2 * lit) * rng.randf_range(0.94, 1.06)
+			plan.flower(CourtValePlanting.patch("spire_blue" if blue else "spire_pink", 0.32 + 0.68 * heart * (0.35 + 0.65 * back), rng), p, rng.randf() * TAU, size)
+		for k in int(0.8 + rng.randf()):
+			plan.long_grass(edge.call(t + rng.randf(), front + ribbon + depth + rng.randf_range(0.0, 1.6)), rng.randf() * TAU, rng.randf_range(0.9, 1.5))
+		t += 1.0
 
 
 static func sow(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, kind: String, p: Vector2, depth: float) -> void:
 	CourtValePlanting.lay(plan, rng, kind, p, depth)
-
-
-static func patch(kind: String, depth: float, rng: RandomNumberGenerator) -> String:
-	return CourtValePlanting.patch(kind, depth, rng)
 
 
 ## The stream between the pool and the ford, as points down it.
@@ -687,23 +837,39 @@ func _glade(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 	var rim := GLADE_RADIUS + 1.0
 	var edge := func(t: float, off: float) -> Vector2: return GLADE + Vector2.from_angle(t / rim) * (rim + off)
 	var open := func(t: float) -> bool: return absf(angle_difference(t / rim, mouth)) < 0.26
-	beds(plan, rng, edge, 0.0, TAU * rim, 0.3, open)
-	# behind them mounds in groups, and the wood's edge brought in to stand over the border here
-	# and there: a weeper, a wide old one, a pair of young
+	# Round the lawn the same border, and the same rhythm sets what stands behind it: at the ring's
+	# great marks the wood's edge is brought in over the border (a wide old cherry at the first, a
+	# weeper at the next two, a leaner or a young one at the four below those), and where a tree
+	# stands over it the border is in its shade and narrows; between the trees it is in the sun and
+	# deep, with a family of mounds at its back at the next marks down (rose here) and one small
+	# mound at the least.
+	var ring := CourtValePlanting.rhythm(-PI, PI, 0.52, rng)
+	var shade: Array[float] = []
 	var n := 0
-	var a := -PI
-	while a < PI:
+	for mark in ring:
 		n += 1
-		if absf(angle_difference(a, mouth)) > 0.42:
-			var p := GLADE + Vector2.from_angle(a + rng.randf_range(-0.08, 0.08)) * (GLADE_RADIUS + rng.randf_range(8.0, 11.5))
-			if rng.randf() < 0.3:
-				var form: int = [Form.WEEPING, Form.WIDE, Form.YOUNG, Form.LEANING][rng.randi() % 4]
-				var yaw := CourtValePlanting.lean_yaw(GLADE - p) if form == Form.LEANING else rng.randf() * TAU
-				plan.tree(&"vale_cherry_lilac" if rng.randf() < 0.6 else &"vale_cherry_blush", form, p, yaw, rng.randf_range(0.45, 0.7) if form == Form.YOUNG else rng.randf_range(0.85, 1.15))
-			else:
-				for m in 1 + rng.randi() % 3:
-					plan.shrub(&"mound_rose" if n % 3 != 0 else &"mound_blue", n + m, p + Vector2.from_angle(rng.randf() * TAU) * (2.0 * m), rng.randf() * TAU, rng.randf_range(0.6, 1.35))
-		a += rng.randf_range(0.24, 0.46)
+		if absf(angle_difference(mark.x, mouth)) < 0.42:
+			continue
+		var depth := int(mark.y)
+		var p := GLADE + Vector2.from_angle(mark.x) * (GLADE_RADIUS + 9.5 + 0.5 * depth)
+		if depth <= 2:
+			var form: int = [Form.WIDE, Form.WEEPING, Form.LEANING if n % 2 == 0 else Form.YOUNG][depth]
+			var yaw := CourtValePlanting.lean_yaw(GLADE - p) if form == Form.LEANING else rng.randf() * TAU
+			if plan.tree(&"vale_cherry_lilac" if depth % 2 == 0 else &"vale_cherry_blush", form, p, yaw, 0.6 if form == Form.YOUNG else [1.2, 1.0, 0.95][depth]):
+				shade.append(mark.x)
+		elif depth > 3:
+			plan.shrub(&"mound_blue", n, GLADE + Vector2.from_angle(mark.x) * (GLADE_RADIUS + 8.6), rng.randf() * TAU, 0.7)
+		else:
+			for m in 3:
+				var q := GLADE + Vector2.from_angle(mark.x + 0.085 * (m - 1)) * (GLADE_RADIUS + 9.0 + 1.1 * (m % 2))
+				plan.shrub(&"mound_rose" if m != 1 else &"mound_blue", n + m, q, rng.randf() * TAU, [0.8, 1.3, 0.62][m])
+	var light := func(t: float) -> float:
+		var nearest := INF
+		for a: float in shade:
+			nearest = minf(nearest, absf(angle_difference(t / rim, a)) * rim)
+		return smoothstep(2.0, 9.0, nearest)
+	var lead := func(_t: float) -> float: return -0.04   # (the glade's own colour is rose: pink leads a little)
+	drifts(plan, rng, edge, 0.0, TAU * rim, 0.3, open, light, lead)
 
 
 # --- what the places hand the region besides plants -----------------------------------

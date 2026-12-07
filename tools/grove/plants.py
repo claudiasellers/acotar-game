@@ -118,7 +118,11 @@ LILY = {"pads": 6, "spread": 0.75, "pad": 0.34, "pad_deep": (0.14, 0.38, 0.30), 
 # (they stand over the sward, which is knee-high: at 0.3 m the meadow was grass with specks in it)
 # (and a stem has one leaf, not a collar of three: in the grass a collar is triangles nobody sees,
 # and a meadow is three thousand patches)
-MEADOW_PINK = dict(DAISY_PINK, height=0.56, petal=0.085, stems=2, collar=1)
+# (and on the Mac the first meadow was pink lines on black wires: flat stars seen edge-on from a
+# standing eye, on hair stalks that shaded to nothing. So the heads nod and cup, 0.19 m across with
+# a heart you can see, and the stalk is a green one)
+MEADOW_PINK = dict(DAISY_PINK, height=0.56, petal=0.095, stems=2, collar=1, nod=(0.25, 0.8), cup=(0.55, 0.95), stalk=0.0065,
+                   leaf_deep=(0.30, 0.56, 0.34), stem=(0.52, 0.74, 0.46))
 MEADOW_BLUE = dict(MEADOW_PINK, height=0.62, white_deep=(0.42, 0.56, 0.92), white=(0.74, 0.86, 1.0), gold=(0.98, 0.95, 0.80))
 MEADOW_WHITE = dict(MEADOW_PINK, height=0.68, white_deep=(0.86, 0.86, 0.82), white=(1.0, 1.0, 0.97), gold=(0.99, 0.82, 0.30))
 
@@ -134,7 +138,8 @@ def meadow_sheet(first, share):
 FERN = {"fronds": 9, "height": 0.75, "deep": (0.18, 0.44, 0.33), "mid": (0.34, 0.64, 0.42), "light": (0.60, 0.83, 0.50)}
 # a shuttlecock fern, for wet shade (Blossom Vale's Mill Fall and its stream): the fronds go up and
 # arch out at waist height, where the low fern lies in the grass like a rosette
-FERN_TALL = dict(FERN, fronds=11, height=1.3, rise=(72, 84), droop=(7, 11.5))
+FERN_TALL = dict(FERN, fronds=11, height=1.3, rise=(72, 84), droop=(7, 11.5),
+                 deep=(0.10, 0.38, 0.22), mid=(0.20, 0.56, 0.30), light=(0.44, 0.74, 0.38))
 
 # plant -> (kind, sheet, form or None). The trees here are studies, built only
 # by name; the glade's floor is what the court uses today.

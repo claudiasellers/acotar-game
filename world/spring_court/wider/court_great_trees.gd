@@ -104,10 +104,13 @@ const TREES := {
 		"bands": [Color(0.42, 0.32, 0.60), Color(0.78, 0.68, 0.93), Color(0.95, 0.90, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
 	# the white tree (a way divides here) and the blue tree (something is hidden near): the wood's two signs
-	&"vale_cherry_white": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
+	# (the sign trees, white where a way divides and blue where something is hidden, are what you
+	# walk toward: they keep their whole crown to 170 m. The white one closes the nave's vista from
+	# 80 m off and stood there in its far form, a stack of pads.)
+	&"vale_cherry_white": {"height": 11.0, "near": 170.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.68, 0.63, 0.72), Color(0.97, 0.95, 0.96), Color(1.0, 1.0, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.21, 0.25), "bark_mean": 0.338, "trunk": 0.23},
-	&"vale_cherry_blue": {"height": 11.0, "near": 80.0, "far": 520.0, "model": &"vale_cherry",
+	&"vale_cherry_blue": {"height": 11.0, "near": 170.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.27, 0.40, 0.68), Color(0.60, 0.77, 0.95), Color(0.88, 0.95, 1.0)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
 	# the Cider Mill's orchard apple: blossom white touched pink over young green leaf (its shadow band is

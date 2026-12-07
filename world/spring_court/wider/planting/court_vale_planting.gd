@@ -157,6 +157,35 @@ class Way:
 		return best
 
 
+## Fractal rhythm (owner, 2026-12-07, of a walk set out pair by pair: "even rhythm is bad! it's not
+## nature. think of it more like fractal rhythm"; and of the same walk with every tree jittered on
+## its own: "this looks messy"). A composed place is set out neither on a beat nor by dice, but as
+## a branch divides: marks along a..b where the stretch is cut near its golden section, each part
+## cut again, and again, until no part is longer than `grain`. A mark is Vector2(where, depth):
+## depth 0 is the first cut, the great beat; 1 the two after it; and so on down. So the gaps come
+## as a family (0.38 to 1 of the grain), a long one beside a short one, the same figure is there
+## at every scale, and what stands at a mark can be great or small by its depth. In order along.
+static func rhythm(a: float, b: float, grain: float, rng: RandomNumberGenerator, depth: int = 0) -> Array[Vector2]:
+	var out: Array[Vector2] = []
+	if b - a <= grain:
+		return out
+	var cut := 0.618 + rng.randf_range(-0.05, 0.05)
+	if rng.randf() < 0.5:
+		cut = 1.0 - cut
+	var m := lerpf(a, b, cut)
+	out.append_array(rhythm(a, m, grain, rng, depth + 1))
+	out.append(Vector2(m, depth))
+	out.append_array(rhythm(m, b, grain, rng, depth + 1))
+	return out
+
+
+## A place's own dice: what one composed place does with them never moves another.
+static func dice(content: CourtRegionContent, place: String) -> RandomNumberGenerator:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([content.seed, "vale", place])
+	return rng
+
+
 ## The yaw that turns a model's +X toward `v` (a leaning tree's lean).
 static func lean_yaw(v: Vector2) -> float:
 	return atan2(-v.y, v.x)
@@ -175,7 +204,7 @@ static func layers(content: CourtRegionContent) -> Array[ScatterLayer]:
 	walk.lay(content)
 	var steps: Array[Callable] = [
 		func() -> void: walk.plant(plan, rng),
-		func() -> void: _fabric(plan, rng, walk),
+		func() -> void: _fabric(plan, dice(content, "fabric"), walk),
 	]
 	for step in steps:
 		if BuildCancel.requested(content.region_id):

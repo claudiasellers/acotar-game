@@ -602,7 +602,7 @@ def anemone(sheet, rng):
         hgt = sheet["height"] * rng.uniform(0.8, 1.2)
         lean = heading(rng.uniform(0, math.tau), 0.0) * rng.uniform(0.0, 0.03)
         collar = off + UP * hgt * 0.55 + lean * 0.5
-        stalk(soft, [off, collar, off + UP * hgt + lean], 0.004, sheet["leaf_deep"], sheet["stem"], 0.1, 0.5)
+        stalk(soft, [off, collar, off + UP * hgt + lean], sheet.get("stalk", 0.004), sheet["leaf_deep"], sheet["stem"], 0.1, 0.5)
         turn = rng.uniform(0, math.tau)
         for j in range(sheet.get("collar", 3)):   # the collar: three leaves held out level
             d = heading(turn + j * math.tau / 3, 0.0)
@@ -610,7 +610,24 @@ def anemone(sheet, rng):
                  sheet["leaf_deep"], sheet["leaf"], 0.3, (UP + d * 0.2).normalized(), 0.1)
         head = off + UP * hgt + lean
         rot = rng.uniform(0, math.tau)
-        tilt = rng.uniform(0.3, 0.6)   # a shallow cup, so it shows white from the side as well as from above
+        tilt = rng.uniform(*sheet.get("cup", (0.3, 0.6)))   # a shallow cup, so it shows white from the side as well as from above
+        if "nod" in sheet:
+            # a tall flower's head: it nods, each its own way, and its cup is deeper, so from a
+            # standing eye a meadow shows faces and funnels (flat stars on waist-high stems are seen
+            # edge-on: lines)
+            axis = (UP + heading(rng.uniform(0, math.tau), 0.0) * rng.uniform(*sheet["nod"])).normalized()
+            a, b = frame(axis)
+            for j in range(6):
+                ang = rot + j * math.tau / 6
+                d = a * math.cos(ang) + b * math.sin(ang)
+                leaf(soft, OUTLINES["petal"], head, (d + axis * tilt).normalized(), axis, sheet["petal"] * rng.uniform(0.9, 1.08),
+                     sheet["white_deep"], sheet["white"], 0.5, (axis + d * 0.3).normalized(), 0.22, 0.1)
+            heart = soft.vert(head + axis * sheet["petal"] * 0.3, axis)
+            ring = [soft.vert(head + axis * 0.004 + (a * math.cos(j * 2.094) + b * math.sin(j * 2.094)) * sheet["petal"] * 0.22,
+                              a * math.cos(j * 2.094) + b * math.sin(j * 2.094)) for j in range(3)]
+            for j in range(3):
+                soft.face((ring[j], ring[(j + 1) % 3], heart), (sheet["gold"],) * 3, 0.5, 0.15)
+            continue
         for j in range(6):
             d = heading(rot + j * math.tau / 6, 0.0)
             leaf(soft, OUTLINES["petal"], head, (d + UP * tilt).normalized(), UP, sheet["petal"] * rng.uniform(0.9, 1.08),
