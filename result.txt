@@ -1,0 +1,25 @@
+status ok
+request VALE-2
+commit 86b7209401be569ba4ce332d9faa72f22809b4f6
+machine Claudias-Mac-mini
+godot 4.7.2.stable.official.ed1daf0bf
+quality look
+size 1920x1080
+renderer project default
+prep ok 25s: import 12s, generated content 13s (levels.sh)
+note focus guard: handed focus back 1x, render held it 177 ms
+shot vale_a ok exit=0 189s files=9
+note focus guard: handed focus back 1x, render held it 202 ms
+shot vale_b ok exit=0 198s files=11
+note focus guard: handed focus back 1x, render held it 181 ms
+shot perf_nave ok exit=0 24s files=2
+note focus guard: handed focus back 1x, render held it 172 ms
+note skipped perf_walk/./vale_08_walk.png: result over 60 MB
+shot perf_walk ok exit=0 23s files=1
+note focus guard: handed focus back 1x, render held it 173 ms
+note skipped perf_pool/./vale_10_pool.png: result over 60 MB
+shot perf_pool ok exit=0 26s files=1
+note focus guard: handed focus back 1x, render held it 183 ms
+note skipped perf_rim/./vale_02_rim.png: result over 60 MB
+shot perf_rim ok exit=0 21s files=1
+answered 2026-12-07T20:14:38Z after 512s
