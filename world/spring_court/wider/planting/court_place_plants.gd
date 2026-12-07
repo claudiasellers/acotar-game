@@ -26,7 +26,10 @@ const GLADE_PLANTS := [
 	"bluebell_patch_a", "bluebell_patch_c", "bluebell_white", "snowdrop_patch_a", "snowdrop_patch_b", "crocus_patch_a",
 	"crocus_patch_c", "kingcup_patch_a", "kingcup_patch_b", "anemone_patch_a", "petals_white", "petals_pink", "fern_a", "fern_b", "fern_c",
 	# Blossom Vale's floor
-	"skybell_patch_a", "skybell_patch_c", "forgetmenot_patch_a", "forgetmenot_patch_b", "daisy_pink_patch_a", "spire_pink_patch_a", "spire_blue_patch_a",
+	"skybell_patch_a", "skybell_patch_c", "skybell_patch_d", "skybell_patch_e",
+	"forgetmenot_patch_a", "forgetmenot_patch_b", "forgetmenot_patch_c",
+	"daisy_pink_patch_a", "daisy_pink_patch_b", "daisy_pink_patch_c",
+	"spire_pink_patch_a", "spire_pink_patch_b", "spire_pink_patch_c", "spire_blue_patch_a", "spire_blue_patch_b", "spire_blue_patch_c",
 	"petals_lilac", "petals_blush", "petals_rose", "boulder_a", "boulder_b", "boulder_c", "boulder_wet_a", "boulder_wet_b",
 ]
 ## The trees a place may plant: the court's own and the estate's that have a far form.
