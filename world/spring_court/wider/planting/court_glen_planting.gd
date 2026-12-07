@@ -249,6 +249,20 @@ class Plan:
 			l.tags = PackedStringArray(["fine", "place"])
 		l.add(ground(p), yaw, size)
 
+	## A boulder (tools/grove): one of three mossed ones, or (wet) one of the two bare
+	## ones that stand in water. It lies on the ground, or on a pool's bed.
+	func stone(which: int, p: Vector2, yaw: float, size: float, wet: bool = false) -> void:
+		if not content.owns(p):
+			return
+		var name := ("boulder_wet_" + "ab"[posmod(which, 2)]) if wet else ("boulder_" + "abc"[posmod(which, 3)])
+		var l := _layer(StringName("place_" + name))
+		if l.mesh == null:
+			l.mesh = CourtPlacePlants.glade(name)
+			l.draw_distance = 260.0
+			l.cast_shadow = true
+			l.tags = PackedStringArray(["place"])
+		l.add(ground(p), yaw, size)
+
 	## Long pale grass (tools/grove's tall tuft), for a place that wants it thick.
 	func long_grass(p: Vector2, yaw: float, size: float) -> void:
 		if not content.owns(p):

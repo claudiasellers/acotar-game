@@ -706,7 +706,6 @@ static func regions() -> Dictionary:
 			],
 			"decor": [
 				"woods_fallen_log|riverbank|0.02|s w0",
-				"flora_carpet_butter|bee_meadow|1.2|",
 				"flora_reeds_bulrush|riverbank|2|",
 			],
 			"landmarks": [

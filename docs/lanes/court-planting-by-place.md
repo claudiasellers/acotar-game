@@ -1007,7 +1007,7 @@ brae 23.1.
 Next: the next place (the Western Woods has its oak and elm), on the same
 method: a plan per place and per transition, then the walk.
 
-## Blossom Vale (plan, 2026-12-06; not yet planted)
+## Blossom Vale (plan, 2026-12-06; the wood and its main walk planted 2026-12-07)
 
 Owner, 2026-12-01 and 12-06: "the general floral color scheme to be pastel
 with obviously a lot of shades of pinks ... when I say pastel, I don't mean
@@ -1231,3 +1231,54 @@ A sapling and a half-grown form of the vale cherry (the Growing Wood), a
 leaning form (the bluff), an old low wide form (the south bank), fallen
 flowering boughs, petal litter in pink, lilac and blue, the dark-leaved tree
 in number, a stile and a ladder with the rail fence, long seeded grass.
+
+### Built: the wood and the main walk (2026-12-07)
+
+The owner said "go" to the main walk, the Petal Climb through to the Spring
+Pool. What stands in code now, and where each rule of the plan lives:
+
+| The plan's | Is | Where |
+|---|---|---|
+| planting by place | `"planting": &"vale"` in the content table; `CourtPlacePlanting` asks the place's planting for its layers, trunks, particles, water and falls (the glen's and the vale's are its two) | `planting/court_place_planting.gd` |
+| the fabric: drifts of one pink, a dark tree where drifts meet, a floor that follows the light | `CourtValePlanting._fabric`, `_drift`, `_floor`: every tree that is not a composed place's, about 2,300 of them | `planting/court_vale_planting.gd` |
+| the dialects | `Part` and `PARTS`: rim, west (blush), heart (the truest pink, closed), north-east (lilac), east (deep rose over blue), river, south bank (rose to raspberry) | the same |
+| the main walk, A to D and 1 to 5 | `CourtValeWalk`: one function a place, in the order you walk it; `claims` keeps the fabric off its ground | `planting/court_vale_walk.gd` |
+| the stream's head | `vale_stream` now rises in a new lake, `spring_pool` (1006, 680; 9 m; its water 1.3 to 2 m under its north, east and west banks, level with the bank you come by), 20 m up from the glade track's ford | `court_height.gd` |
+| the pool's look | `mat_water_jade` (clear jade deepening to green, `caustics`: light rippling on the bed), on the Spring Pool and the mill pond; `court_cascade.gdshader` for its fall | `fx/shaders/court_water.gdshader`, `fx/tools/build_court_fx.gd`, `court_region.gd` |
+
+**The trees** are the estate tree-builder's (`tools/blender/estate_tree.py`),
+built light because there are thousands: the vale cherry (11 m, an umbrella on
+a slim dark stem, about 3,500 triangles, three builds), the nave cherry (21 m,
+a clean column that divides at ten metres into ribs), the holm (the dark tree,
+14 m, a close dome), the wisteria (9.5 m, half an arch that leans along +X so
+a pair makes a vault, all hanging racemes; `tools/court/paint_wisteria.py`
+paints its strand). One model is every colour: a species in
+`CourtGreatTrees.TREES` may name another's `"model"` and wear its own three
+bands, so the vale cherry is blush, pink, rose, raspberry, lilac, and the
+white and blue sign trees; the wisteria is lilac, blue and pink; the thorn
+bush's model is the rose and the blue mound. Blossom is banded like a leaf
+here (the painted puff keeps only its shape): the deep shadow band under a
+pale light one is where the darkness and depth the owner asked for come from.
+
+**A wood tree is drawn in two steps** (`"near"`, `"far"` on the species): its
+full self to 110 m and its far form to 520 m, switched tree by tree in the
+shader (`lod_begin` / `lod_end`, now in the estate tree shader too). The
+glen's way (a far form as the layer's impostor, switched by the 64 m chunk)
+would have been a draw for every species in every small chunk of a wood: the
+vale's far forms are one layer a species, by the 256 m chunk.
+
+**The flowers** are tools/grove's: skybells (the glen's bluebell in powder
+blue, the vale's floor flower), forget-me-nots (the Spring Pool's thread, and
+nowhere else), pink daisies, pink and blue spires, petals in blush, rose and
+lilac. A wood's floor is laid with `Plan.flower(..., floor = true)`: drawn to
+85 m with no far cushion, because a far cushion is a draw for every 24 m chunk
+out to 220 m and a wood has thousands of patches.
+
+**Not done, and said so to the owner:** shafts of light and motes in the
+Cathedral; the fallen bough of the Growing Wood is a low mass of rose mounds,
+not a bough; the cream grass-heads at the borders' back are the glen's long
+grass; the boulders are the woods' mossed rock scaled up (the Poly Haven and
+Quaternius stones that were fetched are not in the game yet); the floor under
+closed canopy is still the turf's green (the terrain's own colour is a bake).
+The mill side, the groves, the river and the south bank are the fabric's until
+their own turn.

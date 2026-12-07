@@ -41,19 +41,19 @@ enum Part { RIM, WEST, HEART, NORTH_EAST, EAST, RIVER, SOUTH }
 ## trunks (m), the share of dark trees, a tree's size range, and its floor.
 const PARTS := {
 	# the rims: the wood pales out; small trees far apart
-	Part.RIM: {"pinks": [[&"vale_cherry_blush", 1]], "gap": 25.0, "dark": 0.12, "size": [0.55, 0.85], "floor": &"dapple"},
+	Part.RIM: {"pinks": [[&"vale_cherry_blush", 1]], "gap": 21.0, "dark": 0.1, "size": [0.55, 0.85], "floor": &"dapple"},
 	# the west shelf: blush, the youngest, the brightest wood (morning)
-	Part.WEST: {"pinks": [[&"vale_cherry_blush", 3], [&"vale_cherry", 1]], "gap": 15.0, "dark": 0.1, "size": [0.8, 1.05], "floor": &"dapple"},
+	Part.WEST: {"pinks": [[&"vale_cherry_blush", 3], [&"vale_cherry", 1]], "gap": 13.0, "dark": 0.08, "size": [0.8, 1.05], "floor": &"dapple"},
 	# the heart: the truest pink, the tallest, closed (noon in a nave)
-	Part.HEART: {"pinks": [[&"vale_cherry", 4], [&"vale_cherry_blush", 1]], "gap": 11.5, "dark": 0.12, "size": [1.05, 1.35], "floor": &"shade"},
+	Part.HEART: {"pinks": [[&"vale_cherry", 4], [&"vale_cherry_blush", 1]], "gap": 10.6, "dark": 0.1, "size": [1.05, 1.35], "floor": &"shade"},
 	# the north-east shelf: lilac, half open, lit from the side (late afternoon)
-	Part.NORTH_EAST: {"pinks": [[&"vale_cherry_lilac", 3], [&"vale_cherry_blush", 1], [&"vale_cherry", 1]], "gap": 14.5, "dark": 0.12, "size": [0.9, 1.15], "floor": &"spires"},
+	Part.NORTH_EAST: {"pinks": [[&"vale_cherry_lilac", 3], [&"vale_cherry_blush", 1], [&"vale_cherry", 1]], "gap": 12.6, "dark": 0.1, "size": [0.9, 1.15], "floor": &"spires"},
 	# the east shelf: deep rose, widest apart and tallest, the most dark trees (dusk)
-	Part.EAST: {"pinks": [[&"vale_cherry_rose", 3], [&"vale_cherry", 1]], "gap": 18.0, "dark": 0.24, "size": [1.15, 1.45], "floor": &"blue"},
+	Part.EAST: {"pinks": [[&"vale_cherry_rose", 3], [&"vale_cherry", 1]], "gap": 15.5, "dark": 0.2, "size": [1.15, 1.45], "floor": &"blue"},
 	# the river: few, and the estate's willows (pale, long-boughed, over the water)
 	Part.RIVER: {"pinks": [[&"willow", 1]], "gap": 30.0, "dark": 0.0, "size": [0.9, 1.15], "floor": &"none"},
 	# the south bank: rose to raspberry, lower and wider, old (an old afternoon)
-	Part.SOUTH: {"pinks": [[&"vale_cherry_rose", 1], [&"vale_cherry_raspberry", 1]], "gap": 17.5, "dark": 0.14, "size": [1.0, 1.3], "floor": &"long_grass"},
+	Part.SOUTH: {"pinks": [[&"vale_cherry_rose", 1], [&"vale_cherry_raspberry", 1]], "gap": 15.0, "dark": 0.11, "size": [1.0, 1.3], "floor": &"long_grass"},
 }
 const DARK := &"vale_holm"
 ## A drift of one pink is about this far across.
@@ -368,7 +368,8 @@ static func _floor(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at:
 					plan.long_grass(p, rng.randf() * TAU, rng.randf_range(0.9, 1.5))
 
 
-## Forget-me-nots round a trunk's foot: thick close in, small at the edge.
+## Skybells round a trunk's foot: thick close in, small at the edge. (Not forget-me-nots:
+## those are the Spring Pool's thread, and grow nowhere but on it.)
 static func _feet(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at: Vector2, count: int, from: float, to: float) -> void:
 	for k in count:
 		var r := lerpf(from, to, rng.randf() ** 0.8)
@@ -376,4 +377,4 @@ static func _feet(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at: 
 		if not CourtGlenPlanting.growable(p, 1.2):
 			continue
 		var outer := r > lerpf(from, to, 0.7)
-		plan.flower("forgetmenot_patch_b" if outer else "forgetmenot_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.4), true)
+		plan.flower("skybell_patch_c" if outer else "skybell_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.4), true)

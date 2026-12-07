@@ -181,7 +181,7 @@ func build() -> void:
 ## always in view ahead (experience bar 1.3): the region's signature blossom
 ## tree, alternating with ancient oaks. Deterministic from the content.
 func _build_magnets() -> void:
-	if content.blight:
+	if content.blight or CourtPlacePlanting.own_weenies(content):
 		return
 	var blossom: StringName = &"woods_ancient_oak"
 	for d in content.decor:

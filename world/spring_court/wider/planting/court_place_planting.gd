@@ -37,6 +37,15 @@ static func effects(content: CourtRegionContent) -> Array:
 	return []
 
 
+## Whether the place sets its own things to walk toward (the vale: a white tree where a way
+## divides, a blue one where something is hidden, the Cathedral's roof), so the region stands
+## no magnet trees along its walks (CourtRegion._build_magnets: a 14 m tree every 75 m, an
+## ancient oak where the decor names no blossom tree, wherever the line between two landmarks
+## happens to pass: in the vale that was green oaks on the lane and in the nave).
+static func own_weenies(content: CourtRegionContent) -> bool:
+	return content.place_planting == CourtValePlanting.ID
+
+
 ## The material a lake's water wears when its place gives it its own ("" for the court's).
 static func water_material(content: CourtRegionContent, lake: Dictionary) -> String:
 	if content.place_planting == CourtValePlanting.ID:

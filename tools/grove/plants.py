@@ -87,18 +87,28 @@ ANEMONE = {"height": 0.13, "petal": 0.075, "leaf_size": 0.12, "stems": 3, "leaf_
 PETALS_LILAC = dict(PETALS_WHITE, colours=[(0.80, 0.72, 0.95), (0.90, 0.85, 0.99), (0.70, 0.62, 0.90)], tip=(0.97, 0.95, 1.0))
 PETALS_BLUSH = dict(PETALS_WHITE, colours=[(0.99, 0.84, 0.88), (1.0, 0.91, 0.93), (0.97, 0.76, 0.83)], tip=(1.0, 0.97, 0.97))
 PETALS_ROSE = dict(PETALS_WHITE, colours=[(0.90, 0.48, 0.66), (0.96, 0.64, 0.78), (0.80, 0.36, 0.56)], tip=(0.99, 0.82, 0.89))
-# forget-me-nots: the blue wash under the dark trunks, an odd pink one among them (they open pink)
-FORGETMENOT = {"height": 0.15, "leaf_size": 0.075, "leaves": 5, "stems": 3, "flowers": 4, "spray": 0.04, "flower": 0.02,
+# skybells: the vale's floor flower, the blue under the pink (the glen's bluebell in powder blue: the glen
+# keeps the violet one). Gathered at the trunks' feet in shade, a wash in the east.
+SKYBELL = dict(BLUEBELL, stem=(0.40, 0.56, 0.60), bell_deep=(0.34, 0.52, 0.90), bell_light=(0.72, 0.86, 1.0))
+# forget-me-nots: the Spring Pool's thread flower, and nowhere else (a line of them is a way to the pool);
+# an odd pink one among them (they open pink)
+FORGETMENOT = {"height": 0.25, "leaf_size": 0.085, "leaves": 5, "stems": 3, "flowers": 5, "spray": 0.05, "flower": 0.024,
                "leaf_deep": (0.16, 0.42, 0.32), "leaf": (0.32, 0.62, 0.42), "deep": (0.33, 0.52, 0.92), "light": (0.66, 0.82, 1.0),
                "eye": (1.0, 0.96, 0.72), "odd": 0.07, "odd_col": (0.98, 0.72, 0.86)}
 # pink daisies: the cushions at a way's edge (the wood anemone's build, taller, in the vale's pinks)
 DAISY_PINK = dict(ANEMONE, height=0.2, petal=0.07, leaf_size=0.1, stems=4, white_deep=(0.93, 0.50, 0.68), white=(1.0, 0.82, 0.89),
                   gold=(0.99, 0.84, 0.36), stem=(0.46, 0.60, 0.42))
 # the borders' candles: lupin-pink and larkspur-blue spires
-SPIRE_PINK = {"height": 0.78, "leaf_size": 0.2, "leaves": 6, "rows": 12, "floret": 0.052, "leaf_deep": (0.16, 0.42, 0.30),
-              "leaf": (0.34, 0.64, 0.40), "stem": (0.50, 0.58, 0.44), "deep": (0.76, 0.26, 0.50), "light": (0.98, 0.70, 0.82),
-              "tip": (1.0, 0.92, 0.95)}
-SPIRE_BLUE = dict(SPIRE_PINK, height=0.9, deep=(0.26, 0.36, 0.80), light=(0.62, 0.78, 0.98), tip=(0.90, 0.95, 1.0))
+SPIRE_PINK = {"height": 0.95, "leaf_size": 0.22, "leaves": 6, "rows": 13, "floret": 0.06, "leaf_deep": (0.16, 0.42, 0.30),
+              "leaf": (0.34, 0.64, 0.40), "stem": (0.50, 0.58, 0.44), "deep": (0.86, 0.42, 0.62), "light": (1.0, 0.76, 0.85),
+              "tip": (1.0, 0.93, 0.95)}
+SPIRE_BLUE = dict(SPIRE_PINK, height=1.1, deep=(0.38, 0.50, 0.88), light=(0.70, 0.84, 1.0), tip=(0.92, 0.96, 1.0))
+# the Spring Pool's boulders (the owner's rock-pool picture): grey stone with a lilac shade, moss over the top
+BOULDER = {"radius": 0.62, "squash": 0.72, "level": 4, "cuts": 6, "stone_deep": (0.40, 0.39, 0.47), "stone": (0.58, 0.57, 0.62),
+           "stone_light": (0.78, 0.76, 0.76), "foot": (0.22, 0.24, 0.30), "moss_deep": (0.22, 0.40, 0.24), "moss": (0.44, 0.62, 0.30),
+           "moss_from": 0.62, "moss_cover": 0.92, "lichen": (0.80, 0.82, 0.70)}
+# and the bare ones that stand in the water: no moss, wet-dark
+BOULDER_WET = dict(BOULDER, moss_cover=0.25, stone=(0.50, 0.50, 0.56), stone_light=(0.70, 0.70, 0.72), squash=0.6, level=3)
 FERN = {"fronds": 9, "height": 0.75, "deep": (0.18, 0.44, 0.33), "mid": (0.34, 0.64, 0.42), "light": (0.60, 0.83, 0.50)}
 
 # plant -> (kind, sheet, form or None). The trees here are studies, built only
@@ -134,11 +144,18 @@ PLANTS = {
     "petals_lilac": ("litter", PETALS_LILAC, None),
     "petals_blush": ("litter", PETALS_BLUSH, None),
     "petals_rose": ("litter", PETALS_ROSE, None),
+    "skybell_patch_a": ("patch", SKYBELL, ("bluebell", 9, 0.42)),
+    "skybell_patch_c": ("patch", SKYBELL, ("bluebell", 6, 0.34)),
     "forgetmenot_patch_a": ("patch", FORGETMENOT, ("forgetmenot", 9, 0.46)),
     "forgetmenot_patch_b": ("patch", FORGETMENOT, ("forgetmenot", 6, 0.3)),
     "daisy_pink_patch_a": ("patch", DAISY_PINK, ("anemone", 7, 0.36)),
     "spire_pink_patch_a": ("patch", SPIRE_PINK, ("spire", 5, 0.34)),
     "spire_blue_patch_a": ("patch", SPIRE_BLUE, ("spire", 5, 0.34)),
+    "boulder_a": ("boulder", BOULDER, None),
+    "boulder_b": ("boulder", BOULDER, None),
+    "boulder_c": ("boulder", BOULDER, None),
+    "boulder_wet_a": ("boulder", BOULDER_WET, None),
+    "boulder_wet_b": ("boulder", BOULDER_WET, None),
     "fern_a": ("fern", FERN, None),
     "fern_b": ("fern", FERN, None),
     "fern_c": ("fern", FERN, None),
@@ -164,7 +181,7 @@ FAR = {
 FAR["forgetmenot"] = lambda sh: ([sh["deep"], sh["light"], G.mix(sh["leaf"], sh["light"], 0.6), G.mix(sh["leaf"], sh["deep"], 0.55)],
                                  sh["height"] * 0.9)
 FAR["spire"] = lambda sh: ([sh["light"], G.mix(sh["deep"], sh["light"], 0.5), G.mix(sh["leaf"], sh["light"], 0.5), sh["leaf"]], sh["height"] * 0.7)
-SMALL = {"forgetmenot": G.forgetmenot, "spire": G.spire, "grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
+SMALL = {"boulder": G.boulder, "forgetmenot": G.forgetmenot, "spire": G.spire, "grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
 
 
 def build(name, out_dir):

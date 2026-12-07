@@ -57,8 +57,8 @@ const RIM_SAPLINGS := [Vector2(707.0, 710.0), Vector2(731.0, 684.0)]
 ## apart along it; the aisle rows and the dark trees behind them.
 const NAVE_OFF := 7.0
 const NAVE_STEP := 12.0
-const AISLE_OFF := 19.0
-const DARK_OFF := 31.0
+const AISLE_OFF := 17.5
+const WALL_OFF := 27.0
 ## The Wisteria Walk: a pair every WALK_STEP metres, trunks WALK_OFF from the
 ## track's middle, from WALK_FROM along it.
 const WALK_FROM := 16.0
@@ -68,6 +68,12 @@ const WALK_OFF := 3.7
 ## and the half-angle kept open there.
 const POOL_DOOR := PI * 0.5
 const POOL_DOOR_HALF := 0.95
+## The fall comes in on the north side, through a notch in the boulders this wide (rad either side).
+const FALL_NOTCH := 0.17
+## The sill stone the fall slides over: its size, and how high its top stands over its ground
+## (a boulder stands 0.63 m over its ground at size 1: tools/grove/plants.py BOULDER).
+const FALL_SILL := 2.0
+const BOULDER_RISE := 0.63
 
 var content: CourtRegionContent
 var lane: Way
@@ -133,7 +139,7 @@ func claims(p: Vector2) -> bool:
 	if l.x < RIM_TO:
 		if l.y < CLIMB_BARE:
 			return true
-	elif l.x < fork + 14.0 and l.y < 38.0:
+	elif l.x < fork + 14.0 and l.y < 33.0:
 		return true
 	var t := _track_coarse.nearest(p)
 	return t.y < 11.5 and t.x < walk_end + 4.0
@@ -222,9 +228,9 @@ func _growing(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 				s += lerpf(5.0, 10.5, g) * rng.randf_range(0.85, 1.2) * (1.0 + 0.12 * rank)
 	# its incident: a bough come down in full flower, lying along the verge
 	var s0 := RIM_TO + (GROW_TO - RIM_TO) * 0.56
-	for k in 3:
-		var p := lane.beside(s0 + 2.6 * k, -1.0, 4.4 + 0.5 * k)
-		plan.shrub(&"mound_rose" if k == 1 else &"vale_thorn", k, p, CourtValePlanting.lean_yaw(lane.dir(s0)), 0.5 + 0.08 * k, 0.5)
+	for k in 4:
+		var p := lane.beside(s0 + 2.2 * k, -1.0, 4.3 + 0.45 * k)
+		plan.shrub(&"mound_rose", k, p, rng.randf() * TAU, [0.5, 0.74, 0.62, 0.42][k], 0.3)
 		for j in 8:
 			plan.litter("pink", p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.2, 2.6), rng.randf() * TAU, rng.randf_range(0.9, 1.4))
 	# and the petals on the lane itself, more as the wood closes
@@ -255,37 +261,53 @@ func _cathedral(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> voi
 			# the aisle row behind, half a step on, a little lower
 			var a := lane.beside(s + NAVE_STEP * 0.5, side, AISLE_OFF + rng.randf_range(-1.2, 1.2))
 			build += 1
-			if plan.tree(&"nave_cherry", build, a, rng.randf() * TAU, rng.randf_range(0.84, 0.94)):
+			if plan.tree(&"nave_cherry", build, a, rng.randf() * TAU, rng.randf_range(0.8, 0.9)):
 				_blue_foot(plan, rng, a, 7, 1.2, 2.8)
 		s += NAVE_STEP
-	# the dark trees behind the aisles: what the pink is seen against between the columns
-	s = GROW_TO + 10.0
-	while s < nave_to() + 6.0:
+	# the walls: behind each aisle a close row of the wood's own cherries, lower, their crowns filling
+	# the height under the nave's ceiling, and every third a dark tree: between the columns you see
+	# blossom and shade, not sky
+	s = GROW_TO + 2.0
+	var n := 0
+	while s < nave_to() + 8.0:
 		for side: float in [-1.0, 1.0]:
-			var p := lane.beside(s + rng.randf_range(-3.0, 3.0), side, DARK_OFF + rng.randf_range(-2.5, 3.0))
+			n += 1
+			var p := lane.beside(s + rng.randf_range(-1.5, 1.5), side, WALL_OFF + rng.randf_range(-1.6, 2.2))
 			build += 1
-			if plan.tree(CourtValePlanting.DARK, build, p, rng.randf() * TAU, rng.randf_range(1.0, 1.3)):
-				for k in 3:
-					var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.4, 3.4)
-					if CourtGlenPlanting.growable(q, 1.5):
-						plan.fern(rng.randi(), q, rng.randf() * TAU, rng.randf_range(1.0, 1.6))
-		s += 21.0
+			if n % 3 == 0:
+				if plan.tree(CourtValePlanting.DARK, build, p, rng.randf() * TAU, rng.randf_range(1.05, 1.3)):
+					for k in 3:
+						var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.4, 3.4)
+						if CourtGlenPlanting.growable(q, 1.5):
+							plan.fern(rng.randi(), q, rng.randf() * TAU, rng.randf_range(1.0, 1.6))
+			elif plan.tree(&"vale_cherry", build, p, rng.randf() * TAU, rng.randf_range(1.2, 1.4)):
+				_blue_foot(plan, rng, p, 5, 1.0, 2.6)
+		s += 9.5
 	# the nave's floor: petals the whole length of it, thickest down the middle
 	s = GROW_TO
 	while s < nave_to() + 4.0:
-		for k in 5:
-			var p := lane.beside(s + rng.randf_range(-0.6, 0.6), 1.0, rng.randfn(0.0, 5.0))
-			plan.litter("pink", p, rng.randf() * TAU, rng.randf_range(1.0, 1.7))
+		for k in 12:
+			var p := lane.beside(s + rng.randf_range(-0.6, 0.6), 1.0, rng.randfn(0.0, 7.5))
+			plan.litter("pink", p, rng.randf() * TAU, rng.randf_range(1.0, 1.9))
+		# and blue down each aisle, between the columns and the aisle row: the floor is pink down
+		# the middle and blue either side of it
+		for side: float in [-1.0, 1.0]:
+			if rng.randf() < 0.8:
+				var p := lane.beside(s + rng.randf_range(-0.6, 0.6), side, rng.randf_range(NAVE_OFF + 1.5, AISLE_OFF - 1.0))
+				if CourtGlenPlanting.growable(p, 1.0):
+					plan.flower("skybell_patch_a" if rng.randf() < 0.6 else "skybell_patch_c", p, rng.randf() * TAU, rng.randf_range(0.95, 1.45))
 		s += 1.2
 
 
-## Forget-me-nots at a column's foot: blue under the pink.
-func _blue_foot(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at: Vector2, count: int, from: float, to: float) -> void:
+## Blue at a column's foot, under the pink: skybells, or the thread's forget-me-nots.
+func _blue_foot(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at: Vector2, count: int, from: float, to: float, thread: bool = false) -> void:
+	var full := "forgetmenot_patch_a" if thread else "skybell_patch_a"
+	var small := "forgetmenot_patch_b" if thread else "skybell_patch_c"
 	for k in count:
 		var r := lerpf(from, to, rng.randf() ** 0.8)
 		var p := at + Vector2.from_angle(rng.randf() * TAU) * r
 		if CourtGlenPlanting.growable(p, 1.0):
-			plan.flower("forgetmenot_patch_b" if r > lerpf(from, to, 0.72) else "forgetmenot_patch_a", p, rng.randf() * TAU, rng.randf_range(0.95, 1.45))
+			plan.flower(small if r > lerpf(from, to, 0.72) else full, p, rng.randf() * TAU, rng.randf_range(0.95, 1.45))
 
 
 # --- C: the Turning -------------------------------------------------------------------
@@ -373,17 +395,19 @@ func _borders(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 				t += 0.45
 				continue
 			var roll := rng.randf()
-			if roll < 0.3:
-				var p := track.beside(t, side, rng.randf_range(2.2, 3.0))
-				plan.flower("daisy_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.85, 1.25))
-			elif roll < 0.84:
-				var p := track.beside(t, side, rng.randf_range(2.9, 5.4))
+			if roll < 0.32:
+				var p := track.beside(t, side, rng.randf_range(2.1, 3.1))
+				plan.flower("daisy_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.35))
+			elif roll < 0.88:
+				# the spires stand taller the further back they are
+				var off := rng.randf_range(2.9, 5.6)
+				var p := track.beside(t, side, off)
 				if p.distance_to(mid) > 2.6:
-					plan.flower("spire_blue_patch_a" if blue else "spire_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.45))
+					plan.flower("spire_blue_patch_a" if blue else "spire_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(1.0, 1.35) + 0.16 * (off - 2.9))
 			else:
-				var p := track.beside(t, side, rng.randf_range(5.0, 6.8))
+				var p := track.beside(t, side, rng.randf_range(5.2, 6.8))
 				plan.long_grass(p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
-			t += 0.45
+			t += 0.34
 
 
 ## The stream between the pool and the ford, as points down it.
@@ -411,8 +435,8 @@ func _thread(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 		var along := (b - a).normalized()
 		var across := Vector2(-along.y, along.x)
 		for side: float in [-1.0, 1.0]:
-			for j in 5:
-				var p := a.lerp(b, rng.randf()) + across * side * rng.randf_range(3.0, 5.4)
+			for j in 9:
+				var p := a.lerp(b, rng.randf()) + across * side * rng.randf_range(2.8, 5.6)
 				if CourtGlenPlanting.growable(p, 2.6) and p.distance_to(POOL) > POOL_RADIUS + 1.0:
 					plan.flower("forgetmenot_patch_a" if j < 3 else "forgetmenot_patch_b", p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
 	# the blue tree: something is hidden near. On the far bank from the way you take, so it is seen across the water
@@ -422,7 +446,7 @@ func _thread(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 	if not plan.tree(&"vale_cherry_blue", 1, at, rng.randf() * TAU, 1.12):
 		at = cross + up * 9.5 - Vector2(-up.y, up.x) * 10.5
 		plan.tree(&"vale_cherry_blue", 1, at, rng.randf() * TAU, 1.12)
-	_blue_foot(plan, rng, at, 14, 1.0, 4.2)
+	_blue_foot(plan, rng, at, 14, 1.0, 4.2, true)
 
 
 # --- 5: the Spring Pool ---------------------------------------------------------------
@@ -437,24 +461,40 @@ static func _round_pool(a: float, r: float) -> Vector2:
 
 
 func _pool(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
-	# the boulders: great mossed ones on the bank round three sides, heaped highest where the water comes in
+	# the boulders, in two tiers round three sides: great mossed ones standing in the water under the
+	# bank (the bank is 1.3 to 2 m over the water there: they are its face) and more on the bank
+	# above and behind them, heaped highest where the water comes in
 	var north := -PI * 0.5
+	var n := 0
 	var a := POOL_DOOR + POOL_DOOR_HALF
 	while a < POOL_DOOR + TAU - POOL_DOOR_HALF:
-		var to_north := 1.0 - clampf(absf(angle_difference(a, north)) / 1.3, 0.0, 1.0)
-		var size := rng.randf_range(2.2, 3.4) + 1.6 * to_north
-		plan.plant(&"mossy_rock", _round_pool(a, POOL_RADIUS + 1.3 + 0.24 * size + rng.randf_range(-0.3, 0.5)), rng.randf() * TAU, size, 220.0, true)
-		if rng.randf() < 0.55 + 0.3 * to_north:
-			# a second behind and between, so the wall is a heap and not a row
-			plan.plant(&"mossy_rock", _round_pool(a + rng.randf_range(0.08, 0.2), POOL_RADIUS + 3.6 + rng.randf_range(0.0, 1.6)), rng.randf() * TAU, rng.randf_range(1.8, 3.0) + to_north, 220.0, true)
-		a += rng.randf_range(0.24, 0.36)
-	# smaller stones at the water's edge all round, some standing in the shallows: seen through the water
-	for k in 46:
+		var off_north := absf(angle_difference(a, north))
+		var to_north := 1.0 - clampf(off_north / 1.3, 0.0, 1.0)
+		# (toward the door the wall comes down to nothing)
+		var to_door := clampf((absf(angle_difference(a, POOL_DOOR)) - POOL_DOOR_HALF) / 0.5, 0.25, 1.0)
+		n += 1
+		# (the notch the water comes through is left for the fall's own stones, below)
+		if off_north > FALL_NOTCH:
+			plan.stone(n, _round_pool(a, POOL_RADIUS - 0.5 + rng.randf_range(-0.3, 0.3)), rng.randf() * TAU, (rng.randf_range(2.5, 3.3) + 0.6 * to_north) * to_door)
+			plan.stone(n + 1, _round_pool(a + rng.randf_range(0.06, 0.16), POOL_RADIUS + 1.9 + rng.randf_range(-0.3, 0.6)), rng.randf() * TAU, (rng.randf_range(2.2, 3.4) + 1.4 * to_north) * to_door)
+		if rng.randf() < 0.5 + 0.35 * to_north and off_north > FALL_NOTCH * 0.5:
+			# and a third behind and between, so the wall is a heap and not a row
+			plan.stone(n + 2, _round_pool(a + rng.randf_range(-0.1, 0.1), POOL_RADIUS + 4.9 + rng.randf_range(0.0, 1.8)), rng.randf() * TAU, rng.randf_range(1.6, 2.8) + to_north)
+		a += rng.randf_range(0.2, 0.3)
+	# the fall: a great stone either side of the notch, a low sill between them that the water
+	# slides over (CourtValeWalk.cascades), and one behind, so it comes out of the heap and not off a bank
+	for side: float in [-1.0, 1.0]:
+		plan.stone(1 if side > 0.0 else 2, _round_pool(north + side * (FALL_NOTCH + 0.13), POOL_RADIUS + 1.4), 0.7 * side, 4.4 + 0.4 * side)
+	plan.stone(0, _round_pool(north, POOL_RADIUS + 2.6), 0.4, FALL_SILL)
+	plan.stone(2, _round_pool(north + 0.04, POOL_RADIUS + 6.0), 1.9, 4.0)
+	# smaller bare stones in the shallows all round, and a few on the shore you come down to:
+	# seen through the water
+	for k in 40:
 		a = rng.randf() * TAU
-		var r := POOL_RADIUS + rng.randf_range(-1.7, 0.9)
-		if _in_door(a, -0.35) and r > POOL_RADIUS - 0.4:
-			continue   # the shore you come down to is turf
-		plan.plant(&"mossy_rock", _round_pool(a, r), rng.randf() * TAU, rng.randf_range(0.7, 1.7), 220.0, true)
+		var r := POOL_RADIUS + rng.randf_range(-2.4, 0.5)
+		if _in_door(a, -0.3) and r > POOL_RADIUS - 0.5 and rng.randf() < 0.7:
+			continue   # the shore you come down to is mostly turf
+		plan.stone(k, _round_pool(a, r), rng.randf() * TAU, rng.randf_range(0.6, 1.5), true)
 	# moss and fern in the boulders' feet
 	for k in 30:
 		a = rng.randf() * TAU
@@ -479,9 +519,9 @@ func _pool(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
 		build += 1
 		plan.shrub(&"mound_rose", build, _round_pool(spot[0], spot[1]), rng.randf() * TAU, rng.randf_range(0.9, 1.25))
 	# the thread arrives: blue along the shore either side of where the stream leaves
-	for k in 40:
+	for k in 80:
 		a = POOL_DOOR + rng.randf_range(-1.0, 1.0) * (POOL_DOOR_HALF + 0.25)
-		var p := _round_pool(a, POOL_RADIUS + rng.randf_range(0.9, 3.6))
+		var p := _round_pool(a, POOL_RADIUS + rng.randf_range(0.7, 4.2))
 		if CourtGlenPlanting.growable(p, 2.6):
 			plan.flower("forgetmenot_patch_a" if k % 3 else "forgetmenot_patch_b", p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
 	# and its petals on the turf and at the water's edge
@@ -563,8 +603,9 @@ static func cascades(content: CourtRegionContent) -> Array[Dictionary]:
 			level = lake["level"]
 	if is_nan(level):
 		return out
-	var lip := _round_pool(-PI * 0.5, POOL_RADIUS + 2.1)
-	var foot := _round_pool(-PI * 0.5, POOL_RADIUS - 1.5)
-	var top := maxf(WorldHeight.height_at(lip.x, lip.y), level + 1.3) + 0.5
-	out.append({"top": Vector3(lip.x, top, lip.y), "foot": Vector3(foot.x, level + 0.02, foot.y), "width": 1.9})
+	# from the sill stone's top down into the water
+	var lip := _round_pool(-PI * 0.5, POOL_RADIUS + 2.3)
+	var foot := _round_pool(-PI * 0.5, POOL_RADIUS - 1.6)
+	var top := maxf(WorldHeight.height_at(lip.x, lip.y) + BOULDER_RISE * FALL_SILL * 0.92, level + 1.6)
+	out.append({"top": Vector3(lip.x, top, lip.y), "foot": Vector3(foot.x, level + 0.02, foot.y), "width": 1.5})
 	return out

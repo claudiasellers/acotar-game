@@ -682,6 +682,62 @@ def spire(sheet, rng):
     return soft
 
 
+def boulder(sheet, rng):
+    """A boulder: a water-worn stone, wider than tall, set into the ground. Grey
+    with a lilac shade, paler where the light catches its shoulders, dark at its
+    foot and in its hollows, moss lying over the top and running down the side
+    away from the sun, a few pale lichen spots. Built as one soft body (a sphere
+    pulled about by noise, flattened under), so a heap of them reads as stone
+    and not as a bush."""
+    soft = Soft()
+    base, faces = _ico(sheet.get("level", 3))
+    off = Vector((rng.uniform(0, 50), rng.uniform(0, 50), rng.uniform(0, 50)))
+    wide = Vector((rng.uniform(0.85, 1.25), rng.uniform(0.75, 1.1), sheet["squash"] * rng.uniform(0.85, 1.15)))
+    lean = Vector((rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), 0.0))
+    north = heading(rng.uniform(0, math.tau), 0.0)
+    pts = []
+    for v in base:
+        # big lumps, then facets: planes cut across it so it has faces and edges, not a blob's skin
+        k = 1.0 + 0.3 * noise.noise(v * 0.9 + off) + 0.1 * noise.noise(v * 2.6 + off)
+        p = Vector((v.x * wide.x, v.y * wide.y, v.z * wide.z)) * (sheet["radius"] * k)
+        for c in range(sheet.get("cuts", 5)):
+            n = heading(off.x + c * 2.4, math.radians(18 + 22 * ((c * 7) % 3)))
+            d = sheet["radius"] * (0.62 + 0.12 * math.sin(off.y + c))
+            over = p.dot(n) - d
+            if over > 0.0:
+                p -= n * over * 0.82
+        p += lean * max(p.z, 0.0)
+        p.z = p.z + sheet["radius"] * wide.z * 0.42          # sunk to well under its middle
+        pts.append(p)
+    # normals from the shape itself (smooth over the faces, as the game's stones are)
+    nrm = [Vector((0, 0, 0)) for _ in pts]
+    for f in faces:
+        a, b, c = (pts[i] for i in f)
+        fn = (b - a).cross(c - a)
+        for i in f:
+            nrm[i] += fn
+    idx, cols = [], []
+    for p, n, v in zip(pts, nrm, base):
+        n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
+        idx.append(soft.vert(p, n))
+        grain = 0.5 + 0.5 * noise.noise(p * 2.2 + off)
+        col = mix(sheet["stone_deep"], sheet["stone"], grain)
+        col = mix(col, sheet["stone_light"], max(0.0, n.z) ** 2 * 0.6)
+        # dark at the foot and in the hollows
+        col = mix(col, sheet["foot"], max(0.0, 1.0 - p.z / (sheet["radius"] * 0.5)) ** 1.5 * 0.85)
+        # moss: on what faces up, further down the shaded side, in patches
+        up = n.z + 0.35 * max(0.0, n.dot(north))
+        patch = 0.5 + 0.5 * noise.noise(p * 1.1 + off * 1.7)
+        moss = max(0.0, min(1.0, (up - sheet["moss_from"] + 0.5 * (patch - 0.5)) * 4.0))
+        col = mix(col, mix(sheet["moss_deep"], sheet["moss"], grain), moss * sheet["moss_cover"])
+        if moss < 0.2 and noise.noise(p * 5.0 + off) > 0.42:
+            col = mix(col, sheet["lichen"], 0.55)
+        cols.append(col)
+    for f in faces:
+        soft.face(tuple(idx[k] for k in f), tuple(cols[k] for k in f), 0.0)
+    return soft
+
+
 def fern(sheet, rng):
     soft = Soft()
     n = sheet["fronds"]

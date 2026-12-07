@@ -18,6 +18,7 @@
 ## the region you stand in, else the view's grade) instead of the view's.
 ## `grass=now,toned,none` previews the court's grass clumps (GRASS): as they
 ## are, toned into the ground, or left out; files ..._grass-<variant>.png.
+## `size=960x540` takes a smaller picture (a cloud render is a software render).
 extends Node
 
 ## id: [eye x, eye z, eye height over ground, look x, look z, look height, time 0-1, grade, fov]
@@ -138,7 +139,7 @@ const STUDY_VIEWS := {
 	"rim_03_west": [-1370.0, 80.0, 1.7, -1500.0, 60.0, 6.0, 0.45, &"spring", 70.0],
 	# Blossom Vale's main walk (CourtValeWalk), in the order you walk it, and the wood's fabric either side
 	"vale_01_climb": [634.0, 598.0, 1.7, 668.0, 643.0, 2.0, 0.45, &"spring", 70.0],
-	"vale_02_rim": [714.0, 694.0, 1.7, 800.0, 740.0, 6.0, 0.45, &"spring", 70.0],
+	"vale_02_rim": [731.0, 705.5, 1.7, 800.0, 740.0, 6.0, 0.45, &"spring", 70.0],
 	"vale_03_growing": [746.0, 713.0, 1.7, 800.0, 740.0, 5.0, 0.45, &"spring", 70.0],
 	"vale_04_door": [792.0, 736.0, 1.7, 850.0, 760.0, 7.0, 0.45, &"spring", 70.0],
 	"vale_05_nave": [838.0, 755.0, 1.7, 895.0, 778.0, 8.0, 0.45, &"spring", 70.0],
@@ -186,6 +187,7 @@ func _run() -> void:
 	var luts: Array = []
 	var src := ""
 	var forest := ""
+	var size := Vector2i(1920, 1080)
 	for a: String in args.duplicate():
 		if a.begins_with("density="):
 			forest_per_ha = float(a.substr(8))  # forest test: trees per hectare
@@ -225,6 +227,11 @@ func _run() -> void:
 		elif a.begins_with("src="):
 			src = a.substr(4)
 			args.erase(a)
+		elif a.begins_with("size="):
+			# a smaller picture, for a cloud (software) render: size=960x540
+			var wh := a.substr(5).split("x")
+			size = Vector2i(int(wh[0]), int(wh[1]))
+			args.erase(a)
 	var assets_by_look := {}
 	for look: String in looks:
 		assets_by_look[look] = _look_assets(look, src)
@@ -232,7 +239,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	Clock.paused = true
 	var root := get_tree().root
-	root.size = Vector2i(1920, 1080)
+	root.size = size
 	var world: World = load("res://world/shared/world/world.tscn").instantiate()
 	root.add_child(world)
 	ShotQuality.guard_software_renderer(root, world)

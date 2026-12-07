@@ -286,7 +286,7 @@ func _build_materials() -> int:
 		"mat_water_river": _mat("court_water.gdshader", {"blight": 0.0, "blight_affect": 1.0, "flow_dir": Vector2(0.0, 1.0), "flow_speed": 0.6, "ripple_strength": 0.7, "foam_strength": 1.0, "clarity": 0.65}),
 		# Blossom Vale's small waters (the Spring Pool, the mill pond; owner's picture, 2026-12-06): clear jade
 		# over pale stones, deepening to green, light rippling on the bed
-		"mat_water_jade": _mat("court_water.gdshader", {"blight": 0.0, "blight_affect": 1.0, "shallow_color": Color(0.42, 0.80, 0.68), "deep_color": Color(0.07, 0.36, 0.34), "fresnel_color": Color(0.62, 0.86, 0.84), "depth_scale": 2.2, "clarity": 0.9, "sheen": 0.28, "mirror": 0.12, "ripple_strength": 0.3, "foam_width": 0.1, "foam_strength": 0.35, "caustics": 0.9}),
+		"mat_water_jade": _mat("court_water.gdshader", {"blight": 0.0, "blight_affect": 1.0, "shallow_color": Color(0.42, 0.80, 0.68), "deep_color": Color(0.07, 0.36, 0.34), "fresnel_color": Color(0.62, 0.84, 0.82), "depth_scale": 2.2, "clarity": 0.9, "sheen": 0.28, "mirror": 0.12, "ripple_strength": 0.3, "foam_width": 0.1, "foam_strength": 0.35, "caustics": 0.9}),
 		"mat_water_starlight": _mat("court_water.gdshader", {"blight": 0.0, "blight_affect": 1.0, "starlight_mode": true, "shallow_color": Color(0.32, 0.6, 0.74), "deep_color": Color(0.05, 0.09, 0.26), "fresnel_color": Color(0.38, 0.54, 0.92), "depth_scale": 1.6, "clarity": 0.85, "glitter_strength": 6.0, "foam_width": 0.3, "foam_strength": 0.12}),
 		"mat_glint": _mat("court_glint.gdshader", {"blight": 0.0, "blight_affect": 1.0}),
 		"mat_terrain_tint": _mat("court_terrain_tint.gdshader", {"blight": 0.0, "blight_affect": 1.0, "vertex_color_srgb": true,

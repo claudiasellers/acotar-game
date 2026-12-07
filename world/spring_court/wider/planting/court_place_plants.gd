@@ -26,8 +26,8 @@ const GLADE_PLANTS := [
 	"bluebell_patch_a", "bluebell_patch_c", "bluebell_white", "snowdrop_patch_a", "snowdrop_patch_b", "crocus_patch_a",
 	"crocus_patch_c", "kingcup_patch_a", "kingcup_patch_b", "anemone_patch_a", "petals_white", "petals_pink", "fern_a", "fern_b", "fern_c",
 	# Blossom Vale's floor
-	"forgetmenot_patch_a", "forgetmenot_patch_b", "daisy_pink_patch_a", "spire_pink_patch_a", "spire_blue_patch_a",
-	"petals_lilac", "petals_blush", "petals_rose",
+	"skybell_patch_a", "skybell_patch_c", "forgetmenot_patch_a", "forgetmenot_patch_b", "daisy_pink_patch_a", "spire_pink_patch_a", "spire_blue_patch_a",
+	"petals_lilac", "petals_blush", "petals_rose", "boulder_a", "boulder_b", "boulder_c", "boulder_wet_a", "boulder_wet_b",
 ]
 ## The trees a place may plant: the court's own and the estate's that have a far form.
 const ESTATE_TREES: Array[StringName] = [&"willow", &"birch", &"oak", &"cherry_blossom"]
@@ -144,7 +144,7 @@ static func glade(plant: String) -> Mesh:
 	if not _meshes.has(plant):
 		var found := _first_mesh(GLADE % plant)
 		if found != null:
-			found.surface_set_material(0, _look(0.0 if plant.begins_with("grass") or plant.begins_with("petals") or plant.ends_with("_far") else FLOWER_RIM))
+			found.surface_set_material(0, _look(0.0 if plant.begins_with("grass") or plant.begins_with("petals") or plant.begins_with("boulder") or plant.ends_with("_far") else FLOWER_RIM))
 			# (one material for all the grass and cushions, one for all the flowers: they batch)
 		_meshes[plant] = found
 	var m: Mesh = _meshes[plant]

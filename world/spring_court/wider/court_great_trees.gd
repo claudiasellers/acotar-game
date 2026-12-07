@@ -89,13 +89,13 @@ const TREES := {
 	# shader (three thousand of them: a chunk's worth at a time is too coarse, and too many draws).
 	# the vale cherry, the wood's fabric, in the vale's pinks from palest to deepest
 	&"vale_cherry": {"height": 11.0, "near": 110.0, "far": 520.0,
-		"bands": [Color(0.60, 0.30, 0.45), Color(0.95, 0.63, 0.76), Color(1.0, 0.88, 0.92)],
+		"bands": [Color(0.57, 0.25, 0.41), Color(0.93, 0.55, 0.70), Color(1.0, 0.80, 0.87)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.21, 0.25), "bark_mean": 0.338, "trunk": 0.23},
 	&"vale_cherry_blush": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
-		"bands": [Color(0.70, 0.46, 0.55), Color(0.98, 0.80, 0.85), Color(1.0, 0.95, 0.95)],
+		"bands": [Color(0.70, 0.40, 0.52), Color(0.97, 0.71, 0.79), Color(1.0, 0.88, 0.90)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.34, 0.25, 0.28), "bark_mean": 0.338, "trunk": 0.23},
 	&"vale_cherry_rose": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
-		"bands": [Color(0.46, 0.17, 0.33), Color(0.86, 0.42, 0.61), Color(0.98, 0.72, 0.82)],
+		"bands": [Color(0.45, 0.15, 0.32), Color(0.84, 0.38, 0.58), Color(0.97, 0.66, 0.78)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.25, 0.17, 0.22), "bark_mean": 0.338, "trunk": 0.23},
 	&"vale_cherry_raspberry": {"height": 11.0, "near": 110.0, "far": 520.0, "model": &"vale_cherry",
 		"bands": [Color(0.36, 0.09, 0.24), Color(0.74, 0.24, 0.47), Color(0.95, 0.56, 0.71)],
@@ -112,11 +112,11 @@ const TREES := {
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.29), "bark_mean": 0.338, "trunk": 0.23},
 	# the Petal Climb's one bent sapling: the old thorn's wind-made shape, in blush
 	&"vale_thorn": {"height": 7.0, "model": &"old_thorn",
-		"bands": [Color(0.70, 0.46, 0.55), Color(0.98, 0.80, 0.85), Color(1.0, 0.95, 0.95)],
+		"bands": [Color(0.70, 0.40, 0.52), Color(0.97, 0.71, 0.79), Color(1.0, 0.88, 0.90)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.30, 0.22, 0.25), "bark_mean": 0.338, "trunk": 0.41},
 	# the Blossom Cathedral's: a tall dark column, ribs of blossom meeting over the lane
 	&"nave_cherry": {"height": 21.0, "near": 190.0, "far": 700.0,
-		"bands": [Color(0.56, 0.26, 0.42), Color(0.94, 0.60, 0.75), Color(1.0, 0.87, 0.92)],
+		"bands": [Color(0.54, 0.23, 0.39), Color(0.92, 0.54, 0.69), Color(1.0, 0.79, 0.86)],
 		"puff": VALE_PUFF, "bark": VALE_BARK, "bark_col": Color(0.22, 0.15, 0.19), "bark_mean": 0.338, "trunk": 0.63},
 	# the holm: the vale's dark tree, one in eight, so the pinks have something to be pale against
 	&"vale_holm": {"height": 14.0, "near": 110.0, "far": 520.0,
@@ -126,22 +126,22 @@ const TREES := {
 	# the wisteria: half an arch (it leans along +X: the planting turns each in over the walk), all hanging
 	# racemes, lilac at the shoulder closing to violet buds, and its powder-blue sister
 	&"wisteria": {"height": 9.5, "near": 120.0, "far": 420.0,
-		"bands": [Color(0.36, 0.26, 0.62), Color(0.68, 0.60, 0.93), Color(0.92, 0.88, 1.0)],
-		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.33, 0.27, 0.27), "bark_mean": 0.338, "trunk": 0.29},
+		"bands": [Color(0.30, 0.20, 0.57), Color(0.57, 0.47, 0.87), Color(0.82, 0.76, 0.98)],
+		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
 	&"wisteria_blue": {"height": 9.5, "near": 120.0, "far": 420.0, "model": &"wisteria",
-		"bands": [Color(0.26, 0.36, 0.66), Color(0.58, 0.72, 0.95), Color(0.88, 0.94, 1.0)],
-		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.33, 0.27, 0.27), "bark_mean": 0.338, "trunk": 0.29},
+		"bands": [Color(0.24, 0.32, 0.64), Color(0.50, 0.64, 0.92), Color(0.78, 0.88, 1.0)],
+		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
 	&"wisteria_pink": {"height": 9.5, "near": 120.0, "far": 420.0, "model": &"wisteria",
-		"bands": [Color(0.62, 0.30, 0.52), Color(0.95, 0.68, 0.84), Color(1.0, 0.90, 0.95)],
-		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.33, 0.27, 0.27), "bark_mean": 0.338, "trunk": 0.29},
+		"bands": [Color(0.56, 0.24, 0.47), Color(0.90, 0.56, 0.76), Color(1.0, 0.82, 0.91)],
+		"puff": VALE_FROND, "bark": VALE_BARK, "bark_col": Color(0.27, 0.21, 0.23), "bark_mean": 0.338, "trunk": 0.29},
 	# the vale's mounds, head high, between the flowers and the crowns: the thorn bush's model in rose and in
 	# hydrangea blue (the blue the wood keeps below the pink)
 	&"mound_rose": {"height": 3.2, "near": 70.0, "far": 240.0, "model": &"thorn_bush",
-		"bands": [Color(0.50, 0.16, 0.34), Color(0.90, 0.46, 0.64), Color(1.0, 0.78, 0.86)],
+		"bands": [Color(0.62, 0.27, 0.44), Color(0.94, 0.58, 0.73), Color(1.0, 0.85, 0.91)],
 		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_crab_apple.png",
 		"bark": VALE_BARK, "bark_col": Color(0.30, 0.24, 0.24), "bark_mean": 0.338, "trunk": 0.17},
 	&"mound_blue": {"height": 3.2, "near": 70.0, "far": 240.0, "model": &"thorn_bush",
-		"bands": [Color(0.24, 0.34, 0.64), Color(0.55, 0.70, 0.94), Color(0.86, 0.93, 1.0)],
+		"bands": [Color(0.36, 0.48, 0.76), Color(0.65, 0.79, 0.97), Color(0.90, 0.96, 1.0)],
 		"puff": "res://world/spring_court/manor_estate/flora/trees/puff_crab_apple.png",
 		"bark": VALE_BARK, "bark_col": Color(0.30, 0.24, 0.24), "bark_mean": 0.338, "trunk": 0.17},
 }
@@ -236,11 +236,15 @@ static func material(species: StringName, part: StringName) -> ShaderMaterial:
 		b.set_shader_parameter(&"sparkle", 0.0)
 		b.set_shader_parameter(&"rim_strength", 0.1)
 		b.set_shader_parameter(&"glow_energy", BLOOM_GLOW)
+		b.resource_name = "tree_%s" % part
 		_materials[key] = b
 		return b
 	var t: Dictionary = TREES[species]
 	var number: int = EstateTrees.PARTS.get(part, 2)
 	var m := ShaderMaterial.new()
+	# (named as the model's own material is: a species that wears another's model reads its parts off
+	# the mesh the first species has already dressed)
+	m.resource_name = "tree_%s" % part
 	m.shader = load(FROND_SHADER if part == &"fronds" else (EstateTrees.SHADER if number == 1 else EstateTrees.SHADER_SOLID)) as Shader
 	m.set_shader_parameter(&"part", number)
 	m.set_shader_parameter(&"tex", load(String(t["bark"]) if part == &"bark" else String(t["puff"])))
