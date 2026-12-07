@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get_list (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1848)
+   GDScript backtrace (most recent call first):
+       [0] ensure_wetness_global (res://world/shared/weather/spring_weather.gd:87)
+       [1] _ready (res://world/shared/weather/spring_weather.gd:59)
+       [2] _ready (res://systems/props/touch_world.gd:27)
+       [3] _run (res://tools/court/court_terrain_shots.gd:256)
+focus guard: handed focus back 1x, render held it 141 ms
+SHOT vale_22_pond     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/perf_pond/vale_22_pond.png | grade grade_blossom_vale | draw_calls 772 | lut dark (0.026,0.022,0.038) | ground (0.293,0.724,0.388) hue 133
+PERF 2026-12-07T20:27:08,,Apple M4 (Apple9),forward_plus,vale_pond,30,24.42,51.12,0.00,1.62,772,1044140,818,929,744,98,16,0,229,ok
+WARNING: 105 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 68 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

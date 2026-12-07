@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get_list (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1848)
+   GDScript backtrace (most recent call first):
+       [0] ensure_wetness_global (res://world/shared/weather/spring_weather.gd:87)
+       [1] _ready (res://world/shared/weather/spring_weather.gd:59)
+       [2] _ready (res://systems/props/touch_world.gd:27)
+       [3] _run (res://tools/court/court_terrain_shots.gd:256)
+focus guard: handed focus back 1x, render held it 168 ms
+SHOT vale_20_tending     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_20_tending.png | grade grade_blossom_vale | draw_calls 841 | lut dark (0.026,0.022,0.038) | ground (0.707,0.631,0.458) hue 42
+SHOT vale_21_orchard     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_21_orchard.png | grade grade_blossom_vale | draw_calls 749 | lut dark (0.026,0.022,0.038) | ground (0.622,0.597,0.431) hue 52
+SHOT vale_22_pond     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_22_pond.png | grade grade_blossom_vale | draw_calls 799 | lut dark (0.026,0.022,0.038) | ground (0.294,0.724,0.388) hue 133
+SHOT vale_23_step_bough     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_23_step_bough.png | grade grade_blossom_vale | draw_calls 1262 | lut dark (0.026,0.022,0.038) | ground (0.323,0.747,0.439) hue 136
+SHOT vale_24_step_ferns     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_24_step_ferns.png | grade grade_blossom_vale | draw_calls 1251 | lut dark (0.026,0.022,0.038) | ground (0.378,0.765,0.460) hue 133
+SHOT vale_25_step_open     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-4/out/vale_mill_a/vale_25_step_open.png | grade grade_blossom_vale | draw_calls 1221 | lut dark (0.026,0.022,0.038) | ground (0.338,0.735,0.464) hue 139
+ERROR: 2 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 168 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 56 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.

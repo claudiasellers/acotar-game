@@ -1,0 +1,22 @@
+status ok
+request VALE-4
+commit bd6918c81a9a4ccde37fd6f5e050dc8bc04a8679
+machine Claudias-Mac-mini
+godot 4.7.2.stable.official.ed1daf0bf
+quality look
+size 1920x1080
+renderer project default
+prep ok 19s: import 6s, generated content 13s (levels.sh)
+note focus guard: handed focus back 1x, render held it 168 ms
+shot vale_mill_a ok exit=0 96s files=6
+note focus guard: handed focus back 1x, render held it 150 ms
+shot vale_mill_b ok exit=0 71s files=5
+note focus guard: handed focus back 1x, render held it 149 ms
+shot perf_steps ok exit=0 19s files=2
+note focus guard: handed focus back 1x, render held it 149 ms
+shot perf_meadow ok exit=0 18s files=2
+note focus guard: handed focus back 1x, render held it 144 ms
+shot perf_fall ok exit=0 19s files=2
+note focus guard: handed focus back 1x, render held it 141 ms
+shot perf_pond ok exit=0 19s files=2
+answered 2026-12-07T20:27:08Z after 262s
