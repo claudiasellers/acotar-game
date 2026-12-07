@@ -621,6 +621,67 @@ def anemone(sheet, rng):
     return soft
 
 
+def forgetmenot(sheet, rng):
+    """A forget-me-not: a low tuft of small leaves and, just over them, sprays of
+    tiny five-petalled flowers, sky blue with a pale eye. One is nothing; a mat
+    of them is the blue the vale keeps under its pink."""
+    soft = Soft()
+    for k in range(sheet.get("leaves", 5)):
+        d = heading(rng.uniform(0, math.tau), 0.0)
+        leaf(soft, OUTLINES["ovate"], d * rng.uniform(0.0, 0.03), (d + UP * rng.uniform(0.25, 0.7)).normalized(), UP,
+             sheet["leaf_size"] * rng.uniform(0.8, 1.2), sheet["leaf_deep"], sheet["leaf"], 0.3, (UP + d * 0.2).normalized(), 0.12)
+    for k in range(sheet.get("stems", 3)):
+        az = rng.uniform(0, math.tau)
+        foot = heading(az, 0.0) * rng.uniform(0.0, 0.04)
+        hgt = sheet["height"] * rng.uniform(0.75, 1.15)
+        head = foot + UP * hgt + heading(az, 0.0) * hgt * rng.uniform(0.15, 0.5)
+        stalk(soft, [foot, foot.lerp(head, 0.5) + UP * hgt * 0.12, head], 0.003, sheet["leaf_deep"], sheet["leaf"], 0.1, 0.6)
+        for f in range(sheet.get("flowers", 4)):
+            at = head + Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.25, 0.25))) * sheet["spray"]
+            face = (UP + heading(rng.uniform(0, math.tau), 0.0) * rng.uniform(0.0, 0.7)).normalized()
+            a, b = frame(face)
+            col = mix(sheet["deep"], sheet["light"], rng.random())
+            if rng.random() < sheet.get("odd", 0.0):
+                col = sheet["odd_col"]
+            r = sheet["flower"] * rng.uniform(0.85, 1.15)
+            eye = soft.vert(at + face * r * 0.12, face)
+            rot = rng.uniform(0, math.tau)
+            rim = [soft.vert(at + (a * math.cos(rot + j * math.tau / 5) + b * math.sin(rot + j * math.tau / 5)) * r, face) for j in range(5)]
+            for j in range(5):
+                soft.face((eye, rim[j], rim[(j + 1) % 5]), (sheet["eye"], col, col), 0.6, 0.08)
+    return soft
+
+
+def spire(sheet, rng):
+    """A spire (a lupin, a larkspur): a rosette of leaves at the foot and one
+    straight stem closely set with florets from its middle to its tip, the
+    lowest open and pale, the top still in bud and deep. It stands; a border
+    of them is a row of candles."""
+    soft = Soft()
+    for k in range(sheet.get("leaves", 6)):
+        d = heading(rng.uniform(0, math.tau), 0.0)
+        leaf(soft, OUTLINES["hazel"], d * 0.02, (d + UP * rng.uniform(0.35, 0.9)).normalized(), UP, sheet["leaf_size"] * rng.uniform(0.8, 1.2),
+             sheet["leaf_deep"], sheet["leaf"], 0.35, (UP + d * 0.25).normalized(), 0.14)
+    hgt = sheet["height"] * rng.uniform(0.75, 1.2)
+    lean = heading(rng.uniform(0, math.tau), 0.0) * hgt * rng.uniform(0.0, 0.08)
+    pts = [Vector((0, 0, 0)), lean * 0.3 + UP * hgt * 0.45, lean + UP * hgt]
+    stalk(soft, pts, 0.008, sheet["leaf_deep"], sheet["stem"], 0.1, 0.8)
+    rows = sheet.get("rows", 11)
+    turn = rng.uniform(0, math.tau)
+    for k in range(rows):
+        t = k / (rows - 1)                       # 0 the lowest floret, 1 the tip
+        z = 0.4 + 0.6 * t
+        at = pts[1].lerp(pts[2], (z - 0.45) / 0.55) if z > 0.45 else pts[0].lerp(pts[1], z / 0.45)
+        r = sheet["floret"] * (1.0 - 0.72 * t)
+        col = mix(sheet["light"], sheet["deep"], t ** 0.8)
+        for j in range(3):
+            d = heading(turn + k * 1.1 + j * math.tau / 3, 0.0)
+            face = (d + UP * 0.25).normalized()
+            leaf(soft, OUTLINES["petal"], at + d * 0.006, (d * 0.8 + UP * (0.5 - 0.3 * t)).normalized(), face, r * 2.1,
+                 mix(col, sheet["deep"], 0.5), mix(col, sheet["tip"], 0.5 * (1.0 - t)), 0.3 + 0.5 * z, (d + UP * 0.5).normalized(), 0.3, 0.06)
+    return soft
+
+
 def fern(sheet, rng):
     soft = Soft()
     n = sheet["fronds"]

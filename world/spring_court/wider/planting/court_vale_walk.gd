@@ -1,0 +1,570 @@
+class_name CourtValeWalk
+extends RefCounted
+## Blossom Vale's main walk, composed (docs/lanes/court-planting-by-place.md,
+## "Blossom Vale": the places, the hand-overs and the stretches; owner,
+## 2026-12-06: "make a plan for each before just planting! also plans for
+## transitions too", "make each place feel a little special"). You come up the
+## lane from the court and walk it in this order:
+##
+##   A  the Petal Climb     the lane climbs bare turf. Petals lie on it before a
+##                          single tree shows: they have blown over the rim.
+##                          Half way, one bent blossom sapling, alone.
+##   1  the Rim             between the two knolls the ground falls away. Bare,
+##                          but for a slim sapling on each knoll's shoulder.
+##   B  the Growing Wood    going down, the trees grow as you walk: saplings at
+##                          your shoulder, then twice your height, then four
+##                          times, blush deepening to pink. A window south to
+##                          the Bee Tower; a low mass of blossom on the verge.
+##   2  the Blossom         giant cherries in two rows, a dark colonnade under
+##      Cathedral           one pink ceiling, an aisle row behind each and dark
+##                          trees behind those. Petals lie the length of the
+##                          nave and fall in it; blue at every column's foot.
+##   C  the Turning         the fork. One white tree (a way divides here),
+##                          petals of three colours under it.
+##   3  the Wisteria Walk   the glade track under arched boughs hung with
+##                          flower, pink at the fork turning lilac then blue-
+##                          lilac; either side a border of daisy cushions,
+##                          pink and powder-blue spires in runs, long grass
+##                          behind, and mounds of rose and blue at its back.
+##   D  the Blue Thread     at the ford the border opens upstream, a blue tree
+##                          stands by (something is hidden near), and
+##                          forget-me-nots run up both banks.
+##   5  the Spring Pool     the stream's head: clear jade water in mossed
+##                          boulders, a little fall into it, a pink bough over
+##                          it from either side, dark trees behind, fern, rose
+##                          mounds. Open on the side you come by.
+##   4  the Glamour Glade   the walk thins and opens into sun; the border fans
+##                          out round the lawn, which stays open (the story's).
+##
+## Each claims its ground: CourtValePlanting's fabric plants only what is left.
+
+const Way := CourtValePlanting.Way
+
+const POOL := Vector2(1006.0, 680.0)
+const POOL_RADIUS := 9.0
+const GLADE := Vector2(1150.0, 660.0)
+const GLADE_RADIUS := 28.0
+## Along the lane, from where it enters the vale (m): where the Rim begins and
+## ends, and where the Growing Wood gives way to the Cathedral.
+const RIM_FROM := 236.0
+const RIM_TO := 264.0
+const GROW_TO := 340.0
+## The climb is bare this far either side of the lane.
+const CLIMB_BARE := 78.0
+## The Rim's two saplings, on the knolls' shoulders.
+const RIM_SAPLINGS := [Vector2(707.0, 710.0), Vector2(731.0, 684.0)]
+## The Cathedral: its columns stand this far off the lane's middle and this far
+## apart along it; the aisle rows and the dark trees behind them.
+const NAVE_OFF := 7.0
+const NAVE_STEP := 12.0
+const AISLE_OFF := 19.0
+const DARK_OFF := 31.0
+## The Wisteria Walk: a pair every WALK_STEP metres, trunks WALK_OFF from the
+## track's middle, from WALK_FROM along it.
+const WALK_FROM := 16.0
+const WALK_STEP := 8.0
+const WALK_OFF := 3.7
+## The Spring Pool: the side you come by (bearing from the pool, +z is south)
+## and the half-angle kept open there.
+const POOL_DOOR := PI * 0.5
+const POOL_DOOR_HALF := 0.95
+
+var content: CourtRegionContent
+var lane: Way
+var track: Way
+var _lane_coarse: Way
+var _track_coarse: Way
+var _bounds := Rect2()
+## Where the glade track leaves the lane (along the lane), where the track
+## crosses the vale stream (along the track), and where the walk gives way to the glade.
+var fork := 0.0
+var ford := 0.0
+var walk_end := 0.0
+
+
+func lay(c: CourtRegionContent) -> void:
+	content = c
+	lane = Way.of(CourtValePlanting.LANE, 499.0)
+	track = Way.of(CourtValePlanting.TRACK)
+	if lane.pts.size() < 2 or track.pts.size() < 2:
+		return
+	_lane_coarse = _thin(lane)
+	_track_coarse = _thin(track)
+	fork = lane.nearest(track.pts[0]).x
+	var best := INF
+	var t := 0.0
+	while t < track.length:
+		var q := track.at(t)
+		var d := CourtHeight.distance_to_brook(q.x, q.y)
+		if d < best:
+			best = d
+			ford = t
+		t += 1.0
+	walk_end = track.length - (GLADE_RADIUS + 6.0)
+	_bounds = Rect2(lane.pts[0], Vector2.ZERO)
+	for p in lane.pts:
+		_bounds = _bounds.expand(p)
+	for p in track.pts:
+		_bounds = _bounds.expand(p)
+	_bounds = _bounds.expand(GLADE).expand(POOL).grow(CLIMB_BARE + 45.0)
+
+
+static func _thin(w: Way) -> Way:
+	var out := Way.new()
+	for k in w.pts.size():
+		if k % 3 == 0 or k == w.pts.size() - 1:
+			out.pts.append(w.pts[k])
+			out.run.append(w.run[k])
+	out.length = w.length
+	return out
+
+
+func ready() -> bool:
+	return lane != null and lane.pts.size() >= 2 and track != null and track.pts.size() >= 2
+
+
+## Whether a composed place holds p: the fabric plants nothing there.
+func claims(p: Vector2) -> bool:
+	if not ready() or not _bounds.has_point(p):
+		return false
+	if p.distance_to(POOL) < 31.0 or p.distance_to(GLADE) < GLADE_RADIUS + 12.0:
+		return true
+	var l := _lane_coarse.nearest(p)
+	if l.x < RIM_TO:
+		if l.y < CLIMB_BARE:
+			return true
+	elif l.x < fork + 14.0 and l.y < 38.0:
+		return true
+	var t := _track_coarse.nearest(p)
+	return t.y < 11.5 and t.x < walk_end + 4.0
+
+
+func plant(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	if not ready():
+		return
+	_climb(plan, rng)
+	_rim(plan, rng)
+	_growing(plan, rng)
+	_cathedral(plan, rng)
+	_turning(plan, rng)
+	_wisteria(plan, rng)
+	_thread(plan, rng)
+	_pool(plan, rng)
+	_glade(plan, rng)
+
+
+# --- A: the Petal Climb, and 1: the Rim ----------------------------------------------
+
+func _climb(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	# petals before trees: none at the foot, a few, then more, thick at the rim
+	var s := 60.0
+	while s < RIM_TO:
+		var g := clampf((s - 60.0) / (RIM_FROM - 60.0), 0.0, 1.0)
+		var count := int(lerpf(0.0, 3.4, g ** 1.7) + rng.randf())
+		for k in count:
+			var p := lane.beside(s + rng.randf_range(-1.0, 1.0), 1.0, rng.randfn(0.0, 2.6 + 3.0 * g))
+			plan.litter("blush", p, rng.randf() * TAU, rng.randf_range(0.8, 1.5))
+		s += 1.6
+	# one bent sapling, alone, half way up: bowed down the lane by the wind off the vale
+	var at := lane.beside(150.0, -1.0, 7.5)
+	if plan.tree(&"vale_thorn", 1, at, CourtValePlanting.lean_yaw(-lane.dir(150.0)), 0.62):
+		for k in 16:
+			var p := at - lane.dir(150.0) * rng.randf_range(0.0, 5.0) + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.2, 2.6)
+			plan.litter("blush", p, rng.randf() * TAU, rng.randf_range(0.9, 1.4))
+		for k in 4:
+			var p := at + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.8, 1.9)
+			if CourtGlenPlanting.growable(p, 1.0):
+				plan.flower("daisy_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.8, 1.1))
+
+
+func _rim(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	for k in RIM_SAPLINGS.size():
+		var at: Vector2 = RIM_SAPLINGS[k]
+		if plan.tree(&"vale_cherry_blush", k, at, rng.randf() * TAU, 0.5 - 0.07 * k):
+			for j in 10:
+				plan.litter("blush", at + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.3, 3.4), rng.randf() * TAU, rng.randf_range(0.9, 1.4))
+	# the petals lie thickest where the lane goes through
+	var gate := lane.at((RIM_FROM + RIM_TO) * 0.5)
+	for k in 70:
+		var p := gate + Vector2(rng.randfn(0.0, 6.0), rng.randfn(0.0, 6.0))
+		plan.litter("blush", p, rng.randf() * TAU, rng.randf_range(0.9, 1.6))
+
+
+# --- B: the Growing Wood -------------------------------------------------------------
+
+func _growing(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	var build := 0
+	for side: float in [-1.0, 1.0]:
+		for rank in 4:
+			var off: float = [5.4, 11.0, 18.0, 27.0][rank]
+			var s := RIM_TO + rng.randf_range(0.0, 4.0) + 2.0 * rank
+			while s < GROW_TO - 3.0:
+				var g := clampf((s - RIM_TO) / (GROW_TO - RIM_TO), 0.0, 1.0)
+				var p := lane.beside(s, side, off + rng.randf_range(-1.6, 1.6))
+				# they grow as you walk: a sapling at your shoulder, then twice your height, then four times
+				var size := lerpf(0.27, 1.12, g ** 0.85) * rng.randf_range(0.9, 1.12)
+				var species: StringName = &"vale_cherry_blush" if g + rng.randf_range(-0.12, 0.12) < 0.6 else &"vale_cherry"
+				if rank == 3 and g > 0.45 and rng.randf() < 0.4:
+					species = CourtValePlanting.DARK
+					size = rng.randf_range(0.8, 1.05)
+				build += 1
+				if plan.tree(species, build, p, rng.randf() * TAU, size) and species != CourtValePlanting.DARK:
+					var colour := "blush" if species == &"vale_cherry_blush" else "pink"
+					for k in 3:
+						plan.litter(colour, p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.3, 1.0 + 5.0 * size), rng.randf() * TAU, rng.randf_range(0.9, 1.5))
+					# pink cushions at the young ones' feet, where the light still gets in
+					if g < 0.7 and rng.randf() < 0.6:
+						for k in 3 + rng.randi() % 3:
+							var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.7, 2.2)
+							if CourtGlenPlanting.growable(q, 1.0):
+								plan.flower("daisy_pink_patch_a", q, rng.randf() * TAU, rng.randf_range(0.8, 1.2))
+				# closer together while they are small
+				s += lerpf(5.0, 10.5, g) * rng.randf_range(0.85, 1.2) * (1.0 + 0.12 * rank)
+	# its incident: a bough come down in full flower, lying along the verge
+	var s0 := RIM_TO + (GROW_TO - RIM_TO) * 0.56
+	for k in 3:
+		var p := lane.beside(s0 + 2.6 * k, -1.0, 4.4 + 0.5 * k)
+		plan.shrub(&"mound_rose" if k == 1 else &"vale_thorn", k, p, CourtValePlanting.lean_yaw(lane.dir(s0)), 0.5 + 0.08 * k, 0.5)
+		for j in 8:
+			plan.litter("pink", p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.2, 2.6), rng.randf() * TAU, rng.randf_range(0.9, 1.4))
+	# and the petals on the lane itself, more as the wood closes
+	var s := RIM_TO
+	while s < GROW_TO:
+		var g := (s - RIM_TO) / (GROW_TO - RIM_TO)
+		for k in 1 + int(g * 2.0 + rng.randf()):
+			plan.litter("blush" if g < 0.6 else "pink", lane.beside(s, 1.0, rng.randfn(0.0, 3.2)), rng.randf() * TAU, rng.randf_range(0.9, 1.5))
+		s += 1.8
+
+
+# --- 2: the Blossom Cathedral --------------------------------------------------------
+
+func nave_to() -> float:
+	return fork - 4.0
+
+
+func _cathedral(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	var build := 0
+	var s := GROW_TO + 5.0
+	while s < nave_to():
+		for side: float in [-1.0, 1.0]:
+			# the columns: straight, evenly set, the pair facing across the lane
+			var p := lane.beside(s, side, NAVE_OFF + rng.randf_range(-0.35, 0.35))
+			build += 1
+			if plan.tree(&"nave_cherry", build, p, rng.randf() * TAU, rng.randf_range(0.97, 1.07)):
+				_blue_foot(plan, rng, p, 12, 1.3, 3.3)
+			# the aisle row behind, half a step on, a little lower
+			var a := lane.beside(s + NAVE_STEP * 0.5, side, AISLE_OFF + rng.randf_range(-1.2, 1.2))
+			build += 1
+			if plan.tree(&"nave_cherry", build, a, rng.randf() * TAU, rng.randf_range(0.84, 0.94)):
+				_blue_foot(plan, rng, a, 7, 1.2, 2.8)
+		s += NAVE_STEP
+	# the dark trees behind the aisles: what the pink is seen against between the columns
+	s = GROW_TO + 10.0
+	while s < nave_to() + 6.0:
+		for side: float in [-1.0, 1.0]:
+			var p := lane.beside(s + rng.randf_range(-3.0, 3.0), side, DARK_OFF + rng.randf_range(-2.5, 3.0))
+			build += 1
+			if plan.tree(CourtValePlanting.DARK, build, p, rng.randf() * TAU, rng.randf_range(1.0, 1.3)):
+				for k in 3:
+					var q := p + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(1.4, 3.4)
+					if CourtGlenPlanting.growable(q, 1.5):
+						plan.fern(rng.randi(), q, rng.randf() * TAU, rng.randf_range(1.0, 1.6))
+		s += 21.0
+	# the nave's floor: petals the whole length of it, thickest down the middle
+	s = GROW_TO
+	while s < nave_to() + 4.0:
+		for k in 5:
+			var p := lane.beside(s + rng.randf_range(-0.6, 0.6), 1.0, rng.randfn(0.0, 5.0))
+			plan.litter("pink", p, rng.randf() * TAU, rng.randf_range(1.0, 1.7))
+		s += 1.2
+
+
+## Forget-me-nots at a column's foot: blue under the pink.
+func _blue_foot(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator, at: Vector2, count: int, from: float, to: float) -> void:
+	for k in count:
+		var r := lerpf(from, to, rng.randf() ** 0.8)
+		var p := at + Vector2.from_angle(rng.randf() * TAU) * r
+		if CourtGlenPlanting.growable(p, 1.0):
+			plan.flower("forgetmenot_patch_b" if r > lerpf(from, to, 0.72) else "forgetmenot_patch_a", p, rng.randf() * TAU, rng.randf_range(0.95, 1.45))
+
+
+# --- C: the Turning -------------------------------------------------------------------
+
+## Where the white tree stands: in the fork, between the lane and the track.
+func white_tree() -> Vector2:
+	var between := (lane.dir(fork + 6.0) + track.dir(6.0)).normalized()
+	return lane.at(fork) + between * 16.0
+
+
+func _turning(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	var at := white_tree()
+	if not plan.tree(&"vale_cherry_white", 0, at, rng.randf() * TAU, 1.28):
+		return
+	# petals of three colours meet under it: its own, the nave's, the walk's
+	for k in 90:
+		var p := at + Vector2.from_angle(rng.randf() * TAU) * 9.5 * sqrt(rng.randf())
+		var toward_nave := (p - at).dot(-lane.dir(fork))
+		var toward_walk := (p - at).dot(track.dir(8.0))
+		var colour := "white"
+		if rng.randf() < 0.45:
+			colour = "pink" if toward_nave > toward_walk else "lilac"
+		plan.litter(colour, p, rng.randf() * TAU, rng.randf_range(0.9, 1.6))
+
+
+# --- 3: the Wisteria Walk, and D: the Blue Thread --------------------------------------
+
+## The wisteria that hangs at t along the track: pink at the fork, turning
+## lilac, then blue-lilac toward the ford and past it.
+static func _hanging(t: float, k: int) -> StringName:
+	if t < 38.0:
+		return &"wisteria_pink" if t < 26.0 or k % 2 == 0 else &"wisteria"
+	if t < 74.0:
+		return &"wisteria"
+	return &"wisteria_blue" if k % 3 == 1 else &"wisteria"
+
+
+func _wisteria(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	var k := 0
+	var t := WALK_FROM
+	while t < walk_end:
+		k += 1
+		# toward the glade the pairs become single trees on alternate sides: the tunnel thins before it opens
+		var thinning := t > walk_end - 42.0
+		for side: float in [-1.0, 1.0]:
+			if thinning and (k % 2 == 0) == (side > 0.0):
+				continue
+			var p := track.beside(t + rng.randf_range(-0.8, 0.8) + (1.5 if side > 0.0 else 0.0), side, WALK_OFF + rng.randf_range(-0.2, 0.35))
+			if CourtHeight.distance_to_brook(p.x, p.y) < 7.0:
+				continue   # the ford stays open to the sky and to the water
+			# it leans in over the track, a little along it
+			var across := (track.at(t) - p).normalized().rotated(rng.randf_range(-0.3, 0.3))
+			plan.tree(_hanging(t, k), k + (0 if side > 0.0 else 1), p, CourtValePlanting.lean_yaw(across), rng.randf_range(0.92, 1.1))
+		t += WALK_STEP * (1.25 if thinning else 1.0)
+	_borders(plan, rng)
+	# mounds of rose and blue at the borders' back
+	t = WALK_FROM - 4.0
+	var n := 0
+	while t < walk_end - 6.0:
+		for side: float in [-1.0, 1.0]:
+			n += 1
+			var p := track.beside(t + rng.randf_range(-2.5, 2.5) + (5.5 if side > 0.0 else 0.0), side, rng.randf_range(8.0, 10.2))
+			if CourtHeight.distance_to_brook(p.x, p.y) < 6.0 or p.distance_to(POOL) < 22.0:
+				continue
+			plan.shrub(&"mound_blue" if n % 3 != 0 else &"mound_rose", n, p, rng.randf() * TAU, rng.randf_range(0.85, 1.3))
+		t += 11.0
+
+
+## The borders (the owner's first picture): daisy cushions at the track's
+## edge, spires behind them in runs of one colour, long grass at the back.
+func _borders(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	for side: float in [-1.0, 1.0]:
+		var colour_from := 0.0
+		var blue := rng.randf() < 0.5
+		var t := 8.0
+		while t < walk_end + 2.0:
+			if t > colour_from:
+				blue = not blue
+				colour_from = t + rng.randf_range(5.0, 9.0)
+			var mid := track.at(t)
+			var brook := CourtHeight.distance_to_brook(mid.x, mid.y)
+			# the border opens at the ford, and wider on the upstream side: the way to the pool
+			var upstream := track.beside(t, side, 4.0).distance_to(POOL) < mid.distance_to(POOL)
+			if brook < (9.0 if upstream else 4.5):
+				t += 0.45
+				continue
+			var roll := rng.randf()
+			if roll < 0.3:
+				var p := track.beside(t, side, rng.randf_range(2.2, 3.0))
+				plan.flower("daisy_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.85, 1.25))
+			elif roll < 0.84:
+				var p := track.beside(t, side, rng.randf_range(2.9, 5.4))
+				if p.distance_to(mid) > 2.6:
+					plan.flower("spire_blue_patch_a" if blue else "spire_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.45))
+			else:
+				var p := track.beside(t, side, rng.randf_range(5.0, 6.8))
+				plan.long_grass(p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
+			t += 0.45
+
+
+## The stream between the pool and the ford, as points down it.
+func _stream() -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var cross := track.at(ford)
+	for b: Dictionary in CourtHeight.brooks():
+		if b["id"] != &"vale_stream":
+			continue
+		for p: Vector2 in (b["points"] as PackedVector2Array):
+			out.append(p)
+			if p.distance_to(cross) < 3.5:
+				break
+	return out
+
+
+func _thread(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	var stream := _stream()
+	if stream.size() < 2:
+		return
+	# forget-me-nots up both banks from the ford to the pool: the thread you follow
+	for k in stream.size() - 1:
+		var a := stream[k]
+		var b := stream[k + 1]
+		var along := (b - a).normalized()
+		var across := Vector2(-along.y, along.x)
+		for side: float in [-1.0, 1.0]:
+			for j in 5:
+				var p := a.lerp(b, rng.randf()) + across * side * rng.randf_range(3.0, 5.4)
+				if CourtGlenPlanting.growable(p, 2.6) and p.distance_to(POOL) > POOL_RADIUS + 1.0:
+					plan.flower("forgetmenot_patch_a" if j < 3 else "forgetmenot_patch_b", p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
+	# the blue tree: something is hidden near. On the far bank from the way you take, so it is seen across the water
+	var cross := track.at(ford)
+	var up := (POOL - cross).normalized()
+	var at := cross + up * 9.5 + Vector2(-up.y, up.x) * 10.5
+	if not plan.tree(&"vale_cherry_blue", 1, at, rng.randf() * TAU, 1.12):
+		at = cross + up * 9.5 - Vector2(-up.y, up.x) * 10.5
+		plan.tree(&"vale_cherry_blue", 1, at, rng.randf() * TAU, 1.12)
+	_blue_foot(plan, rng, at, 14, 1.0, 4.2)
+
+
+# --- 5: the Spring Pool ---------------------------------------------------------------
+
+## Whether a bearing from the pool is in the side you come by.
+static func _in_door(a: float, extra: float = 0.0) -> bool:
+	return absf(angle_difference(a, POOL_DOOR)) < POOL_DOOR_HALF + extra
+
+
+static func _round_pool(a: float, r: float) -> Vector2:
+	return POOL + Vector2.from_angle(a) * r
+
+
+func _pool(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	# the boulders: great mossed ones on the bank round three sides, heaped highest where the water comes in
+	var north := -PI * 0.5
+	var a := POOL_DOOR + POOL_DOOR_HALF
+	while a < POOL_DOOR + TAU - POOL_DOOR_HALF:
+		var to_north := 1.0 - clampf(absf(angle_difference(a, north)) / 1.3, 0.0, 1.0)
+		var size := rng.randf_range(2.2, 3.4) + 1.6 * to_north
+		plan.plant(&"mossy_rock", _round_pool(a, POOL_RADIUS + 1.3 + 0.24 * size + rng.randf_range(-0.3, 0.5)), rng.randf() * TAU, size, 220.0, true)
+		if rng.randf() < 0.55 + 0.3 * to_north:
+			# a second behind and between, so the wall is a heap and not a row
+			plan.plant(&"mossy_rock", _round_pool(a + rng.randf_range(0.08, 0.2), POOL_RADIUS + 3.6 + rng.randf_range(0.0, 1.6)), rng.randf() * TAU, rng.randf_range(1.8, 3.0) + to_north, 220.0, true)
+		a += rng.randf_range(0.24, 0.36)
+	# smaller stones at the water's edge all round, some standing in the shallows: seen through the water
+	for k in 46:
+		a = rng.randf() * TAU
+		var r := POOL_RADIUS + rng.randf_range(-1.7, 0.9)
+		if _in_door(a, -0.35) and r > POOL_RADIUS - 0.4:
+			continue   # the shore you come down to is turf
+		plan.plant(&"mossy_rock", _round_pool(a, r), rng.randf() * TAU, rng.randf_range(0.7, 1.7), 220.0, true)
+	# moss and fern in the boulders' feet
+	for k in 30:
+		a = rng.randf() * TAU
+		if _in_door(a, -0.2):
+			continue
+		var p := _round_pool(a, POOL_RADIUS + rng.randf_range(1.6, 7.0))
+		if k % 3 == 0:
+			plan.plant(&"moss_mound", p, rng.randf() * TAU, rng.randf_range(1.0, 1.9), 220.0, false)
+		elif CourtGlenPlanting.growable(p, 1.0):
+			plan.fern(rng.randi(), p, rng.randf() * TAU, rng.randf_range(1.0, 1.8))
+	# a pink bough over the water from either side of the fall
+	if plan.tree(&"vale_cherry", 0, _round_pool(-0.55, 14.5), rng.randf() * TAU, 1.26):
+		pass
+	plan.tree(&"vale_cherry_rose", 1, _round_pool(PI + 0.52, 14.0), rng.randf() * TAU, 1.1)
+	# the dark behind them: what the jade and the pink are seen against
+	var build := 0
+	for spot: Array in [[north + 0.42, 22.0], [north - 0.5, 23.5], [north - 0.05, 27.0], [north + 1.0, 25.0], [north - 1.1, 26.0]]:
+		build += 1
+		plan.tree(CourtValePlanting.DARK, build, _round_pool(spot[0], spot[1]), rng.randf() * TAU, rng.randf_range(1.05, 1.3))
+	# rose mounds between the boulders and the trees
+	for spot: Array in [[north - 0.85, 14.5], [north + 0.2, 16.0], [north + 1.25, 13.5], [PI - 0.1, 13.0]]:
+		build += 1
+		plan.shrub(&"mound_rose", build, _round_pool(spot[0], spot[1]), rng.randf() * TAU, rng.randf_range(0.9, 1.25))
+	# the thread arrives: blue along the shore either side of where the stream leaves
+	for k in 40:
+		a = POOL_DOOR + rng.randf_range(-1.0, 1.0) * (POOL_DOOR_HALF + 0.25)
+		var p := _round_pool(a, POOL_RADIUS + rng.randf_range(0.9, 3.6))
+		if CourtGlenPlanting.growable(p, 2.6):
+			plan.flower("forgetmenot_patch_a" if k % 3 else "forgetmenot_patch_b", p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
+	# and its petals on the turf and at the water's edge
+	for k in 46:
+		var p := _round_pool(rng.randf() * TAU, POOL_RADIUS + rng.randf_range(0.2, 9.0))
+		if not CourtGlenPlanting.water(p):
+			plan.litter("pink", p, rng.randf() * TAU, rng.randf_range(0.9, 1.5))
+
+
+# --- 4: the Glamour Glade -------------------------------------------------------------
+
+func _glade(plan: CourtGlenPlanting.Plan, rng: RandomNumberGenerator) -> void:
+	# the way in: the track's mouth, kept open
+	var mouth := (track.at(walk_end) - GLADE).angle()
+	var blue := false
+	var colour_to := -PI
+	var a := -PI
+	while a < PI:
+		if a > colour_to:
+			blue = not blue
+			colour_to = a + rng.randf_range(0.22, 0.4)
+		if absf(angle_difference(a, mouth)) < 0.26:
+			a += 0.012
+			continue
+		var roll := rng.randf()
+		if roll < 0.3:
+			var p := GLADE + Vector2.from_angle(a) * (GLADE_RADIUS + rng.randf_range(1.0, 2.2))
+			plan.flower("daisy_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.85, 1.25))
+		elif roll < 0.86:
+			var p := GLADE + Vector2.from_angle(a) * (GLADE_RADIUS + rng.randf_range(2.0, 6.2))
+			plan.flower("spire_blue_patch_a" if blue else "spire_pink_patch_a", p, rng.randf() * TAU, rng.randf_range(0.9, 1.5))
+		else:
+			var p := GLADE + Vector2.from_angle(a) * (GLADE_RADIUS + rng.randf_range(5.6, 8.0))
+			plan.long_grass(p, rng.randf() * TAU, rng.randf_range(1.0, 1.5))
+		a += 0.012
+	# mounds behind the border, then the wood
+	var n := 0
+	a = -PI
+	while a < PI:
+		n += 1
+		if absf(angle_difference(a, mouth)) > 0.42:
+			var p := GLADE + Vector2.from_angle(a + rng.randf_range(-0.08, 0.08)) * (GLADE_RADIUS + rng.randf_range(8.6, 10.8))
+			plan.shrub(&"mound_rose" if n % 3 != 0 else &"mound_blue", n, p, rng.randf() * TAU, rng.randf_range(0.9, 1.35))
+		a += 0.34
+
+
+# --- what the places hand the region besides plants -----------------------------------
+
+## Petals in the air: over the rim before any tree, down the nave, under the
+## white tree, over the pool. [[fx id, Vector3(x, height over the ground, z)]]
+static func effects(content: CourtRegionContent) -> Array:
+	var out: Array = []
+	var walk := CourtValeWalk.new()
+	walk.lay(content)
+	if not walk.ready():
+		return out
+	var rim := walk.lane.at(RIM_FROM + 6.0)
+	out.append([&"fx_cherry_petals", Vector3(rim.x, 3.0, rim.y)])
+	var s := GROW_TO + 18.0
+	while s < walk.nave_to():
+		var p := walk.lane.at(s)
+		out.append([&"fx_cherry_petals", Vector3(p.x, 11.0, p.y)])
+		s += 34.0
+	var white := walk.white_tree()
+	out.append([&"fx_cherry_petals", Vector3(white.x, 8.0, white.y)])
+	var bough := _round_pool(-0.55, 10.0)
+	out.append([&"fx_cherry_petals", Vector3(bough.x, 7.0, bough.y)])
+	return out
+
+
+## The Spring Pool's little fall: over the boulders on its north side, into the water.
+static func cascades(content: CourtRegionContent) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if not content.owns(POOL):
+		return out
+	var level := NAN
+	for lake: Dictionary in CourtHeight.lakes():
+		if lake["id"] == &"spring_pool":
+			level = lake["level"]
+	if is_nan(level):
+		return out
+	var lip := _round_pool(-PI * 0.5, POOL_RADIUS + 2.1)
+	var foot := _round_pool(-PI * 0.5, POOL_RADIUS - 1.5)
+	var top := maxf(WorldHeight.height_at(lip.x, lip.y), level + 1.3) + 0.5
+	out.append({"top": Vector3(lip.x, top, lip.y), "foot": Vector3(foot.x, level + 0.02, foot.y), "width": 1.9})
+	return out

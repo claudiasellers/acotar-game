@@ -25,6 +25,9 @@ const GLADE_PLANTS := [
 	"grass_glade_a", "grass_glade_b", "grass_glade_c", "grass_tall_a", "grass_tall_b",
 	"bluebell_patch_a", "bluebell_patch_c", "bluebell_white", "snowdrop_patch_a", "snowdrop_patch_b", "crocus_patch_a",
 	"crocus_patch_c", "kingcup_patch_a", "kingcup_patch_b", "anemone_patch_a", "petals_white", "petals_pink", "fern_a", "fern_b", "fern_c",
+	# Blossom Vale's floor
+	"forgetmenot_patch_a", "forgetmenot_patch_b", "daisy_pink_patch_a", "spire_pink_patch_a", "spire_blue_patch_a",
+	"petals_lilac", "petals_blush", "petals_rose",
 ]
 ## The trees a place may plant: the court's own and the estate's that have a far form.
 const ESTATE_TREES: Array[StringName] = [&"willow", &"birch", &"oak", &"cherry_blossom"]
@@ -79,11 +82,15 @@ static func tree(species: StringName, build: int) -> Mesh:
 ## A tree's far form: the same outline at a twentieth of the triangles, its
 ## crown one solid in the crown's lit colour.
 static func tree_far(species: StringName, build: int) -> Mesh:
-	var path := FAR % [species, LETTERS[posmod(build, builds(species))]]
+	var model := CourtGreatTrees.model_of(species) if is_great(species) else species
+	var file := FAR % [model, LETTERS[posmod(build, builds(species))]]
+	var path := "%s|%s" % [species, file]
 	_lock.lock()
 	if not _meshes.has(path):
-		var found := _first_mesh(path)
+		var found := _first_mesh(file)
 		if found != null:
+			if model != species:
+				found = found.duplicate()   # another species' model in its own colours
 			for i in found.get_surface_count():
 				var src := found.surface_get_material(i)
 				var part := StringName(String(src.resource_name).trim_prefix("tree_")) if src != null else &"core"
@@ -96,8 +103,18 @@ static func tree_far(species: StringName, build: int) -> Mesh:
 
 static func _far_material(species: StringName, part: StringName) -> Material:
 	var near: ShaderMaterial = CourtGreatTrees.material(species, part) if is_great(species) else EstateTrees.material(species, part)
+	var two_step := is_great(species) and CourtGreatTrees.near_of(species) > 0.0
 	if part != &"core":
-		return near   # the bark, and a willow's fronds, as the near tree's
+		if not two_step:
+			return near   # the bark, and a willow's fronds, as the near tree's
+		# a wood tree's far form is drawn from where its near one stops, tree by tree
+		var part_key := "%s/far/%s" % [species, part]
+		if not _far_materials.has(part_key):
+			var far := near.duplicate() as ShaderMaterial
+			far.set_shader_parameter(&"lod_begin", CourtGreatTrees.near_of(species))
+			far.set_shader_parameter(&"lod_end", 100000.0)
+			_far_materials[part_key] = far
+		return _far_materials[part_key]
 	var key := "%s/far" % species
 	if not _far_materials.has(key):
 		# The near crown is leaf cards banded shadow -> mid -> light, mostly mid and
@@ -114,6 +131,9 @@ static func _far_material(species: StringName, part: StringName) -> Material:
 			shadow = EstateTrees.LOOKS[species][0]
 		m.set_shader_parameter(&"shadow_col", shadow.lerp(mid, 0.75))
 		m.set_shader_parameter(&"mid_col", mid.lerp(light, 0.7))
+		if two_step:
+			m.set_shader_parameter(&"lod_begin", CourtGreatTrees.near_of(species))
+			m.set_shader_parameter(&"lod_end", 100000.0)
 		_far_materials[key] = m
 	return _far_materials[key]
 

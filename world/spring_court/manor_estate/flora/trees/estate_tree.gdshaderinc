@@ -24,6 +24,11 @@ uniform float model_height = 12.0;
 // its neighbour, hashed from where it stands.
 uniform float tree_value_spread : hint_range(0.0, 0.3) = 0.08;
 uniform float tree_hue_spread : hint_range(0.0, 1.0) = 0.4;
+// A tree drawn in two steps (the court's wood trees: CourtGreatTrees "near"): its own distance window,
+// measured tree by tree from the game's camera (m). A scatter chunk is too coarse to switch on, so the
+// chunk only has to be in range and a tree outside its window folds to a point (as court_tree.gdshader).
+uniform float lod_begin = 0.0;
+uniform float lod_end = 100000.0;
 uniform float snow_catch : hint_range(0.0, 1.0) = 0.8;
 uniform vec4 snow_color : source_color = vec4(0.93, 0.95, 1.0, 1.0);
 
@@ -62,6 +67,10 @@ void vertex() {
 		// UV.y runs from a frond's seat (0) to its tip (1)
 		VERTEX = foliage_wind(VERTEX, MODEL_MATRIX, hanging ? UV.y * 0.9 : smoothstep(0.25, 1.0, v_height));
 #endif
+	}
+	float away = distance(MODEL_MATRIX[3].xyz, MAIN_CAM_INV_VIEW_MATRIX[3].xyz);
+	if (away < lod_begin || away >= lod_end) {
+		VERTEX = vec3(0.0);
 	}
 }
 

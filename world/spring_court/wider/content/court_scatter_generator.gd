@@ -121,11 +121,11 @@ static func decor_layers(content: CourtRegionContent) -> Array[ScatterLayer]:
 		if BuildCancel.requested(content.region_id):
 			return []
 		_ground_layer(content, di, all[di], canopy, places)
-	if CourtGlenPlanting.applies(content):
+	if CourtPlacePlanting.applies(content):
 		# A place with its own planting: its trees, flowers and bank plants come from
 		# the land (and its landmarks' collars with them: no carpets ringed round a thing).
 		if not BuildCancel.requested(content.region_id):
-			all.append_array(CourtGlenPlanting.layers(content))
+			all.append_array(CourtPlacePlanting.layers(content))
 	elif not BuildCancel.requested(content.region_id):
 		var mesh_for := func(id: StringName) -> Mesh: return CourtAssets.mesh(id)
 		var ground := func(p: Vector2) -> float: return WorldHeight.height_at(p.x, p.y)

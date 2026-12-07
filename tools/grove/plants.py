@@ -82,6 +82,23 @@ PETALS_PINK = dict(PETALS_WHITE, colours=[(0.97, 0.72, 0.82), (0.99, 0.82, 0.89)
 # wood anemones: the Oak Glade's floor of white stars
 ANEMONE = {"height": 0.13, "petal": 0.075, "leaf_size": 0.12, "stems": 3, "leaf_deep": (0.16, 0.42, 0.28), "leaf": (0.32, 0.62, 0.36),
            "stem": (0.52, 0.56, 0.44), "white_deep": (0.90, 0.90, 0.94), "white": (1.0, 1.0, 0.98), "gold": (0.96, 0.80, 0.24)}
+# Blossom Vale's floor (owner, 2026-12-06: "a pastel pink and pastel blue theme", "secret groves of color
+# ground cover"): the blue is kept low, the pink is overhead and in the cushions and spires beside the ways.
+PETALS_LILAC = dict(PETALS_WHITE, colours=[(0.80, 0.72, 0.95), (0.90, 0.85, 0.99), (0.70, 0.62, 0.90)], tip=(0.97, 0.95, 1.0))
+PETALS_BLUSH = dict(PETALS_WHITE, colours=[(0.99, 0.84, 0.88), (1.0, 0.91, 0.93), (0.97, 0.76, 0.83)], tip=(1.0, 0.97, 0.97))
+PETALS_ROSE = dict(PETALS_WHITE, colours=[(0.90, 0.48, 0.66), (0.96, 0.64, 0.78), (0.80, 0.36, 0.56)], tip=(0.99, 0.82, 0.89))
+# forget-me-nots: the blue wash under the dark trunks, an odd pink one among them (they open pink)
+FORGETMENOT = {"height": 0.15, "leaf_size": 0.075, "leaves": 5, "stems": 3, "flowers": 4, "spray": 0.04, "flower": 0.02,
+               "leaf_deep": (0.16, 0.42, 0.32), "leaf": (0.32, 0.62, 0.42), "deep": (0.33, 0.52, 0.92), "light": (0.66, 0.82, 1.0),
+               "eye": (1.0, 0.96, 0.72), "odd": 0.07, "odd_col": (0.98, 0.72, 0.86)}
+# pink daisies: the cushions at a way's edge (the wood anemone's build, taller, in the vale's pinks)
+DAISY_PINK = dict(ANEMONE, height=0.2, petal=0.07, leaf_size=0.1, stems=4, white_deep=(0.93, 0.50, 0.68), white=(1.0, 0.82, 0.89),
+                  gold=(0.99, 0.84, 0.36), stem=(0.46, 0.60, 0.42))
+# the borders' candles: lupin-pink and larkspur-blue spires
+SPIRE_PINK = {"height": 0.78, "leaf_size": 0.2, "leaves": 6, "rows": 12, "floret": 0.052, "leaf_deep": (0.16, 0.42, 0.30),
+              "leaf": (0.34, 0.64, 0.40), "stem": (0.50, 0.58, 0.44), "deep": (0.76, 0.26, 0.50), "light": (0.98, 0.70, 0.82),
+              "tip": (1.0, 0.92, 0.95)}
+SPIRE_BLUE = dict(SPIRE_PINK, height=0.9, deep=(0.26, 0.36, 0.80), light=(0.62, 0.78, 0.98), tip=(0.90, 0.95, 1.0))
 FERN = {"fronds": 9, "height": 0.75, "deep": (0.18, 0.44, 0.33), "mid": (0.34, 0.64, 0.42), "light": (0.60, 0.83, 0.50)}
 
 # plant -> (kind, sheet, form or None). The trees here are studies, built only
@@ -114,6 +131,14 @@ PLANTS = {
     "petals_white": ("litter", PETALS_WHITE, None),
     "petals_pink": ("litter", PETALS_PINK, None),
     "anemone_patch_a": ("patch", ANEMONE, ("anemone", 8, 0.42)),
+    "petals_lilac": ("litter", PETALS_LILAC, None),
+    "petals_blush": ("litter", PETALS_BLUSH, None),
+    "petals_rose": ("litter", PETALS_ROSE, None),
+    "forgetmenot_patch_a": ("patch", FORGETMENOT, ("forgetmenot", 9, 0.46)),
+    "forgetmenot_patch_b": ("patch", FORGETMENOT, ("forgetmenot", 6, 0.3)),
+    "daisy_pink_patch_a": ("patch", DAISY_PINK, ("anemone", 7, 0.36)),
+    "spire_pink_patch_a": ("patch", SPIRE_PINK, ("spire", 5, 0.34)),
+    "spire_blue_patch_a": ("patch", SPIRE_BLUE, ("spire", 5, 0.34)),
     "fern_a": ("fern", FERN, None),
     "fern_b": ("fern", FERN, None),
     "fern_c": ("fern", FERN, None),
@@ -136,7 +161,10 @@ FAR = {
     "kingcup": lambda sh: ([sh["gold"], G.mix(sh["leaf"], sh["gold"], 0.7), G.mix(sh["leaf"], sh["gold_light"], 0.55), sh["leaf"]],
                            sh["height"] * 0.75),
 }
-SMALL = {"grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
+FAR["forgetmenot"] = lambda sh: ([sh["deep"], sh["light"], G.mix(sh["leaf"], sh["light"], 0.6), G.mix(sh["leaf"], sh["deep"], 0.55)],
+                                 sh["height"] * 0.9)
+FAR["spire"] = lambda sh: ([sh["light"], G.mix(sh["deep"], sh["light"], 0.5), G.mix(sh["leaf"], sh["light"], 0.5), sh["leaf"]], sh["height"] * 0.7)
+SMALL = {"forgetmenot": G.forgetmenot, "spire": G.spire, "grass": G.grass, "bluebell": G.bluebell, "snowdrop": G.snowdrop, "crocus": G.crocus, "kingcup": G.kingcup, "anemone": G.anemone, "litter": G.litter, "fern": G.fern}
 
 
 def build(name, out_dir):
