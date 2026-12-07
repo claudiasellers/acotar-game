@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+ERROR: This function should never be used outside the editor, it can severely damage performance.
+   at: global_shader_parameter_get_list (servers/rendering/renderer_rd/storage_rd/material_storage.cpp:1848)
+   GDScript backtrace (most recent call first):
+       [0] ensure_wetness_global (res://world/shared/weather/spring_weather.gd:87)
+       [1] _ready (res://world/shared/weather/spring_weather.gd:59)
+       [2] _ready (res://systems/props/touch_world.gd:27)
+       [3] _run (res://tools/court/court_terrain_shots.gd:244)
+focus guard: handed focus back 1x, render held it 182 ms
+SHOT vale_10_pool     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_10_pool.png | grade grade_blossom_vale | draw_calls 928 | lut dark (0.026,0.022,0.038) | ground (0.308,0.741,0.409) hue 134
+SHOT vale_11_pool_close     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_11_pool_close.png | grade grade_blossom_vale | draw_calls 838 | lut dark (0.026,0.022,0.038) | ground (0.500,0.728,0.612) hue 149
+SHOT vale_12_walk_out     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_12_walk_out.png | grade grade_blossom_vale | draw_calls 902 | lut dark (0.026,0.022,0.038) | ground (0.563,0.625,0.447) hue 81
+SHOT vale_13_glade     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_13_glade.png | grade grade_blossom_vale | draw_calls 753 | lut dark (0.026,0.022,0.038) | ground (0.566,0.654,0.431) hue 84
+SHOT vale_14_wood_west     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_14_wood_west.png | grade grade_blossom_vale | draw_calls 1084 | lut dark (0.026,0.022,0.038) | ground (0.293,0.726,0.390) hue 133
+SHOT vale_15_wood_heart     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_15_wood_heart.png | grade grade_blossom_vale | draw_calls 822 | lut dark (0.026,0.022,0.038) | ground (0.165,0.482,0.289) hue 143
+SHOT vale_16_wood_east     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_16_wood_east.png | grade grade_blossom_vale | draw_calls 726 | lut dark (0.026,0.022,0.038) | ground (0.164,0.447,0.332) hue 156
+SHOT vale_17_over     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_17_over.png | grade grade_blossom_vale | draw_calls 828 | lut dark (0.026,0.022,0.038) | ground (0.540,0.655,0.576) hue 139
+SHOT vale_05_nave_dusk     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_05_nave_dusk.png | grade grade_blossom_vale | draw_calls 1546 | lut dark (0.026,0.022,0.038) | ground (0.195,0.274,0.273) hue 179
+SHOT vale_08_walk_dusk     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_08_walk_dusk.png | grade grade_blossom_vale | draw_calls 1223 | lut dark (0.026,0.022,0.038) | ground (0.311,0.290,0.345) hue 262
+SHOT vale_10_pool_dusk     -> /Users/claudiasellers/Documents/acotar-game/.git/mq/shots/work/VALE-3/out/vale_b/vale_10_pool_dusk.png | grade grade_blossom_vale | draw_calls 1003 | lut dark (0.026,0.022,0.038) | ground (0.070,0.306,0.244) hue 164
+ERROR: 2 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.

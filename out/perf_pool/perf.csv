@@ -1,0 +1,2 @@
+date,commit,device,renderer,name,frames,frame_ms_median,frame_ms_p95,gpu_ms_median,cpu_ms_median,draw_calls,primitives,objects,vram_mb,texture_mb,buffer_mb,shaders,standard_materials,shader_materials,status
+2026-12-07T20:21:56,,Apple M4 (Apple9),forward_plus,vale_pool,30,24.93,33.20,0.00,0.94,955,3084675,1040,930,744,96,16,0,220,ok
